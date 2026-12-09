@@ -1,0 +1,1355 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Claude Code 道場</title>
+<meta name="claude:search" content="仕事で Claude Code を使いこなすための、初心者向けの日本語の学習サイトです。白帯から黒帯まで 6 本の帯・39 レッスンを、図と読み方つきの解説で読み、確認問題と復習ドリル、昇段審査で理解を確かめます。早見表と用語集もあり、スマホでも読めます。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>/* Layout: Apple-style study app — frosted global bar, translucent source-list sidebar, content on soft grey with white rounded sheets; belt colours are the only ornament. */
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --fill: rgba(118, 118, 128, .12);
+  --fill-2: rgba(118, 118, 128, .07);
+  --fg: #1d1d1f;
+  --muted: #6e6e73;
+  --tertiary: #86868b;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --link: #0066cc;
+  --accent-soft: rgba(0, 113, 227, .1);
+  --accent-fg: #ffffff;
+  --on-color: #ffffff;
+  --green: #34c759;
+  --ok: #1d8139;
+  --ok-soft: rgba(52, 199, 89, .14);
+  --bad: #d70015;
+  --bad-soft: rgba(255, 59, 48, .1);
+  --warn: #a05a00;
+  --warn-soft: rgba(255, 149, 0, .16);
+  --nav-bg: rgba(251, 251, 253, .8);
+  --side-bg: rgba(255, 255, 255, .72);
+  --scrim: rgba(0, 0, 0, .3);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .04);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, .1);
+  --code-bg: #f5f5f7;
+  --code-fg: #1d1d1f;
+  --sx-com: #5d6c79; --sx-kw: #ad3da4; --sx-str: #c41a16; --sx-attr: #326d74; --sx-num: #1c00cf;
+  --sx-title: #0f68a0; --sx-var: #643820; --sx-meta: #78492a; --sx-del: #d70015;
+  --term-bg: #1e1e20; --term-fg: #f5f5f7; --term-dim: #8e8e93; --term-prompt: #64d2ff; --term-ok: #30d158; --term-you: #ffd60a;
+  --term-red: #ff5f57; --term-yellow: #febc2e; --term-green: #28c840;
+  --th-w: #0d8a7c; --th-y: #a86400; --th-g: #1f8443; --th-b: #0a62c9; --th-c: #95562a; --th-k: #5643cf;
+  --tip: #1d8139; --tip-soft: rgba(52,199,89,.12); --warn-ink: #c2410c; --warn-bg: rgba(255,120,40,.12); --pro: #7a3fd1; --pro-soft: rgba(140,80,230,.1);
+  --belt-w: #f2f2f7; --belt-w-ink: #8e8e93;
+  --belt-y: #ffcc00; --belt-y-ink: #a37c00;
+  --belt-g: #34c759; --belt-g-ink: #1d8139;
+  --belt-b: #007aff; --belt-b-ink: #0062cc;
+  --belt-c: #a2845e; --belt-c-ink: #7f6545;
+  --belt-k: #1d1d1f; --belt-k-ink: #1d1d1f;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Inter", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Inter", "Noto Sans JP", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius: 18px;
+  --side-w: 288px;
+  --top-h: 52px;
+  --ease: cubic-bezier(.25, .1, .25, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --fill: rgba(118, 118, 128, .24); --fill-2: rgba(118, 118, 128, .14);
+    --fg: #f5f5f7; --muted: #a1a1a6; --tertiary: #86868b; --line: #38383a;
+    --accent: #2997ff; --link: #2997ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #ffffff; --on-color: #ffffff;
+    --green: #30d158; --ok: #30d158; --ok-soft: rgba(48, 209, 88, .16); --bad: #ff6961; --bad-soft: rgba(255, 69, 58, .16); --warn: #ffb340; --warn-soft: rgba(255, 159, 10, .16);
+    --nav-bg: rgba(22, 22, 23, .8); --side-bg: rgba(28, 28, 30, .72); --scrim: rgba(0, 0, 0, .55);
+    --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
+    --code-bg: #2a2a2e; --code-fg: #e5e5ea;
+    --sx-com: #7f8c98; --sx-kw: #ff7ab2; --sx-str: #ff8170; --sx-attr: #67b7a4; --sx-num: #d9c97c;
+    --sx-title: #6bdfff; --sx-var: #ffa14f; --sx-meta: #fd8f3f; --sx-del: #ff6961;
+    --belt-w: #e5e5ea; --belt-w-ink: #c7c7cc; --belt-y: #ffd60a; --belt-y-ink: #ffd60a; --belt-g: #30d158; --belt-g-ink: #30d158;
+    --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7; --th-w: #3fd0bd; --th-y: #ffbd45; --th-g: #52d27e; --th-b: #5ea9ff; --th-c: #e5a46e; --th-k: #a99bff; --tip: #4cd47a; --tip-soft: rgba(48,209,88,.14); --warn-ink: #ff9f5a; --warn-bg: rgba(255,140,60,.14); --pro: #c09bff; --pro-soft: rgba(170,120,255,.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --fill: rgba(118, 118, 128, .24); --fill-2: rgba(118, 118, 128, .14);
+  --fg: #f5f5f7; --muted: #a1a1a6; --tertiary: #86868b; --line: #38383a;
+  --accent: #2997ff; --link: #2997ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #ffffff; --on-color: #ffffff;
+  --green: #30d158; --ok: #30d158; --ok-soft: rgba(48, 209, 88, .16); --bad: #ff6961; --bad-soft: rgba(255, 69, 58, .16); --warn: #ffb340; --warn-soft: rgba(255, 159, 10, .16);
+  --nav-bg: rgba(22, 22, 23, .8); --side-bg: rgba(28, 28, 30, .72); --scrim: rgba(0, 0, 0, .55);
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
+  --code-bg: #2a2a2e; --code-fg: #e5e5ea;
+  --sx-com: #7f8c98; --sx-kw: #ff7ab2; --sx-str: #ff8170; --sx-attr: #67b7a4; --sx-num: #d9c97c;
+  --sx-title: #6bdfff; --sx-var: #ffa14f; --sx-meta: #fd8f3f; --sx-del: #ff6961;
+  --belt-w: #e5e5ea; --belt-w-ink: #c7c7cc; --belt-y: #ffd60a; --belt-y-ink: #ffd60a; --belt-g: #30d158; --belt-g-ink: #30d158;
+  --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7; --th-w: #3fd0bd; --th-y: #ffbd45; --th-g: #52d27e; --th-b: #5ea9ff; --th-c: #e5a46e; --th-k: #a99bff; --tip: #4cd47a; --tip-soft: rgba(48,209,88,.14); --warn-ink: #ff9f5a; --warn-bg: rgba(255,140,60,.14); --pro: #c09bff; --pro-soft: rgba(170,120,255,.14);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.7; letter-spacing: .01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "palt" 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+::selection { background: var(--accent-soft); }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; border-radius: 8px; }
+kbd { font-family: var(--font-mono); font-size: .75em; border-radius: 5px; padding: .05em .45em; background: var(--fill); color: var(--muted); }
+button { font: inherit; color: inherit; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- global bar ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--top-h);
+  display: flex; align-items: center; gap: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); flex-shrink: 0; }
+.brand:hover { text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(180deg, #3a3a3c, #1d1d1f); color: #f5f5f7; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .15); }
+.brand-text { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; }
+.topnav { display: flex; gap: 4px; }
+.topnav a { color: var(--fg); opacity: .8; padding: 6px 10px; border-radius: 8px; font-size: 13px; white-space: nowrap; transition: opacity .2s var(--ease); }
+.topnav a:hover { opacity: 1; text-decoration: none; }
+.topnav a.active { opacity: 1; font-weight: 600; }
+.icon-btn { display: none; background: none; border: 0; padding: 6px; border-radius: 8px; cursor: pointer; color: var(--fg); }
+.icon-btn:hover { background: var(--fill); }
+.search-box { position: relative; margin-left: auto; display: flex; align-items: center; gap: 6px; background: var(--fill); border-radius: 10px; padding: 0 10px; height: 34px; width: min(300px, 32vw); color: var(--tertiary); transition: box-shadow .2s var(--ease); }
+.search-box:focus-within { box-shadow: 0 0 0 3px var(--accent-soft), inset 0 0 0 1px var(--accent); }
+.search-box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 14px; outline: none; }
+.search-box input::placeholder { color: var(--tertiary); }
+.search-results { position: absolute; top: 44px; right: 0; width: min(520px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent); padding: 6px; z-index: 40; }
+.search-results a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--fg); }
+.search-results a:hover, .search-results a.sel { background: var(--accent-soft); text-decoration: none; }
+.search-results .sr-kind { font-size: 11px; color: var(--tertiary); font-weight: 600; }
+.search-results .sr-title { font-weight: 600; font-size: 15px; }
+.search-results .sr-snip { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.search-results mark { background: var(--warn-soft); color: inherit; padding: 0 1px; border-radius: 3px; }
+.search-results .empty { padding: 12px; color: var(--muted); font-size: 14px; }
+
+/* ---------- shell ---------- */
+.app { min-height: 100%; }
+.sidebar {
+  position: fixed; top: calc(var(--top-h) + env(safe-area-inset-top, 0px)); bottom: 0; left: 0; width: var(--side-w);
+  overflow-y: auto; background: var(--side-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  padding: 18px 12px 24px max(12px, env(safe-area-inset-left, 0px)); z-index: 15;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.main { margin-left: var(--side-w); min-width: 0; padding-block: 40px 120px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); outline: none; }
+.loading { color: var(--muted); padding: 40px 0; text-align: center; }
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 14; }
+
+.side-progress { padding: 14px 14px 16px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.side-progress .sp-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--muted); }
+.side-progress .sp-rank { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; color: var(--fg); }
+.bar { height: 4px; border-radius: 2px; background: var(--fill); overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width .6s var(--ease); }
+
+.belt-group { display: flex; flex-direction: column; }
+.belt-head { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+.belt-head:hover { background: var(--fill-2); }
+.belt-swatch { width: 22px; height: 8px; border-radius: 4px; flex-shrink: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 80%, transparent); }
+.belt-head .bh-name { font-weight: 600; font-size: 14px; }
+.belt-head .bh-theme { font-size: 12px; color: var(--tertiary); }
+.belt-head .bh-count { margin-left: auto; font-size: 12px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
+.belt-head .chev { transition: transform .25s var(--ease); color: var(--tertiary); }
+.belt-group.closed .chev { transform: rotate(-90deg); }
+.belt-group.closed .lesson-list { display: none; }
+.lesson-list { list-style: none; margin: 2px 0 6px; padding: 0 0 0 10px; }
+.lesson-list a { display: flex; gap: 8px; align-items: flex-start; padding: 6px 10px; border-radius: 8px; color: var(--fg); font-size: 13.5px; line-height: 1.5; }
+.lesson-list a:hover { background: var(--fill-2); text-decoration: none; }
+.lesson-list a.active { background: var(--accent); color: var(--accent-fg); font-weight: 500; }
+.lesson-list a.active .lid { color: var(--accent-fg); opacity: .8; }
+.lesson-list a.active .dot:not(.done):not(.part) { border-color: color-mix(in srgb, var(--accent-fg) 60%, transparent); }
+.lesson-list a.pending { color: var(--tertiary); }
+.lesson-list .lid { font-family: var(--font-mono); font-size: 11px; color: var(--tertiary); padding-top: 2px; min-width: 20px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); flex-shrink: 0; margin-top: 2px; display: grid; place-items: center; }
+.dot.done { background: var(--green); border-color: var(--green); }
+.dot.done::after { content: ""; width: 7px; height: 3.5px; border-left: 2px solid var(--on-color); border-bottom: 2px solid var(--on-color); transform: rotate(-45deg) translate(1px, -1px); }
+.dot.part { border-color: var(--accent); background: conic-gradient(var(--accent) var(--p, 50%), transparent 0); }
+.side-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 8px 0; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); font-size: 13px; }
+.sync { font-size: 11.5px; color: var(--tertiary); }
+
+/* ---------- generic page parts ---------- */
+.page { max-width: 860px; margin: 0 auto; }
+.page.wide { max-width: 1080px; }
+.eyebrow { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0; letter-spacing: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
+.page h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 48px); margin: 6px 0 14px; letter-spacing: -.025em; line-height: 1.15; }
+.lede { color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.6; max-width: 40em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--fill); color: var(--fg); border-radius: 980px; padding: 9px 20px; font-size: 15px; font-weight: 500; cursor: pointer; line-height: 1.4; transition: background .2s var(--ease), transform .1s var(--ease); }
+.btn:hover { background: color-mix(in srgb, var(--fill) 100%, var(--fg) 6%); text-decoration: none; }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+.btn.ghost { background: transparent; color: var(--link); padding-inline: 8px; }
+.btn.ghost:hover { text-decoration: underline; background: transparent; }
+.btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px; border-radius: 980px; background: var(--fill); color: var(--muted); font-weight: 500; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.accent { background: var(--accent-soft); color: var(--link); }
+
+/* ---------- home ---------- */
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 0 8px; margin-bottom: 56px; }
+.hero .eyebrow { color: var(--accent); font-size: 15px; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.07; letter-spacing: -.035em; margin: 10px 0 18px; }
+.hero h1 em { font-style: normal; color: var(--tertiary); }
+.hero .lede { margin: 0 auto; max-width: 34em; }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 22px; margin-top: 28px; }
+.hero-cta .btn { font-size: 17px; padding: 11px 24px; }
+.hero-cta .more { font-size: 17px; }
+.hero-cta .more::after { content: " ›"; }
+.term {
+  width: 100%; max-width: 640px; margin-top: 48px; text-align: left;
+  background: var(--term-bg); color: var(--term-fg); border-radius: 14px; padding: 14px 22px 20px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.8; overflow-x: auto; min-width: 0; white-space: pre;
+  box-shadow: var(--shadow-lg), 0 0 0 .5px rgba(255, 255, 255, .08) inset;
+}
+.term::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--term-red); box-shadow: 20px 0 0 var(--term-yellow), 40px 0 0 var(--term-green); margin: 2px 0 14px; }
+.term .p { color: var(--term-prompt); }
+.term .c { color: var(--term-dim); }
+.term .o { color: var(--term-ok); }
+.term .y { color: var(--term-you); }
+.how-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 820px; margin: 48px 0 0; padding: 0; text-align: left; }
+.how-steps li { counter-increment: step; background: var(--surface); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
+.how-steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-color); font-weight: 700; font-size: 14px; }
+.how-steps b { font-family: var(--font-display); font-size: 19px; }
+.how-steps span { font-size: 14px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 640px) { .how-steps { grid-template-columns: 1fr; margin-top: 36px; } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 14px; }
+.stat { background: var(--surface); border-radius: var(--radius); padding: 22px 22px 18px; box-shadow: var(--shadow-sm); }
+.stat b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.stat span { font-size: 13px; color: var(--muted); }
+.next-up { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--surface); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 40px; box-shadow: var(--shadow-sm); }
+.next-up .nu-label { font-size: 13px; color: var(--accent); font-weight: 600; }
+.next-up .nu-title { font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.4; }
+.section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.025em; margin: 72px 0 8px; }
+.section-sub { color: var(--muted); margin: 0 0 24px; font-size: 17px; max-width: 40em; }
+
+.belt-track { display: flex; flex-direction: column; gap: 14px; }
+.belt-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: 26px 28px; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-sm); }
+.belt-label .belt-bar { height: 8px; width: 56px; border-radius: 4px; margin-bottom: 14px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line) 80%, transparent); }
+.belt-label .bl-name { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -.01em; line-height: 1.2; }
+.belt-label .bl-theme { font-size: 14px; color: var(--muted); }
+.belt-label .bl-pct { font-size: 12px; color: var(--tertiary); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.belt-body p.goal { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+.chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.lchip { display: flex; gap: 10px; align-items: flex-start; background: var(--fill-2); border-radius: 12px; padding: 11px 14px; color: var(--fg); font-size: 14px; line-height: 1.5; min-width: 0; transition: background .2s var(--ease); }
+.lchip:hover { background: var(--fill); text-decoration: none; }
+.lchip .lid { font-family: var(--font-mono); font-size: 11px; color: var(--tertiary); padding-top: 2px; }
+.lchip.pending { color: var(--tertiary); }
+
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tool-card { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: var(--radius); padding: 24px; color: var(--fg); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.tool-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.tool-card h3 { margin: 0; font-size: 19px; font-weight: 600; }
+.tool-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.tool-card::after { content: "開く ›"; margin-top: auto; padding-top: 8px; font-size: 14px; color: var(--link); }
+
+/* ---------- lesson ---------- */
+.lesson-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; max-width: 1080px; margin: 0 auto; }
+.lesson { background: var(--surface); border-radius: 28px; padding: clamp(22px, 5vw, 56px); box-shadow: var(--shadow-sm); }
+.lesson-head { padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.lesson-head .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.lesson-head .summary { color: var(--muted); font-size: 19px; line-height: 1.6; margin: 16px 0 0; max-width: 40em; }
+.goals { background: var(--fill-2); border-radius: 16px; padding: 18px 22px; margin: 24px 0 8px; }
+.goals p { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.goals ul { margin: 0; padding-left: 1.2em; font-size: 16px; }
+.prose { max-width: 40em; overflow-wrap: anywhere; }
+.prose h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -.02em; margin: 56px 0 12px; scroll-margin-top: 80px; }
+.prose h3 { font-size: 20px; font-weight: 600; margin: 32px 0 8px; }
+.prose p, .prose li { font-size: 17px; line-height: 1.85; }
+.prose li + li { margin-top: 4px; }
+.prose strong { font-weight: 600; }
+.prose code { font-family: var(--font-mono); font-size: .84em; background: var(--fill); padding: .12em .4em; border-radius: 6px; overflow-wrap: anywhere; }
+.prose blockquote { margin: 20px 0; padding: 2px 18px; border-left: 3px solid var(--line); color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 14px; max-width: 100%; box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
+.prose table, .cheat-table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.prose th, .prose td, .cheat-table th, .cheat-table td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+.prose th, .cheat-table th { background: var(--fill-2); font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose td code { white-space: nowrap; }
+
+.code { position: relative; margin: 20px 0; background: var(--code-bg); border-radius: 14px; max-width: 100%; }
+.code pre { margin: 0; padding: 18px 20px 16px; overflow-x: auto; }
+.code code.hljs { font-family: var(--font-mono); font-size: 13.5px; line-height: 1.7; color: var(--code-fg); background: none; padding: 0; white-space: pre; overflow-wrap: normal; }
+.code .code-lang { position: absolute; top: 8px; right: 70px; font-family: var(--font-mono); font-size: 10.5px; color: var(--tertiary); }
+.code .copy { position: absolute; top: 6px; right: 8px; font-size: 12px; padding: 3px 10px; border-radius: 980px; border: 0; background: var(--fill); color: var(--muted); cursor: pointer; opacity: .8; transition: opacity .2s; }
+.code:hover .copy { opacity: 1; }
+.code .copy:hover { color: var(--fg); }
+.hljs-comment, .hljs-quote { color: var(--sx-com); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name { color: var(--sx-kw); font-weight: 600; }
+.hljs-string, .hljs-attr + .hljs-string, .hljs-addition { color: var(--sx-str); }
+.hljs-attr, .hljs-attribute, .hljs-property { color: var(--sx-attr); }
+.hljs-number, .hljs-literal, .hljs-symbol { color: var(--sx-num); }
+.hljs-title, .hljs-section, .hljs-title.function_ { color: var(--sx-title); }
+.hljs-variable, .hljs-template-variable, .hljs-params { color: var(--sx-var); }
+.hljs-meta, .hljs-bullet { color: var(--sx-meta); }
+.hljs-deletion { color: var(--sx-del); }
+.hljs-emphasis { font-style: italic; } .hljs-strong { font-weight: 700; }
+
+.callout { margin: 24px 0; padding: 16px 20px; border-radius: 16px; background: var(--fill-2); }
+.callout > :last-child { margin-bottom: 0; }
+.callout p { margin: 6px 0; font-size: 16px; }
+.callout .callout-title { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.callout.tip { background: var(--ok-soft); } .callout.tip .callout-title { color: var(--ok); }
+.callout.warn { background: var(--bad-soft); } .callout.warn .callout-title { color: var(--bad); }
+.callout.note { background: var(--fill-2); } .callout.note .callout-title { color: var(--muted); }
+.callout.pro { background: var(--accent-soft); } .callout.pro .callout-title { color: var(--link); }
+
+.lab { margin: 40px 0; padding: 24px 26px; border-radius: 22px; background: var(--fill-2); }
+.lab-kicker { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent); }
+.lab h3 { margin: 2px 0 10px; font-size: 22px; font-weight: 700; }
+.lab ul:has(li.check) { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 1px; border-radius: 14px; overflow: hidden; }
+.lab li.check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: var(--surface); margin: 0; }
+.lab li.check + li.check { margin-top: 0; }
+.lab li.check input { margin-top: 6px; width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; }
+.lab li.check label { cursor: pointer; font-size: 16px; }
+.lab li.check:has(input:checked) label { color: var(--tertiary); text-decoration: line-through; text-decoration-color: var(--tertiary); }
+
+.quiz { margin: 36px 0; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px; background: var(--fill-2); font-size: 13px; color: var(--muted); }
+.quiz-head b { font-weight: 600; color: var(--fg); }
+.qitem { padding: 22px; border-top: 1px solid var(--line); }
+.qitem:first-of-type { border-top: 0; }
+.qtext { font-weight: 600; font-size: 17px; margin: 0 0 14px; line-height: 1.65; }
+.qtext .qn { font-family: var(--font-mono); font-size: 12px; color: var(--tertiary); margin-right: 6px; font-weight: 400; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; border: 1.5px solid transparent; background: var(--fill-2); border-radius: 12px; padding: 11px 14px; cursor: pointer; line-height: 1.6; font-size: 15.5px; transition: background .15s var(--ease), border-color .15s var(--ease); }
+.choice:hover:not([disabled]) { background: var(--fill); }
+.choice .mark { font-family: var(--font-mono); font-size: 12px; color: var(--tertiary); min-width: 16px; padding-top: 3px; }
+.choice.picked { border-color: var(--accent); background: var(--accent-soft); }
+.choice.correct { border-color: var(--green); background: var(--ok-soft); }
+.choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.choice[disabled] { cursor: default; }
+.choice code { font-family: var(--font-mono); font-size: .86em; background: var(--fill); padding: .1em .35em; border-radius: 5px; }
+.qfoot { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.verdict { font-weight: 600; font-size: 15px; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.explain { margin-top: 12px; padding: 14px 18px; border-radius: 14px; background: var(--fill-2); font-size: 15px; }
+.explain p { margin: 4px 0; }
+.explain code { font-family: var(--font-mono); font-size: .86em; }
+
+.lesson-end { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+.complete-box { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--fill-2); border-radius: 16px; padding: 18px 22px; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pager a { display: block; padding: 14px 18px; border-radius: 14px; color: var(--fg); background: var(--fill-2); min-width: 0; transition: background .2s var(--ease); }
+.pager a:hover { background: var(--fill); text-decoration: none; }
+.pager a small { display: block; color: var(--link); font-size: 13px; }
+.pager a.next { text-align: right; grid-column: 2; }
+
+.toc { position: sticky; top: calc(var(--top-h) + 32px + env(safe-area-inset-top, 0px)); align-self: start; font-size: 13px; max-height: calc(100vh - 120px); overflow: auto; padding-top: 8px; }
+.toc p { margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--tertiary); }
+.toc a { display: block; padding: 5px 0 5px 14px; color: var(--muted); border-left: 2px solid var(--line); line-height: 1.5; transition: color .2s; }
+.toc a:hover { color: var(--fg); text-decoration: none; }
+.toc a.on { color: var(--fg); font-weight: 600; border-left-color: var(--accent); }
+.pending-page { text-align: left; padding: 40px 0; color: var(--muted); }
+
+/* ---------- drill / exam ---------- */
+.panel { background: var(--surface); border-radius: 22px; padding: 26px 28px; box-shadow: var(--shadow-sm); }
+.drill-config { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.field select { font: inherit; font-size: 15px; color: var(--fg); background: var(--fill); border: 0; border-radius: 10px; padding: 8px 12px; }
+.boxes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 18px 0 4px; }
+.box { background: var(--fill-2); border-radius: 14px; padding: 12px 10px; text-align: center; }
+.box b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.box span { font-size: 12px; color: var(--muted); }
+.drill-stage { margin-top: 24px; }
+.drill-progress { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.result-big { font-family: var(--font-display); font-size: 64px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.exam-rules { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: 15px; }
+.certificate { border-radius: 28px; padding: 44px 28px; text-align: center; background: var(--surface); position: relative; box-shadow: var(--shadow-lg); }
+.certificate::before { content: ""; position: absolute; inset: 10px; border-radius: 20px; border: 1px solid var(--line); pointer-events: none; }
+.certificate h2 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); font-weight: 700; letter-spacing: -.025em; margin: 6px 0; }
+.review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.review-item { border-radius: 14px; padding: 14px 18px; background: var(--surface); font-size: 15px; box-shadow: var(--shadow-sm); }
+.review-item .ri-q { font-weight: 600; }
+.review-item .ri-a { color: var(--ok); margin-top: 4px; }
+
+/* ---------- cheats / glossary ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0; }
+.filter-bar input { font: inherit; font-size: 15px; padding: 9px 14px; border-radius: 10px; border: 0; background: var(--fill); color: var(--fg); min-width: 0; flex: 1 1 240px; outline: none; }
+.filter-bar input:focus { box-shadow: 0 0 0 3px var(--accent-soft), inset 0 0 0 1px var(--accent); }
+.tabchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabchips button { border: 0; background: var(--fill); border-radius: 980px; padding: 5px 14px; font-size: 13px; cursor: pointer; color: var(--fg); transition: background .2s var(--ease); }
+.tabchips button:hover { background: color-mix(in srgb, var(--fill) 100%, var(--fg) 6%); }
+.tabchips button.on { background: var(--fg); color: var(--bg); }
+.cheat-section { margin: 36px 0; }
+.cheat-section h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.cheat-section .cs-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.cheat-table td:first-child { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; color: var(--link); min-width: 180px; }
+.cheat-table td code { font-family: var(--font-mono); font-size: .88em; background: var(--fill); padding: .1em .35em; border-radius: 5px; }
+.cheat-table tr:last-child td { border-bottom: 0; }
+.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.gloss-item { background: var(--surface); border-radius: 16px; padding: 16px 18px; min-width: 0; box-shadow: var(--shadow-sm); }
+.gloss-item h3 { margin: 0; font-size: 15px; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0; }
+.gloss-item .rd { font-size: 12px; color: var(--tertiary); }
+.gloss-item p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; }
+.gloss-item code { font-family: var(--font-mono); font-size: .86em; background: var(--fill); padding: .1em .35em; border-radius: 5px; }
+.gloss-item .see { font-size: 13px; margin-top: 8px; display: inline-block; }
+
+.data-actions textarea { width: 100%; min-height: 120px; font-family: var(--font-mono); font-size: 12px; border-radius: 12px; border: 0; background: var(--fill); color: var(--fg); padding: 12px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 11px 22px; border-radius: 980px; font-size: 14px; font-weight: 500; z-index: 60; box-shadow: var(--shadow-lg); max-width: calc(100vw - 32px); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .lesson-wrap { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
+}
+@media (max-width: 1000px) {
+  .topnav { display: none; }
+  .icon-btn { display: inline-flex; }
+  .sidebar { transform: translateX(-102%); transition: transform .3s var(--ease); width: min(320px, 86vw); background: var(--bg); box-shadow: var(--shadow-lg); }
+  .app.nav-open .sidebar { transform: none; }
+  .main { margin-left: 0; }
+  .side-mobile-nav { display: flex !important; }
+}
+.side-mobile-nav { display: none; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.side-mobile-nav a { font-size: 13px; padding: 5px 12px; border-radius: 980px; background: var(--fill); color: var(--fg); }
+.side-mobile-nav a:hover { text-decoration: none; }
+@media (max-width: 760px) {
+  .main { padding-block: 28px 96px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 16px 18px 14px; }
+  .stat b { font-size: 28px; }
+  .belt-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 20px; }
+  .belt-label { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .belt-label .belt-bar { width: 40px; margin: 0; }
+  .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brand-text { font-size: 16px; }
+  .search-box { width: auto; flex: 1; min-width: 0; }
+  .search-box kbd { display: none; }
+  .lesson { border-radius: 22px; }
+  .qitem { padding: 18px; }
+  .lab { padding: 20px; }
+  .panel { padding: 20px; }
+}
+@media (max-width: 640px) {
+  .cheat-section .cheat-table, .cheat-section .cheat-table tbody, .cheat-section .cheat-table tr, .cheat-section .cheat-table td { display: block; width: 100%; }
+  .cheat-section .cheat-table tr { border-bottom: 1px solid var(--line); padding: 10px 14px; }
+  .cheat-section .cheat-table td { border: 0; padding: 0; min-width: 0 !important; }
+  .cheat-section .cheat-table td:first-child { white-space: normal; overflow-wrap: anywhere; margin-bottom: 2px; }
+  .lesson-wrap { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)) + 8px); }
+}
+@media (max-width: 420px) {
+  .brand-text { display: none; }
+  .pager { grid-template-columns: 1fr; }
+  .pager a.next { grid-column: 1; }
+}
+
+/* ---------- readings （よみかた） ---------- */
+.yomi { font-size: .78em; font-weight: 400; color: var(--muted); letter-spacing: 0; white-space: normal; }
+.cheat-table .yomi, .gloss-item .yomi { display: block; font-size: 12px; }
+
+/* ---------- figures ---------- */
+.fig { margin: 32px 0; padding: 22px 22px 20px; border-radius: 22px; background: var(--fill-2); min-width: 0; }
+.fig-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin: 0 0 16px; letter-spacing: -.01em; }
+.fig-cap { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.fig code { font-size: .88em; }
+.fig b { font-weight: 600; }
+
+.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+.flow li { position: relative; margin: 0; background: var(--surface); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: baseline; box-shadow: var(--shadow-sm); min-width: 0; }
+.flow li > b, .flow li > span:not(.flow-n) { grid-column: 2; min-width: 0; }
+.flow li > span:not(.flow-n) { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.flow-n { grid-row: 1 / span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--th, var(--accent)); color: var(--on-color); font-size: 13px; font-weight: 700; align-self: start; }
+.flow li + li::before { content: "↓"; position: absolute; left: 50%; top: -24px; transform: translateX(-50%); color: var(--tertiary); font-size: 16px; line-height: 20px; }
+@media (min-width: 900px) {
+  .flow.flow-row { flex-direction: row; gap: 28px; }
+  .flow.flow-row li { flex: 1 1 0; grid-template-columns: 1fr; }
+  .flow.flow-row li > b, .flow.flow-row li > span:not(.flow-n) { grid-column: 1; }
+  .flow.flow-row .flow-n { grid-row: auto; margin-bottom: 6px; }
+  .flow.flow-row li + li::before { content: "→"; left: -22px; top: 50%; transform: translateY(-50%); }
+}
+.flow-loop { margin: 14px 0 0; font-size: 14px; color: var(--th, var(--accent)); font-weight: 500; }
+.flow-loop span { font-size: 17px; }
+
+.stack { display: flex; gap: 12px; align-items: stretch; }
+.stack-axis { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 3em; flex-shrink: 0; font-size: 12px; line-height: 1.3; text-align: center; color: var(--muted); padding: 4px 0; }
+.stack-axis i { flex: 1; width: 2px; background: linear-gradient(var(--th, var(--accent)), var(--line)); border-radius: 1px; }
+.stack-list { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.stack-list li { margin: 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--th, var(--accent)) calc(var(--lv) * 16%), var(--surface)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; align-items: baseline; min-width: 0; }
+.stack-list li:first-child { box-shadow: inset 0 0 0 1.5px var(--th, var(--accent)); }
+.stack-list li > span { font-size: 13px; color: var(--muted); }
+
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.cmp section { background: var(--surface); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); min-width: 0; }
+.cmp h4 { margin: 0; font-size: 16px; font-family: var(--font-display); }
+.cmp-sub { margin: 2px 0 0; font-size: 13px; color: var(--th, var(--accent)); font-weight: 500; }
+.cmp ul { margin: 10px 0 0; padding-left: 1.1em; }
+.cmp li { font-size: 14px; line-height: 1.6; margin: 4px 0; }
+
+.tree { list-style: none; margin: 0; padding: 14px 16px; background: var(--surface); border-radius: 14px; overflow-x: auto; }
+.tree li { margin: 0; display: flex; align-items: baseline; gap: 0 12px; padding: 3px 0; }
+.tree .tree-n { flex-shrink: 0; }
+.tree-d { flex: 1; min-width: 7em; line-height: 1.5; }
+@media (max-width: 640px) {
+  .tree li { display: block; padding: 4px 0; }
+  .tree-d { display: block; padding-left: calc(var(--d, 0) * 25px + 12px); font-size: 12px; }
+}
+.tree .tree-n { background: none; padding: 0; font-size: 14px; white-space: pre; color: var(--fg); }
+.tree .tree-n.dir { font-weight: 600; color: var(--link); }
+.tree .tree-p { color: var(--tertiary); }
+.tree-d { font-size: 13px; color: var(--muted); }
+
+.scr { border-radius: 12px; background: var(--term-bg); color: var(--term-fg); overflow: hidden; }
+.scr-bar { display: flex; gap: 8px; padding: 10px 14px 0; }
+.scr-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--term-red); }
+.scr-bar i:nth-child(2) { background: var(--term-yellow); } .scr-bar i:nth-child(3) { background: var(--term-green); }
+.scr pre { margin: 0; padding: 12px 18px 16px; font-family: var(--font-mono); font-size: 13px; line-height: 1.75; overflow-x: auto; white-space: pre; background: none; color: inherit; }
+.scr-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--term-you); color: #1d1d1f; font-family: var(--font-body); font-size: 12px; font-weight: 700; margin-left: 8px; vertical-align: 1px; }
+.scr-notes { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.scr-notes li { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.6; }
+.scr-notes .scr-badge { margin-left: 0; flex-shrink: 0; }
+@media (max-width: 640px) { .fig { padding: 18px 14px 16px; border-radius: 18px; } }
+
+/* ---------- lesson: study-friendly color & hierarchy ---------- */
+.lesson { --th: var(--accent); }
+.lesson-head::before { content: ""; display: block; width: 56px; height: 6px; border-radius: 3px; background: var(--th); margin-bottom: 18px; }
+.lesson-head .eyebrow { color: var(--th); font-weight: 600; }
+.goals { background: color-mix(in srgb, var(--th) 8%, var(--surface)); border-radius: 18px; padding: 18px 22px; }
+.goals p { color: var(--th); font-size: 13px; letter-spacing: .02em; }
+.goals ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.goals li { position: relative; padding-left: 30px; line-height: 1.6; }
+.goals li::before { content: "✓"; position: absolute; left: 0; top: .2em; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--th); color: var(--on-color); font-size: 12px; font-weight: 700; }
+
+.prose h2 { display: flex; gap: 12px; align-items: flex-start; padding-top: 22px; border-top: 1px solid var(--line); }
+.prose h2:first-child { border-top: 0; padding-top: 0; }
+.h2n { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--th); color: var(--on-color); font-size: 17px; font-weight: 700; letter-spacing: 0; margin-top: 1px; }
+.recap-h .h2n { font-size: 0; }
+.recap-h .h2n::before { content: "✓"; font-size: 18px; }
+.prose h3 { color: var(--th); }
+.prose p { margin: 0 0 1.1em; }
+
+/* key phrases read like a highlighter pen */
+.prose strong { font-weight: 700; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--th) 22%, transparent) 60%); padding: 0 .08em; border-radius: 2px; }
+.prose .callout.terms strong, .prose .fig strong, .prose th strong { background: none; padding: 0; }
+
+.prose th, .cheat-table th { background: color-mix(in srgb, var(--th, var(--accent)) 9%, var(--surface)); color: var(--fg); }
+
+/* callouts: one color and one icon per kind */
+.callout { border-radius: 18px; padding: 16px 20px 14px; }
+.callout .callout-title { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.callout .ci { flex-shrink: 0; }
+.callout.tip { background: var(--tip-soft); } .callout.tip .callout-title { color: var(--tip); }
+.callout.warn { background: var(--warn-bg); } .callout.warn .callout-title { color: var(--warn-ink); }
+.callout.note { background: var(--fill-2); } .callout.note .callout-title { color: var(--muted); }
+.callout.pro { background: var(--pro-soft); } .callout.pro .callout-title { color: var(--pro); }
+.callout.work { background: color-mix(in srgb, var(--th) 8%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--th) 45%, transparent); }
+.callout.work .callout-title { color: var(--th); }
+
+/* このレッスンの言葉: vocabulary cards */
+.callout.terms { background: color-mix(in srgb, var(--th) 6%, var(--surface-2)); padding: 18px; }
+.callout.terms .callout-title { color: var(--th); }
+.callout.terms ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.callout.terms li { margin: 0; background: var(--surface); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.callout.terms .t-term { font-weight: 700; font-size: 16px; line-height: 1.45; color: var(--fg); }
+.callout.terms .t-def { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+
+/* まとめ: a checklist card */
+.prose ul.recap { list-style: none; padding: 18px 20px; margin: 6px 0 8px; border-radius: 18px; background: color-mix(in srgb, var(--th) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; }
+.prose ul.recap li { position: relative; padding-left: 34px; margin: 0; line-height: 1.7; }
+.prose ul.recap li::before { content: "✓"; position: absolute; left: 0; top: .25em; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--th); color: var(--on-color); font-size: 12px; font-weight: 700; }
+@media (max-width: 640px) {
+  .prose h2 { font-size: 23px; gap: 10px; }
+  .h2n { width: 30px; height: 30px; font-size: 15px; border-radius: 10px; }
+}
+
+/* home: each belt carries its study color */
+.belt-row { box-shadow: var(--shadow-sm), inset 4px 0 0 var(--th, var(--accent)); }
+.belt-row .bl-name { color: var(--th, var(--fg)); }
+.belt-row .goal { color: var(--fg); }
+.belt-row .lchip:hover { background: color-mix(in srgb, var(--th, var(--accent)) 10%, var(--surface)); }
+.belt-row .dot.done { background: var(--th, var(--green)); border-color: var(--th, var(--green)); }
+</style>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="目次を開く" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">道</span>
+      <span class="brand-text">Claude Code 道場</span>
+    </a>
+    <nav class="topnav" aria-label="主要メニュー">
+      <a href="#home" data-nav="home">稽古場</a>
+      <a href="#drill" data-nav="drill">復習ドリル</a>
+      <a href="#cheats" data-nav="cheats">早見表</a>
+      <a href="#glossary" data-nav="glossary">用語集</a>
+      <a href="#exam" data-nav="exam">昇段審査</a>
+    </nav>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="レッスン・コマンドを検索" autocomplete="off" aria-label="検索">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" hidden></div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="カリキュラム">
+    <div class="side-progress" id="sideProgress"></div>
+    <div id="sideNav"></div>
+    <div class="side-foot">
+      <a href="#progress">進捗とデータ</a>
+      <span id="syncState" class="sync"></span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="loading" id="loading">稽古場を準備しています…</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>(() => {
+"use strict";
+
+// ---------------------------------------------------------------- helpers
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const now = () => Date.now();
+const DAY = 86400000;
+const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const BELT_VAR = (id) => `var(--belt-${id})`;
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2600);
+}
+
+// ---------------------------------------------------------------- field log
+// A short record of page loads, link taps and errors. It is saved next to the
+// progress in the cloud, so a problem seen only in a viewer we cannot open
+// ourselves (the iPhone app) can be read back afterwards instead of guessed.
+const BUILD = "2026-12-09-site";
+const LOG_KEY = "ccdojo-log-v1";
+let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
+let logTimer, logRef = null;
+function log(k, x = {}) {
+  LOG.push({ t: now(), k, ...x }); LOG = LOG.slice(-150);
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(LOG)); } catch {}
+  clearTimeout(logTimer); logTimer = setTimeout(pushLog, 1500);
+}
+async function pushLog() { if (!logRef) return; try { await logRef.set({ build: BUILD, entries: LOG }); } catch {} }
+// The iPhone app may start each visit with empty local storage, so the
+// entries already in the cloud are read back and kept, not overwritten.
+async function attachLog(ref) {
+  try {
+    const snap = await ref.get();
+    const old = snap.exists ? snap.data().entries || [] : [];
+    const seen = new Set(LOG.map((e) => e.t + e.k));
+    LOG = [...old.filter((e) => !seen.has(e.t + e.k)), ...LOG].sort((a, b) => a.t - b.t).slice(-150);
+  } catch {}
+  logRef = ref; pushLog();
+}
+window.addEventListener("pagehide", (e) => { log("hide", { kept: e.persisted }); pushLog(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) log("show"); });
+document.addEventListener("visibilitychange", () => log(document.hidden ? "bg" : "fg"));
+const msg = (e) => String(e?.message || e).slice(0, 200);
+window.addEventListener("error", (e) => log("err", { m: msg(e), at: `${e.lineno}:${e.colno}` }));
+window.addEventListener("unhandledrejection", (e) => log("rej", { m: msg(e.reason) }));
+
+// ---------------------------------------------------------------- taps
+// Every in-page link is handled here, on window in the capture phase. That
+// runs before any listener the viewer adds to the page, so the viewer cannot
+// cancel a tap before we see it, whatever order its script loads in. If no
+// click arrives at all after a short tap, the touch itself is used instead.
+let lastNavAt = 0, touchNavAt = 0; // touchNavAt: when the touch fallback last opened a page
+function linkOf(el) {
+  const a = el?.closest?.('a[href^="#"]');
+  if (!a) return null;
+  const name = a.getAttribute("href").slice(1);
+  return a.dataset.target || name ? { a, name, target: a.dataset.target } : null;
+}
+function follow(t, via) {
+  lastNavAt = now();
+  if (t.target) { document.getElementById(t.target)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.a.closest("#searchResults")) {
+    if (t.a.dataset.cheat) cheatTab = t.a.dataset.cheat;
+    const s = $("#search"); if (s) s.value = "";
+    $("#searchResults").hidden = true;
+  }
+  log("nav", { via, to: t.name });
+  go(t.name);
+}
+window.addEventListener("click", (e) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const t = linkOf(e.target); if (!t) return;
+  e.preventDefault();
+  // Note whether the tap made it through the page untouched; if it did not,
+  // something in the viewer is swallowing link taps.
+  setTimeout(() => { if (!e.__dojoBubbled && !t.target) log("swallowed", { to: t.name }); }, 0);
+  // A click arriving after the touch fallback already opened a page belongs to
+  // that same tap; on the new page it could land on a different link, so drop it.
+  if (now() - touchNavAt < 1000) return;
+  follow(t, "click");
+}, true);
+window.addEventListener("click", (e) => { e.__dojoBubbled = true; });
+let touch = null;
+window.addEventListener("touchstart", (e) => {
+  const p = e.touches[0];
+  touch = e.touches.length === 1 ? { x: p.clientX, y: p.clientY, at: now(), t: linkOf(e.target) } : null;
+}, { capture: true, passive: true });
+window.addEventListener("touchend", (e) => {
+  const s = touch; touch = null;
+  if (!s?.t) return;
+  const p = e.changedTouches[0];
+  if (Math.hypot(p.clientX - s.x, p.clientY - s.y) > 10 || now() - s.at > 700) return;
+  const endAt = now();
+  setTimeout(() => { if (lastNavAt < endAt) { touchNavAt = now(); follow(s.t, "touch"); } }, 450);
+}, { capture: true, passive: true });
+
+let D = null; // data.json
+
+// ---------------------------------------------------------------- progress store
+const LS_KEY = "ccdojo-progress-v1";
+const blank = () => ({ v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, last: null, updated: 0, resetAt: 0 });
+let P = blank();
+let remote = { db: null, ref: null, state: "local" };
+
+function lsRead() { try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch { return null; } }
+function lsWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {} }
+
+function merge(a, b) {
+  if (!b) return a;
+  // A reset on any device wins over records that were saved before it.
+  const ra = a.resetAt || 0, rb = b.resetAt || 0;
+  if (rb > ra && (a.updated || 0) <= rb) return { ...blank(), ...b };
+  if (ra > rb && (b.updated || 0) <= ra) return { ...blank(), ...a };
+  const out = blank();
+  out.resetAt = Math.max(ra, rb);
+  out.done = { ...b.done, ...a.done };
+  for (const k of Object.keys(out.done)) out.done[k] = Math.min(a.done?.[k] ?? Infinity, b.done?.[k] ?? Infinity);
+  out.checks = { ...b.checks, ...a.checks };
+  out.visited = { ...b.visited, ...a.visited };
+  out.quiz = { ...b.quiz };
+  for (const [k, v] of Object.entries(a.quiz || {})) if (!out.quiz[k] || (v.last || 0) >= (out.quiz[k].last || 0)) out.quiz[k] = v;
+  const ex = new Map();
+  for (const e of [...(b.exams || []), ...(a.exams || [])]) ex.set(e.at, e);
+  out.exams = [...ex.values()].sort((x, y) => x.at - y.at).slice(-50);
+  out.last = (a.updated || 0) >= (b.updated || 0) ? a.last : b.last;
+  out.updated = Math.max(a.updated || 0, b.updated || 0);
+  return out;
+}
+
+let saveTimer;
+function save() {
+  P.updated = now();
+  lsWrite();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushRemote, 1500);
+}
+let pushing = false, pushAgain = false;
+async function pushRemote() {
+  if (!remote.ref) return;
+  if (pushing) { pushAgain = true; return; }
+  pushing = true;
+  try { await remote.ref.set(JSON.parse(JSON.stringify(P))); setSync("クラウドに保存済み"); }
+  catch (e) { setSync("この端末にのみ保存"); }
+  pushing = false;
+  if (pushAgain) { pushAgain = false; pushRemote(); }
+}
+function setSync(t) { const el = $("#syncState"); if (el) el.textContent = t; }
+
+async function initRemote() {
+  try {
+    if (!window.claude?.use) { setSync("この端末に保存"); return; }
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid) { setSync("この端末に保存"); return; }
+    const ref = db.doc(`data/users/${uid}/progress`);
+    const snap = await Promise.race([ref.get(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000))]);
+    remote = { db, ref, state: "cloud" };
+    attachLog(db.doc(`data/users/${uid}/log`));
+    if (snap.exists) {
+      P = merge(P, snap.data());
+      lsWrite();
+      refreshAll();
+    }
+    setSync("クラウドと同期中");
+    if (!snap.exists && P.updated) pushRemote();
+  } catch { setSync("この端末に保存"); }
+}
+
+// ---------------------------------------------------------------- derived
+const readyLessons = () => D.order.filter((id) => D.lessons[id].ready);
+const beltOf = (id) => D.belts.find((b) => b.id === D.lessons[id].belt);
+function beltStats(b) {
+  const ids = b.lessons.filter((id) => D.lessons[id].ready);
+  const done = ids.filter((id) => P.done[id]).length;
+  return { total: b.lessons.length, ready: ids.length, done, earned: ids.length > 0 && ids.length === b.lessons.length && done === ids.length };
+}
+function rank() {
+  let r = null;
+  for (const b of D.belts) { if (beltStats(b).earned) r = b; else break; }
+  const passed = P.exams.some((e) => e.passed);
+  if (r && r.id === "k" && passed) return { label: "黒帯 初段", belt: "k" };
+  return r ? { label: r.name, belt: r.id } : { label: "無級", belt: null };
+}
+function lessonQuizState(id) {
+  const ids = D.lessons[id].quizIds || [];
+  const answered = ids.filter((q) => P.quiz[q]).length;
+  const correct = ids.filter((q) => P.quiz[q]?.lastOk).length;
+  return { total: ids.length, answered, correct };
+}
+function lessonProgress(id) {
+  if (P.done[id]) return 1;
+  const l = D.lessons[id];
+  if (!l.ready) return 0;
+  const q = lessonQuizState(id);
+  return q.total ? Math.min(0.95, q.correct / q.total) : (P.visited[id] ? 0.1 : 0);
+}
+function nextLesson() {
+  const ids = readyLessons();
+  if (P.last && D.lessons[P.last]?.ready && !P.done[P.last]) return P.last;
+  return ids.find((id) => !P.done[id]) || null;
+}
+const BOX_INTERVAL = [0, 0, 1, 3, 7, 16]; // days by box 1..5
+function isDue(qid) { const s = P.quiz[qid]; if (!s) return false; return now() - (s.last || 0) >= BOX_INTERVAL[s.box || 1] * DAY; }
+function recordAnswer(qid, ok) {
+  const s = P.quiz[qid] || { box: 0, seen: 0, ok: 0 };
+  s.seen = (s.seen || 0) + 1;
+  if (ok) s.ok = (s.ok || 0) + 1;
+  s.box = ok ? Math.min(5, (s.box || 0) + 1) : 1;
+  s.lastOk = ok; s.last = now();
+  P.quiz[qid] = s;
+  save();
+}
+
+// ---------------------------------------------------------------- sidebar
+const closedBelts = new Set((() => { try { return JSON.parse(localStorage.getItem("ccdojo-closed") || "[]"); } catch { return []; } })());
+function renderSidebar(activeId) {
+  const r = rank();
+  const ready = readyLessons();
+  const done = ready.filter((id) => P.done[id]).length;
+  $("#sideProgress").innerHTML = `
+    <div class="side-mobile-nav"><a href="#home">稽古場</a><a href="#drill">復習ドリル</a><a href="#cheats">早見表</a><a href="#glossary">用語集</a><a href="#exam">昇段審査</a></div>
+    <div class="sp-row" style="margin-top:8px"><span>現在の段位</span><span>${done} / ${D.order.length} 修了</span></div>
+    <div class="sp-rank">${esc(r.label)}</div>
+    <div class="bar"><i style="width:${pct(done, D.order.length)}%"></i></div>`;
+  $("#sideNav").innerHTML = D.belts.map((b) => {
+    const st = beltStats(b);
+    return `<div class="belt-group ${closedBelts.has(b.id) ? "closed" : ""}" data-belt="${b.id}">
+      <button class="belt-head" type="button" aria-expanded="${!closedBelts.has(b.id)}">
+        <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        <span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span>
+        <span><span class="bh-name">${esc(b.name)}</span> <span class="bh-theme">${esc(b.theme)}</span></span>
+        <span class="bh-count">${st.done}/${st.total}</span>
+      </button>
+      <ul class="lesson-list">${b.lessons.map((id) => {
+        const l = D.lessons[id]; const p = lessonProgress(id);
+        const dot = p >= 1 ? "done" : p > 0 ? "part" : "";
+        return `<li><a href="#l-${id}" class="${id === activeId ? "active" : ""} ${l.ready ? "" : "pending"}" data-lesson="${id}">
+          <span class="dot ${dot}" style="--p:${Math.round(p * 100)}%"></span><span>${esc(l.title)}</span></a></li>`;
+      }).join("")}</ul></div>`;
+  }).join("");
+  $$(".belt-head", $("#sideNav")).forEach((btn) => btn.addEventListener("click", () => {
+    const g = btn.closest(".belt-group"); const id = g.dataset.belt;
+    g.classList.toggle("closed");
+    if (g.classList.contains("closed")) closedBelts.add(id); else closedBelts.delete(id);
+    btn.setAttribute("aria-expanded", String(!g.classList.contains("closed")));
+    try { localStorage.setItem("ccdojo-closed", JSON.stringify([...closedBelts])); } catch {}
+  }));
+}
+
+// ---------------------------------------------------------------- quiz component
+// mode: "lesson" | "drill" | "exam"
+function quizBlock(qids, { mode = "lesson", title = "確認問題", onAnswer } = {}) {
+  const wrap = document.createElement("div");
+  wrap.className = "quiz";
+  wrap.innerHTML = `<div class="quiz-head"><b>${esc(title)}</b><span class="qscore"></span></div>`;
+  let ok = 0, ans = 0;
+  const updateScore = () => { if (mode === "lesson") $(".qscore", wrap).textContent = `${ans}/${qids.length} 回答 ・ 正解 ${ok}`; };
+  qids.forEach((qid, idx) => {
+    const q = D.quizzes[qid]; if (!q) return;
+    const order = shuffle(q.choices.map((_, i) => i));
+    const item = document.createElement("div");
+    item.className = "qitem";
+    const prev = P.quiz[qid];
+    item.innerHTML = `<p class="qtext"><span class="qn">Q${idx + 1}</span>${q.q}${q.multi ? ' <span class="pill accent">複数選択</span>' : ""}</p>
+      <div class="choices">${order.map((ci, k) => `<button type="button" class="choice" data-ci="${ci}"><span class="mark">${"ABCDEFG"[k]}</span><span>${q.choices[ci]}</span></button>`).join("")}</div>
+      <div class="qfoot">${q.multi ? '<button type="button" class="btn check-btn">答え合わせ</button>' : ""}
+      ${mode === "lesson" && prev ? `<span class="pill ${prev.lastOk ? "ok" : "bad"}">前回: ${prev.lastOk ? "正解" : "不正解"}</span>` : ""}
+      <span class="verdict"></span></div>`;
+    const picked = new Set();
+    const finish = () => {
+      const correct = q.answer.length === picked.size && q.answer.every((a) => picked.has(a));
+      $$(".choice", item).forEach((b) => {
+        const ci = Number(b.dataset.ci); b.disabled = true;
+        if (mode !== "exam") {
+          if (q.answer.includes(ci)) b.classList.add("correct");
+          else if (picked.has(ci)) b.classList.add("wrong");
+        }
+      });
+      const chk = $(".check-btn", item); if (chk) chk.remove();
+      if (mode !== "exam") {
+        const v = $(".verdict", item);
+        v.textContent = correct ? "正解" : "不正解"; v.className = `verdict ${correct ? "ok" : "bad"}`;
+        const ex = document.createElement("div"); ex.className = "explain"; ex.innerHTML = q.explain || "";
+        item.appendChild(ex);
+        recordAnswer(qid, correct);
+      }
+      ans++; if (correct) ok++;
+      updateScore();
+      onAnswer && onAnswer(qid, correct, [...picked]);
+      if (mode === "lesson") renderSidebar(currentLesson);
+    };
+    $$(".choice", item).forEach((b) => b.addEventListener("click", () => {
+      const ci = Number(b.dataset.ci);
+      if (q.multi) { if (picked.has(ci)) { picked.delete(ci); b.classList.remove("picked"); } else { picked.add(ci); b.classList.add("picked"); } }
+      else { picked.add(ci); b.classList.add("picked"); finish(); }
+    }));
+    const chk = $(".check-btn", item);
+    if (chk) chk.addEventListener("click", () => { if (!picked.size) { toast("選択肢を選んでください"); return; } finish(); });
+    wrap.appendChild(item);
+  });
+  updateScore();
+  return wrap;
+}
+
+// ---------------------------------------------------------------- views
+const main = () => $("#main");
+let currentLesson = null;
+let tocObserver = null;
+
+function setActiveNav(name) { $$(".topnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === name)); }
+
+function viewHome() {
+  setActiveNav("home");
+  const ready = readyLessons();
+  const done = ready.filter((id) => P.done[id]).length;
+  const qAll = Object.keys(D.quizzes).filter((k) => !k.startsWith("x-"));
+  const qOk = qAll.filter((k) => P.quiz[k]?.lastOk).length;
+  const due = qAll.filter(isDue).length;
+  const nx = nextLesson();
+  const r = rank();
+  main().innerHTML = `<div class="page wide">
+    <section class="hero">
+      <p class="eyebrow">Claude Code ${esc(D.version)} 対応 ・ 全 ${D.order.length} レッスン</p>
+      <h1>Claude Code を、<br><em>やさしく知る。</em></h1>
+      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。むずかしい言葉をかみくだいて、白帯から黒帯までの 6 本の帯に整理しました。読んで、確認問題を解いて、復習する。スマホだけで身につきます。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#l-${nx || D.order[0]}">${nx && P.visited[nx] ? "続きから稽古する" : "稽古を始める"}</a>
+        <a class="more" href="#glossary">用語集を見る</a>
+      </div>
+      <ol class="how-steps" aria-label="学び方">
+        <li><b>読む</b><span>1 レッスン 5〜15 分。出てくる言葉はその場で説明します。</span></li>
+        <li><b>解く</b><span>確認問題で、分かったつもりをなくします。</span></li>
+        <li><b>復習する</b><span>間違えた問題は、日をおいてもう一度出てきます。</span></li>
+      </ol>
+    </section>
+    <div class="stats">
+      <div class="stat"><b>${esc(r.label)}</b><span>現在の段位</span></div>
+      <div class="stat"><b>${done}<small style="font-size:15px;color:var(--muted)"> / ${D.order.length}</small></b><span>修了レッスン</span></div>
+      <div class="stat"><b>${qOk}<small style="font-size:15px;color:var(--muted)"> / ${qAll.length}</small></b><span>正解済みの問題</span></div>
+      <div class="stat"><b>${due}</b><span>今日の復習</span></div>
+    </div>
+    ${!ready.length ? "" : nx ? `<div class="next-up"><div><div class="nu-label">${P.visited[nx] ? "続きから" : "次の稽古"}</div><div class="nu-title">${esc(beltOf(nx).name)} ・ ${esc(D.lessons[nx].title)}</div></div><a class="btn primary" href="#l-${nx}">レッスンを開く</a></div>`
+      : `<div class="next-up"><div><div class="nu-label">全レッスン修了</div><div class="nu-title">昇段審査で黒帯初段に挑戦しましょう</div></div><a class="btn primary" href="#exam">昇段審査へ</a></div>`}
+    <h2 class="section-title">稽古の道筋</h2>
+    <p class="section-sub">帯の中のレッスンをすべて修了すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
+    <div class="belt-track">${D.belts.map((b) => {
+      const st = beltStats(b);
+      return `<div class="belt-row" style="--th:var(--th-${b.id})">
+        <div class="belt-label"><div class="belt-bar" style="background:${BELT_VAR(b.id)}"></div><div><div class="bl-name">${esc(b.name)}</div><div class="bl-theme">${esc(b.theme)}</div><div class="bl-pct">${st.done}/${st.total} 修了${st.earned ? " ・ 取得済み" : ""}</div></div></div>
+        <div class="belt-body"><p class="goal">${esc(b.goal)}</p>
+          <div class="chip-grid">${b.lessons.map((id) => { const l = D.lessons[id]; const p = lessonProgress(id);
+            return `<a class="lchip ${l.ready ? "" : "pending"}" href="#l-${id}"><span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span><span>${esc(l.title)}</span></a>`; }).join("")}</div>
+        </div></div>`;
+    }).join("")}</div>
+    <h2 class="section-title">稽古道具</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="#drill"><h3>復習ドリル</h3><p>間違えた問題ほど早く再出題される間隔反復方式。${due ? `今日は ${due} 問が復習待ちです。` : "全レッスンの問題から出題します。"}</p></a>
+      <a class="tool-card" href="#cheats"><h3>早見表</h3><p>ショートカット、スラッシュコマンド、CLI フラグ、設定キー、Hook イベントを一覧で引けます。</p></a>
+      <a class="tool-card" href="#glossary"><h3>用語集</h3><p>エージェントループ、コンテキスト、MCP など、Claude Code の頻出用語をまとめています。</p></a>
+      <a class="tool-card" href="#exam"><h3>昇段審査</h3><p>全範囲から 40 問。正答率 80% 以上で合格です。黒帯取得後の合格で初段になります。</p></a>
+    </div>
+  </div>`;
+}
+
+function viewLesson(id) {
+  const l = D.lessons[id];
+  if (!l) return viewHome();
+  setActiveNav("");
+  currentLesson = id;
+  const b = beltOf(id);
+  const idx = D.order.indexOf(id);
+  const prev = D.order[idx - 1], next = D.order[idx + 1];
+  if (!l.ready) {
+    main().innerHTML = `<div class="page"><p class="eyebrow">${esc(b.name)} ・ ${esc(b.theme)}</p><h1>${esc(l.title)}</h1><p class="pending-page">このレッスンは準備中です。</p></div>`;
+    return;
+  }
+  P.visited[id] = P.visited[id] || now(); P.last = id; save();
+  const q = lessonQuizState(id);
+  main().innerHTML = `<div class="lesson-wrap">
+    <article class="lesson" style="min-width:0;--th:var(--th-${b.id})">
+      <header class="lesson-head">
+        <p class="eyebrow"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ・ ${esc(b.theme)} ・ ${idx + 1} / ${D.order.length}</p>
+        <h1>${esc(l.title)}</h1>
+        <div class="meta"><span class="pill">約 ${l.minutes} 分</span><span class="pill">確認問題 ${q.total} 問</span>${P.done[id] ? '<span class="pill ok">修了</span>' : ""}</div>
+        ${l.summary ? `<p class="summary">${esc(l.summary)}</p>` : ""}
+      </header>
+      ${l.goals.length ? `<div class="goals"><p>このレッスンのゴール</p><ul>${l.goals.map((g) => `<li>${g}</li>`).join("")}</ul></div>` : ""}
+      <div class="prose" id="prose">${l.html}</div>
+      <div class="lesson-end">
+        <div class="complete-box">
+          <div><b>${P.done[id] ? "修了済みです" : "読み終えたら修了にしましょう"}</b><div style="font-size:13px;color:var(--muted)" id="qsum"></div></div>
+          <button type="button" class="btn ${P.done[id] ? "" : "primary"}" id="doneBtn">${P.done[id] ? "修了を取り消す" : "このレッスンを修了する"}</button>
+        </div>
+        <nav class="pager" aria-label="前後のレッスン">
+          ${prev ? `<a href="#l-${prev}"><small>前のレッスン</small>${esc(D.lessons[prev].title)}</a>` : "<span></span>"}
+          ${next ? `<a class="next" href="#l-${next}"><small>次のレッスン</small>${esc(D.lessons[next].title)}</a>` : ""}
+        </nav>
+      </div>
+    </article>
+    <nav class="toc" aria-label="このページの目次"><p>目次</p>${l.toc.map((t) => `<a href="#l-${id}" data-target="${t.id}">${esc(t.text)}</a>`).join("")}</nav>
+  </div>`;
+  // mount quizzes
+  $$(".quiz-mount", main()).forEach((m, i) => {
+    const ids = m.dataset.quiz.split(",").filter(Boolean);
+    m.replaceWith(quizBlock(ids, { mode: "lesson", title: `確認問題`, onAnswer: updateQsum }));
+  });
+  $("#doneBtn").addEventListener("click", () => {
+    if (P.done[id]) delete P.done[id]; else { P.done[id] = now(); toast(`「${l.title}」を修了しました`); }
+    save(); const y = window.scrollY; viewLesson(id); window.scrollTo(0, y); renderSidebar(id);
+    const st = beltStats(b); if (P.done[id] && st.earned) toast(`${b.name}を取得しました`);
+  });
+  function updateQsum() {
+    const s = lessonQuizState(id);
+    $("#qsum").textContent = s.total ? `確認問題: ${s.answered}/${s.total} 回答 ・ 正解 ${s.correct}` : "";
+  }
+  updateQsum();
+  // toc
+  if (tocObserver) tocObserver.disconnect();
+  tocObserver = new IntersectionObserver((ents) => {
+    ents.forEach((en) => { if (en.isIntersecting) $$(".toc a").forEach((a) => a.classList.toggle("on", a.dataset.target === en.target.id)); });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  $$(".prose h2[id]").forEach((h) => tocObserver.observe(h));
+}
+
+// ---------- drill
+function viewDrill() {
+  setActiveNav("drill");
+  const qAll = Object.keys(D.quizzes).filter((k) => !k.startsWith("x-"));
+  const boxCount = [1, 2, 3, 4, 5].map((n) => qAll.filter((k) => (P.quiz[k]?.box || 0) === n).length);
+  const unseen = qAll.filter((k) => !P.quiz[k]).length;
+  const due = qAll.filter(isDue).length;
+  main().innerHTML = `<div class="page">
+    <p class="eyebrow">間隔反復</p><h1>復習ドリル</h1>
+    <p class="lede">正解した問題は 1 → 3 → 7 → 16 日と間隔をあけて再出題し、間違えた問題はすぐに戻ってきます。毎日少しずつ解くのが一番の近道です。</p>
+    <div class="panel" style="margin-top:20px">
+      <div class="boxes">${boxCount.map((c, i) => `<div class="box"><b>${c}</b><span>箱 ${i + 1}${i === 4 ? "（定着）" : ""}</span></div>`).join("")}</div>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 16px">未出題 ${unseen} 問 ・ 今日の復習 ${due} 問</p>
+      <div class="drill-config">
+        <label class="field" for="dScope">範囲<select id="dScope"><option value="all">全範囲</option>${D.belts.map((b) => `<option value="${b.id}">${esc(b.name)}（${esc(b.theme)}）</option>`).join("")}<option value="done">修了したレッスンのみ</option></select></label>
+        <label class="field" for="dMode">出題<select id="dMode"><option value="smart">復習優先 + 新規</option><option value="wrong">間違えた問題だけ</option><option value="random">ランダム</option></select></label>
+        <label class="field" for="dCount">問題数<select id="dCount"><option>10</option><option>20</option><option>30</option></select></label>
+        <button type="button" class="btn primary" id="dStart">ドリルを始める</button>
+      </div>
+    </div>
+    <div class="drill-stage" id="dStage"></div>
+  </div>`;
+  $("#dStart").addEventListener("click", () => {
+    const scope = $("#dScope").value, mode = $("#dMode").value, count = Number($("#dCount").value);
+    let pool = qAll.filter((k) => {
+      const l = D.quizzes[k].lesson;
+      if (scope === "all") return true;
+      if (scope === "done") return !!P.done[l];
+      return D.lessons[l]?.belt === scope;
+    });
+    let picks;
+    if (mode === "wrong") picks = shuffle(pool.filter((k) => P.quiz[k] && !P.quiz[k].lastOk));
+    else if (mode === "random") picks = shuffle(pool);
+    else {
+      const d = shuffle(pool.filter(isDue)).sort((a, b) => (P.quiz[a].box || 0) - (P.quiz[b].box || 0));
+      const n = shuffle(pool.filter((k) => !P.quiz[k]));
+      const rest = shuffle(pool.filter((k) => P.quiz[k] && !isDue(k)));
+      picks = [...d, ...n, ...rest];
+    }
+    picks = picks.slice(0, count);
+    if (!picks.length) { $("#dStage").innerHTML = `<p class="panel">条件に合う問題がありません。範囲か出題方法を変えてください。</p>`; return; }
+    runDrill(picks);
+  });
+}
+function runDrill(picks) {
+  const stage = $("#dStage");
+  let i = 0, ok = 0; const wrong = [];
+  const step = () => {
+    if (i >= picks.length) {
+      stage.innerHTML = `<div class="panel"><p class="eyebrow">結果</p><div class="result-big">${ok} / ${picks.length}</div>
+        <p style="color:var(--muted)">正答率 ${pct(ok, picks.length)}%。${wrong.length ? "間違えた問題は箱 1 に戻り、次回すぐに出題されます。" : "全問正解です。"}</p>
+        ${wrong.length ? `<div class="review-list">${wrong.map((q) => `<div class="review-item"><div class="ri-q">${D.quizzes[q].q}</div><div class="ri-a">正解: ${D.quizzes[q].answer.map((a) => D.quizzes[q].choices[a]).join(" / ")}</div><a href="#l-${D.quizzes[q].lesson}" style="font-size:13px">${esc(D.lessons[D.quizzes[q].lesson]?.title || "")} を読み直す</a></div>`).join("")}</div>` : ""}
+        <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="dAgain">もう一度</button></div></div>`;
+      $("#dAgain").addEventListener("click", viewDrill);
+      renderSidebar(null);
+      return;
+    }
+    const qid = picks[i];
+    stage.innerHTML = `<div class="drill-progress"><span>${i + 1} / ${picks.length}</span><span>${esc(D.lessons[D.quizzes[qid].lesson]?.title || "")}</span></div>`;
+    const block = quizBlock([qid], { mode: "drill", title: `${beltOf(D.quizzes[qid].lesson).name}`, onAnswer: (_, c) => {
+      if (c) ok++; else wrong.push(qid);
+      const nb = document.createElement("div"); nb.className = "btn-row"; nb.style.marginTop = "12px";
+      nb.innerHTML = `<button type="button" class="btn primary">${i + 1 < picks.length ? "次の問題" : "結果を見る"}</button>`;
+      stage.appendChild(nb); const b = $("button", nb); b.focus(); b.addEventListener("click", () => { i++; step(); });
+    } });
+    stage.appendChild(block);
+  };
+  step();
+}
+
+// ---------- exam
+const EXAM_N = 40, PASS = 0.8;
+function viewExam() {
+  setActiveNav("exam");
+  const hist = P.exams.slice().reverse().slice(0, 8);
+  const best = P.exams.reduce((m, e) => Math.max(m, e.score / e.total), 0);
+  const pool = Object.keys(D.quizzes).length;
+  main().innerHTML = `<div class="page">
+    <p class="eyebrow">全範囲 ・ ${EXAM_N} 問</p><h1>昇段審査</h1>
+    <p class="lede">6 本の帯すべてから出題します。回答中は正誤を表示しません。正答率 80% 以上で合格です。黒帯を取得した状態で合格すると「黒帯 初段」になります。</p>
+    <div class="panel" style="margin-top:20px">
+      <ul class="exam-rules"><li>問題は ${pool} 問の問題集から帯ごとに均等に選ばれます</li><li>途中でページを離れると、その回は無効になります</li><li>結果画面で間違えた問題と解説を確認できます</li></ul>
+      <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="xStart">審査を始める</button>${best ? `<span class="pill">最高 ${Math.round(best * 100)}%</span>` : ""}</div>
+    </div>
+    ${hist.length ? `<h2 class="section-title">受験記録</h2><div class="table-wrap"><table class="cheat-table"><thead><tr><th>日時</th><th>得点</th><th>結果</th><th>所要</th></tr></thead><tbody>${hist.map((e) => `<tr><td style="font-family:var(--font-body);color:var(--fg)">${new Date(e.at).toLocaleString("ja-JP")}</td><td>${e.score} / ${e.total}</td><td>${e.passed ? '<span class="pill ok">合格</span>' : '<span class="pill bad">不合格</span>'}</td><td>${Math.round(e.secs / 60)} 分</td></tr>`).join("")}</tbody></table></div>` : ""}
+    <div id="xStage" class="drill-stage"></div>
+  </div>`;
+  $("#xStart").addEventListener("click", startExam);
+}
+function startExam() {
+  const byBelt = {};
+  for (const k of Object.keys(D.quizzes)) { const l = D.quizzes[k].lesson; const b = D.lessons[l]?.belt || "k"; (byBelt[b] = byBelt[b] || []).push(k); }
+  const belts = Object.keys(byBelt);
+  let picks = [];
+  const per = Math.ceil(EXAM_N / belts.length);
+  for (const b of belts) picks.push(...shuffle(byBelt[b]).slice(0, per));
+  picks = shuffle(picks).slice(0, EXAM_N);
+  const t0 = now(); let i = 0; const answers = {};
+  const stage = $("#xStage");
+  $("#xStart").disabled = true;
+  stage.scrollIntoView({ behavior: "smooth" });
+  const step = () => {
+    if (i >= picks.length) return finishExam(picks, answers, t0);
+    stage.innerHTML = `<div class="drill-progress"><span>${i + 1} / ${picks.length}</span><span id="xClock"></span></div><div class="bar" style="margin-bottom:14px"><i style="width:${pct(i, picks.length)}%"></i></div>`;
+    const qid = picks[i];
+    stage.appendChild(quizBlock([qid], { mode: "exam", title: "審査問題", onAnswer: (_, c, picked) => { answers[qid] = { c, picked }; setTimeout(() => { i++; step(); }, 250); } }));
+  };
+  step();
+}
+function finishExam(picks, answers, t0) {
+  const score = picks.filter((q) => answers[q]?.c).length;
+  const passed = score / picks.length >= PASS;
+  const rec = { at: now(), score, total: picks.length, passed, secs: Math.round((now() - t0) / 1000) };
+  P.exams.push(rec);
+  for (const q of picks) if (!q.startsWith("x-")) recordAnswer(q, !!answers[q]?.c);
+  save();
+  const wrong = picks.filter((q) => !answers[q]?.c);
+  const r = rank();
+  $("#xStage").innerHTML = `
+    ${passed ? `<div class="certificate"><p class="eyebrow">CLAUDE CODE 道場</p><h2>${r.belt === "k" ? "黒帯 初段 認定" : "昇段審査 合格"}</h2><p>${score} / ${picks.length} 問正解（${pct(score, picks.length)}%）</p><p style="font-size:13px;color:var(--muted)">${new Date(rec.at).toLocaleDateString("ja-JP")}</p>${r.belt === "k" ? "" : '<p style="font-size:13px;color:var(--muted)">全レッスンを修了して黒帯を取得すると、初段として認定されます。</p>'}</div>`
+      : `<div class="panel"><p class="eyebrow">結果</p><div class="result-big">${score} / ${picks.length}</div><p style="color:var(--muted)">正答率 ${pct(score, picks.length)}%。合格ラインは 80% です。下の問題を復習してから再挑戦しましょう。</p></div>`}
+    ${wrong.length ? `<h2 class="section-title">間違えた問題</h2><div class="review-list">${wrong.map((q) => { const Q = D.quizzes[q]; return `<div class="review-item"><div class="ri-q">${Q.q}</div><div class="ri-a">正解: ${Q.answer.map((a) => Q.choices[a]).join(" / ")}</div><div class="explain">${Q.explain}</div>${Q.lesson && D.lessons[Q.lesson] ? `<a href="#l-${Q.lesson}" style="font-size:13px">${esc(D.lessons[Q.lesson].title)} を読み直す</a>` : ""}</div>`; }).join("")}</div>` : ""}
+    <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="xAgain">審査ページに戻る</button></div>`;
+  $("#xAgain").addEventListener("click", () => { viewExam(); window.scrollTo(0, 0); });
+  renderSidebar(null);
+}
+
+// ---------- cheats
+let cheatTab = "all";
+function viewCheats() {
+  setActiveNav("cheats");
+  const secs = D.cheats.sections || [];
+  main().innerHTML = `<div class="page wide">
+    <p class="eyebrow">QUICK REFERENCE</p><h1>早見表</h1>
+    <p class="lede">稽古中に手元で引くための一覧です。キーワードで絞り込めます。</p>
+    <div class="filter-bar"><input id="cFilter" type="search" placeholder="例: resume, hooks, Shift+Tab, permissions" aria-label="早見表を絞り込む">
+      <div class="tabchips" id="cTabs"><button type="button" data-t="all" class="${cheatTab === "all" ? "on" : ""}">すべて</button>${secs.map((s) => `<button type="button" data-t="${esc(s.id)}" class="${cheatTab === s.id ? "on" : ""}">${esc(s.title)}</button>`).join("")}</div></div>
+    <div id="cBody"></div></div>`;
+  const draw = () => {
+    const f = $("#cFilter").value.trim().toLowerCase();
+    $("#cBody").innerHTML = secs.filter((s) => cheatTab === "all" || s.id === cheatTab).map((s) => {
+      const rows = s.rows.filter((r) => !f || strip(r.k).toLowerCase().includes(f) || strip(r.d).toLowerCase().includes(f));
+      if (!rows.length) return "";
+      return `<section class="cheat-section"><h2>${esc(s.title)}</h2>${s.note ? `<p class="cs-note">${esc(s.note)}</p>` : ""}
+        <div class="table-wrap"><table class="cheat-table"><tbody>${rows.map((r) => `<tr><td>${r.k}</td><td>${r.d}</td></tr>`).join("")}</tbody></table></div></section>`;
+    }).join("") || `<p class="panel">一致する項目がありません。</p>`;
+  };
+  $("#cFilter").addEventListener("input", draw);
+  $$("#cTabs button").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.t; $$("#cTabs button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+  draw();
+}
+
+// ---------- glossary
+function viewGlossary() {
+  setActiveNav("glossary");
+  main().innerHTML = `<div class="page wide"><p class="eyebrow">GLOSSARY</p><h1>用語集</h1>
+    <p class="lede">${D.glossary.length} 語。レッスン中に分からない言葉が出てきたらここで確認してください。</p>
+    <div class="filter-bar"><input id="gFilter" type="search" placeholder="用語を絞り込む" aria-label="用語を絞り込む"></div>
+    <div class="gloss" id="gBody"></div></div>`;
+  const draw = () => {
+    const f = $("#gFilter").value.trim().toLowerCase();
+    $("#gBody").innerHTML = D.glossary.filter((g) => !f || (g.term + g.reading + strip(g.def)).toLowerCase().includes(f))
+      .map((g) => `<div class="gloss-item"><h3>${esc(g.term)}</h3>${g.reading ? `<div class="rd">${esc(g.reading)}</div>` : ""}<p>${g.def}</p>${g.see && D.lessons[g.see] ? `<a class="see" href="#l-${g.see}">→ ${esc(D.lessons[g.see].title)}</a>` : ""}</div>`).join("")
+      || `<p>一致する用語がありません。</p>`;
+  };
+  $("#gFilter").addEventListener("input", draw);
+  draw();
+}
+
+// ---------- progress / data
+function viewProgress() {
+  setActiveNav("");
+  const qAll = Object.keys(D.quizzes).filter((k) => !k.startsWith("x-"));
+  main().innerHTML = `<div class="page"><p class="eyebrow">RECORD</p><h1>進捗とデータ</h1>
+    <p class="lede">進捗は${remote.ref ? "あなたのアカウントに紐づけてクラウドに保存され、別の端末でも引き継がれます。他の人からは見えません。" : "このブラウザに保存されています。別の端末に移すときは、下の書き出しを使ってください。"}</p>
+    <div class="table-wrap" style="margin-top:20px"><table class="cheat-table"><thead><tr><th>帯</th><th>修了</th><th>問題の正解</th><th>状態</th></tr></thead><tbody>
+    ${D.belts.map((b) => { const st = beltStats(b); const qs = qAll.filter((k) => D.lessons[D.quizzes[k].lesson]?.belt === b.id); const ok = qs.filter((k) => P.quiz[k]?.lastOk).length;
+      return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ${esc(b.theme)}</td><td>${st.done} / ${st.total}</td><td>${ok} / ${qs.length}</td><td>${st.earned ? '<span class="pill ok">取得</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    <h2 class="section-title">書き出しと読み込み</h2>
+    <div class="panel data-actions">
+      <div class="btn-row"><button type="button" class="btn" id="pExport">進捗をテキストで書き出す</button><button type="button" class="btn" id="pImport">貼り付けた進捗を読み込む</button></div>
+      <label for="pText" style="display:block;font-size:13px;color:var(--muted);margin:12px 0 4px">進捗データ（JSON）</label>
+      <textarea id="pText" spellcheck="false" placeholder="書き出すとここに表示されます。読み込むときはここに貼り付けてください。"></textarea>
+    </div>
+    <h2 class="section-title">リセット</h2>
+    <div class="panel"><p style="margin-top:0">すべての修了記録・問題の回答履歴・審査記録を消去します。元に戻せません。</p>
+      <div class="btn-row" id="resetRow"><button type="button" class="btn" id="pReset">進捗をリセットする</button></div></div>
+  </div>`;
+  $("#pExport").addEventListener("click", async () => {
+    const t = JSON.stringify(P); $("#pText").value = t;
+    try { await navigator.clipboard.writeText(t); toast("コピーしました"); } catch { $("#pText").select(); toast("テキストを選択しました。コピーしてください"); }
+  });
+  $("#pImport").addEventListener("click", () => {
+    try { const o = JSON.parse($("#pText").value); if (!o || o.v !== 1) throw 0; P = merge(o, P); save(); refreshAll(); toast("進捗を読み込みました"); }
+    catch { toast("読み込めませんでした。書き出したテキストをそのまま貼り付けてください"); }
+  });
+  $("#pReset").addEventListener("click", () => {
+    $("#resetRow").innerHTML = `<span style="font-weight:700;color:var(--bad)">本当に消去しますか？</span><button type="button" class="btn" id="pResetYes" style="border-color:var(--bad);color:var(--bad)">消去する</button><button type="button" class="btn ghost" id="pResetNo">やめる</button>`;
+    $("#pResetNo").addEventListener("click", viewProgress);
+    $("#pResetYes").addEventListener("click", () => { P = blank(); P.updated = now(); P.resetAt = P.updated; lsWrite(); pushRemote(); refreshAll(); toast("進捗をリセットしました"); });
+  });
+}
+
+// ---------------------------------------------------------------- search
+function buildIndex() {
+  const idx = [];
+  for (const id of D.order) { const l = D.lessons[id]; idx.push({ kind: "レッスン", title: l.title, text: (l.text || "") + " " + (l.summary || ""), href: `#l-${id}` }); }
+  for (const s of D.cheats.sections || []) for (const r of s.rows) idx.push({ kind: `早見表 ・ ${s.title}`, title: strip(r.k), text: strip(r.d), href: "#cheats", cheat: s.id });
+  for (const g of D.glossary) idx.push({ kind: "用語集", title: g.term, text: strip(g.def) + " " + g.reading, href: "#glossary" });
+  return idx;
+}
+let IDX = [];
+function doSearch(qs) {
+  const box = $("#searchResults");
+  const q = qs.trim().toLowerCase();
+  if (!q) { box.hidden = true; return; }
+  const terms = q.split(/\s+/);
+  const hits = [];
+  for (const it of IDX) {
+    const T = it.title.toLowerCase(), X = it.text.toLowerCase();
+    if (!terms.every((t) => T.includes(t) || X.includes(t))) continue;
+    const score = terms.reduce((a, t) => a + (T.includes(t) ? 10 : 0) + (X.includes(t) ? 1 : 0), 0) + (it.kind === "レッスン" ? 2 : 0);
+    hits.push({ it, score });
+  }
+  hits.sort((a, b) => b.score - a.score);
+  const hl = (s) => { let h = esc(s); for (const t of terms) { if (!t) continue; h = h.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`); } return h; };
+  const snip = (text) => { const i = text.toLowerCase().indexOf(terms[0]); const s = Math.max(0, i - 30); return (s ? "…" : "") + text.slice(s, s + 90) + "…"; };
+  box.innerHTML = hits.slice(0, 14).map(({ it }, n) => `<a href="${it.href}" ${it.cheat ? `data-cheat="${esc(it.cheat)}"` : ""} class="${n === 0 ? "sel" : ""}"><div class="sr-kind">${esc(it.kind)}</div><div class="sr-title">${hl(it.title)}</div><div class="sr-snip">${hl(snip(it.text))}</div></a>`).join("") || `<div class="empty">「${esc(qs)}」に一致する項目はありません</div>`;
+  box.hidden = false;
+}
+
+// ---------------------------------------------------------------- router
+// The current view lives only in this variable. The page never writes the
+// URL inside a viewer frame (the Claude app): there, views stopped opening
+// after the first URL change. On its own site (not in a frame) the page keeps
+// history, so the browser's back gesture returns to the previous view.
+// A #name the page is opened with is honoured as the starting view.
+const STANDALONE = (() => { try { return window === window.top; } catch { return false; } })();
+let curView = (location.hash || "#home").slice(1) || "home";
+function go(name) {
+  curView = name || "home";
+  if (STANDALONE) try { if (location.hash !== "#" + curView) history.pushState(null, "", "#" + curView); } catch {}
+  if (D) route(); // before the data loads, boot() shows curView once it is in
+}
+function route() {
+  const h = curView;
+  try {
+    closeNav();
+    $("#searchResults").hidden = true;
+    if (h.startsWith("l-")) viewLesson(h.slice(2));
+    else { currentLesson = null; ({ drill: viewDrill, cheats: viewCheats, glossary: viewGlossary, exam: viewExam, progress: viewProgress }[h] || viewHome)(); }
+    renderSidebar(currentLesson);
+  } catch (err) {
+    log("routeErr", { to: h, m: msg(err) });
+    main().innerHTML = `<div class="page"><h1>ページを表示できませんでした</h1><p>もう一度開くか、ホームから選び直してください。</p><p><a class="btn primary" href="#home">ホームへ戻る</a></p></div>`;
+  }
+  window.scrollTo(0, 0);
+  const active = $(".lesson-list a.active"); if (active) active.scrollIntoView({ block: "nearest" });
+}
+function refreshAll() { const y = window.scrollY; const h = curView; if (h.startsWith("l-")) viewLesson(h.slice(2)); else route(); renderSidebar(currentLesson); window.scrollTo(0, y); }
+
+function openNav() { $("#app").classList.add("nav-open"); $("#scrim").hidden = false; $("#navToggle").setAttribute("aria-expanded", "true"); }
+function closeNav() { $("#app").classList.remove("nav-open"); $("#scrim").hidden = true; $("#navToggle").setAttribute("aria-expanded", "false"); }
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  P = merge(lsRead() || blank(), null);
+  try {
+    const r = await fetch("data.json", { cache: "no-cache" });
+    D = await r.json();
+  } catch (e) {
+    log("dataErr", { m: msg(e) });
+    $("#loading").textContent = "教材データを読み込めませんでした。ページを再読み込みしてください。";
+    return;
+  }
+  IDX = buildIndex();
+  const fromUrl = () => { const n = (location.hash || "#home").slice(1) || "home"; if (n !== curView) { log("nav", { via: "url", to: n }); curView = n; route(); } };
+  window.addEventListener("hashchange", fromUrl);
+  window.addEventListener("popstate", fromUrl);
+  // In-page links are handled by the window listeners at the top of the file.
+  log("boot", { ua: navigator.userAgent.slice(0, 160), view: curView, framed: window !== window.top, build: BUILD, hist: history.length });
+  route();
+  setSync("この端末に保存");
+  initRemote();
+
+  $("#navToggle").addEventListener("click", () => ($("#app").classList.contains("nav-open") ? closeNav() : openNav()));
+  $("#scrim").addEventListener("click", closeNav);
+  const s = $("#search");
+  s.addEventListener("input", () => doSearch(s.value));
+  s.addEventListener("focus", () => s.value && doSearch(s.value));
+  s.addEventListener("keydown", (e) => {
+    const items = $$("#searchResults a"); const cur = items.findIndex((a) => a.classList.contains("sel"));
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; const n = (cur + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.classList.toggle("sel", i === n)); items[n].scrollIntoView({ block: "nearest" }); }
+    if (e.key === "Enter" && items[cur]) { e.preventDefault(); items[cur].click(); }
+    if (e.key === "Escape") { s.blur(); $("#searchResults").hidden = true; }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".search-box")) $("#searchResults").hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); s.focus(); }
+    if (e.key === "Escape") closeNav();
+  });
+  // code copy (delegated)
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".code .copy"); if (!b) return;
+    const code = b.parentElement.querySelector("code").innerText;
+    try { await navigator.clipboard.writeText(code); b.textContent = "コピー済み"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector("code")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "選択済み"; }
+    setTimeout(() => (b.textContent = "コピー"), 1600);
+  });
+}
+boot();
+})();
+</script>
+</body></html>
