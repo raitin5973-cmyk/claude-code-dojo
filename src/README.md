@@ -1,6 +1,6 @@
 # 教材の原稿
 
-`src/lessons/<ID>.txt` が、レッスン本文・確認問題・練習の元です。`data.json`（本文と問題）と `missions.json` の `tries`（練習）は、ここから作ります。直接は書き換えません。
+`src/lessons/<ID>.txt` が、レッスン本文・確認問題・練習の元です。`data.json`（本文と問題）と `missions.json` の `tries`（練習）は、ここから作ります。この部分は直接書き換えません（早見表と用語集は `data.json`、ミッションは `missions.json` を直接直します）。
 
 ```bash
 python3 src/check.py b4   # 決まりに合っているかを調べる（書き換えない）
