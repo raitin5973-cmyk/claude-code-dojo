@@ -610,7 +610,15 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
 .ms-apply { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; font-size: 16px; }
 .ms-apply dt { font-weight: 700; color: var(--th); white-space: nowrap; }
 .ms-apply dd { margin: 0; }
-#level { scroll-margin-top: calc(var(--top-h) + 20px); }
+#level, #try { scroll-margin-top: calc(var(--top-h) + 20px); }
+.ms .lab .code, .try .code { background: var(--surface); }
+.try h4 { margin: 28px 0 6px; font-size: 18px; line-height: 1.6; }
+.try details { margin: 14px 0; }
+.try summary, .try-belt > summary { cursor: pointer; }
+.try summary { font-size: 15px; color: var(--link); }
+.lv .try-belt { margin: 0; }
+.lv .try-belt > summary { font-size: 17px; color: var(--fg); }
+.try-belt .belt-swatch { display: inline-block; vertical-align: middle; margin: 0 8px 0 4px; }
 .lv { display: flex; flex-direction: column; gap: 14px; }
 .lv-tier h3 { margin: 0 0 4px; font-size: 20px; }
 .lv-tier p { margin: 0; color: var(--muted); }
@@ -716,7 +724,7 @@ function toast(msg) {
 // A short record of page loads, link taps and errors. It is saved next to the
 // progress in the cloud, so a problem seen only in a viewer we cannot open
 // ourselves (the iPhone app) can be read back afterwards instead of guessed.
-const BUILD = "2026-12-27-practice";
+const BUILD = "2026-12-27-try";
 const LOG_KEY = "ccdojo-log-v1";
 let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
 let logTimer, logRef = null;
@@ -795,7 +803,7 @@ window.addEventListener("touchend", (e) => {
 }, { capture: true, passive: true });
 
 let D = null; // data.json
-let PR = { missions: [], level: null }; // missions.json (実践ミッション と どこまで覚えるか)
+let PR = { missions: [], tries: {}, level: null }; // missions.json (実践ミッション、レッスンごとの練習、どこまで覚えるか)
 
 // ---------------------------------------------------------------- progress store
 const LS_KEY = "ccdojo-progress-v1";
@@ -908,6 +916,11 @@ function saveMission(id, patch) { P.missions[id] = { ...missionRec(id), ...patch
 function missionProgress(m) { const r = missionRec(m.id); return r.done ? 1 : (r.checks.length / m.checks.length) * 0.95; }
 const missionsDone = () => PR.missions.filter((m) => missionRec(m.id).done).length;
 const nextMission = () => PR.missions.find((m) => m.route && !missionRec(m.id).done) || PR.missions.find((m) => !missionRec(m.id).done);
+// A lesson's own exercise is stored next to the missions under the key "t-<lesson id>".
+const tryOf = (id) => PR.tries?.[id];
+const tryDone = (id) => !!missionRec(`t-${id}`).done;
+const triesDone = (ids = D.order) => ids.filter((id) => tryOf(id) && tryDone(id)).length;
+const triesTotal = () => Object.keys(PR.tries || {}).length;
 const BOX_INTERVAL = [0, 0, 1, 3, 7, 16]; // days by box 1..5
 function isDue(qid) { const s = P.quiz[qid]; if (!s) return false; return now() - (s.last || 0) >= BOX_INTERVAL[s.box || 1] * DAY; }
 function recordAnswer(qid, ok) {
@@ -1031,15 +1044,15 @@ function viewHome() {
     <section class="hero">
       <p class="eyebrow">Claude Code ${esc(D.version)} 対応 ・ 全 ${D.order.length} レッスン</p>
       <h1>Claude Code を、<br><em>やさしく知る。</em></h1>
-      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、解いて、手を動かして、復習する。読むのはスマホ、手を動かすのは Mac がおすすめです。</p>
+      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、手を動かして、解いて、復習する。読むのはスマホ、手を動かすのは Mac がおすすめです。</p>
       <div class="hero-cta">
         <a class="btn primary" href="#l-${nx || D.order[0]}">${nx && P.visited[nx] ? "続きから稽古する" : "稽古を始める"}</a>
         <a class="more" href="#glossary">用語集を見る</a>
       </div>
       <ol class="how-steps" aria-label="学び方">
         <li><b>読む</b><span>1 レッスン 10〜20 分。生徒の質問に、先生が答えていきます。</span></li>
+        <li><b>手を動かす</b><span>読んだ直後の練習で、小さな実物を 1 つ作ります。</span></li>
         <li><b>解く</b><span>確認問題で、分かったつもりをなくします。</span></li>
-        <li><b>手を動かす</b><span>実践ミッションで、本物を 1 つ作って育てます。</span></li>
         <li><b>復習する</b><span>間違えた問題は、日をおいてもう一度出てきます。</span></li>
       </ol>
     </section>
@@ -1065,7 +1078,7 @@ function viewHome() {
     }).join("")}</div>
     <h2 class="section-title">稽古道具</h2>
     <div class="tools-grid">
-      <a class="tool-card" href="#practice"><h3>実践ミッション</h3><p>空のフォルダから始めて、毎朝ひとりでに記事が増えるノートまで育てます。どこまで覚えればよいかの目安もここにあります。</p></a>
+      <a class="tool-card" href="#practice"><h3>実践</h3><p>レッスンごとの練習と、本物を育てるミッションです。空のフォルダから始めて、毎朝ひとりでに記事が増えるノートまで育てます。どこまで覚えればよいかの目安もここにあります。</p></a>
       <a class="tool-card" href="#drill"><h3>復習ドリル</h3><p>間違えた問題ほど早く再出題される間隔反復方式。${due ? `今日は ${due} 問が復習待ちです。` : "全レッスンの問題から出題します。"}</p></a>
       <a class="tool-card" href="#cheats"><h3>早見表</h3><p>ショートカット、スラッシュコマンド、CLI フラグ、設定キー、Hook イベントを一覧で引けます。</p></a>
       <a class="tool-card" href="#glossary"><h3>用語集</h3><p>エージェントループ、コンテキスト、MCP など、Claude Code の頻出用語をまとめています。</p></a>
@@ -1093,13 +1106,13 @@ function viewLesson(id) {
       <header class="lesson-head">
         <p class="eyebrow"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ・ ${esc(b.theme)} ・ ${idx + 1} / ${D.order.length}</p>
         <h1>${esc(l.title)}</h1>
-        <div class="meta"><span class="pill">約 ${l.minutes} 分</span><span class="pill">確認問題 ${q.total} 問</span>${P.done[id] ? '<span class="pill ok">修了</span>' : ""}</div>
+        <div class="meta"><span class="pill">約 ${l.minutes} 分</span>${tryOf(id) ? `<span class="pill">練習 約 ${tryOf(id).min} 分</span>` : ""}<span class="pill">確認問題 ${q.total} 問</span>${P.done[id] ? '<span class="pill ok">修了</span>' : ""}</div>
         ${l.summary ? `<p class="summary">${esc(l.summary)}</p>` : ""}
       </header>
       ${l.goals.length ? `<div class="goals"><p>このレッスンのゴール</p><ul>${l.goals.map((g) => `<li>${g}</li>`).join("")}</ul></div>` : ""}
       <div class="prose" id="prose">${l.html}</div>
       <div class="lesson-end">
-        ${PR.missions.filter((m) => m.lessons.includes(id)).map((m) => `<a class="ms-row" style="background:var(--fill-2);box-shadow:none" href="#m-${m.id}"><span class="dot ${missionRec(m.id).done ? "done" : ""}"></span><span><b>手を動かす: ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span><span class="pill">約 ${m.min} 分</span></a>`).join("")}
+        ${PR.missions.filter((m) => m.lessons.includes(id)).map((m) => `<a class="ms-row" style="background:var(--fill-2);box-shadow:none" href="#m-${m.id}"><span class="dot ${missionRec(m.id).done ? "done" : ""}"></span><span><b>まとめて作る: ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span><span class="pill">約 ${m.min} 分</span></a>`).join("")}
         <div class="complete-box">
           <div><b>${P.done[id] ? "修了済みです" : "読み終えたら修了にしましょう"}</b><div style="font-size:13px;color:var(--muted)" id="qsum"></div></div>
           <button type="button" class="btn ${P.done[id] ? "" : "primary"}" id="doneBtn">${P.done[id] ? "修了を取り消す" : "このレッスンを修了する"}</button>
@@ -1110,8 +1123,9 @@ function viewLesson(id) {
         </nav>
       </div>
     </article>
-    <nav class="toc" aria-label="このページの目次"><p>目次</p>${l.toc.map((t) => `<a href="#l-${id}" data-target="${t.id}">${esc(t.text)}</a>`).join("")}</nav>
+    <nav class="toc" aria-label="このページの目次"><p>目次</p>${l.toc.map((t) => `<a href="#l-${id}" data-target="${t.id}">${esc(t.text)}</a>`).join("")}${tryOf(id) ? `<a href="#t-${id}" data-target="try">読んだらすぐ練習</a>` : ""}</nav>
   </div>`;
+  if (tryOf(id)) mountTry(id);
   // mount quizzes
   $$(".quiz-mount", main()).forEach((m, i) => {
     const ids = m.dataset.quiz.split(",").filter(Boolean);
@@ -1135,6 +1149,43 @@ function viewLesson(id) {
   $$(".prose h2[id]").forEach((h) => tocObserver.observe(h));
 }
 
+// ---------- exercise at the end of each lesson
+const stepsHtml = (steps) => `<ol class="ms-steps">${steps.map((s) => `<li><span class="ms-where">${WHERE[s.w]}</span><p>${s.t}</p>${s.c ? codeBlock(s.c) : ""}</li>`).join("")}</ol>`;
+function tryPrompt(id) {
+  const t = tryOf(id), note = missionRec(`t-${id}`).note.trim();
+  return `Claude Code の学習サイトで「${D.lessons[id].title}」を読み、練習をしました。先生役をしてください。ファイルは書き換えないでください。
+
+1. 私の答えに、まちがいや足りない点があれば、やさしい言葉で教えてください。
+問い: ${strip(t.ask)}
+答え: ${note || "（まだ書いていません。先に私に聞いてください）"}
+
+2. 最後に、同じ考え方を別の場面で使う問題を 1 つだけ出してください。私が答えたら、答え合わせをしてください。`;
+}
+function mountTry(id) {
+  const t = tryOf(id), key = `t-${id}`, rec = missionRec(key);
+  $(".recap", main()).insertAdjacentHTML("afterend", `<section class="lab ms try" id="try">
+    <p class="lab-kicker">読んだらすぐ練習 ・ 約 ${t.min} 分</p>
+    <h3>作る物: ${t.get}</h3>
+    <p>Mac がないときは、下の「見ないでやる」と「言葉にする」だけ先にできます。</p>
+    <details><summary>準備: 練習用フォルダを開く（どこを壊してもよい場所です）</summary>${codeBlock("mkdir -p ~/dojo-renshu && cd ~/dojo-renshu && git init -q\nclaude")}</details>
+    ${stepsHtml(t.steps)}
+    <div class="callout tip"><p class="callout-title">ここを見る</p><p>${t.see}</p></div>
+    <p>思ったとおりにならないときは、出てきた文をそのまま Claude に貼って「どういう意味？」と聞きます。</p>
+    <h4>見ないでやる</h4><p>${t.solo}</p>
+    <details><summary>答えの例を見る</summary><p>${t.ans}</p></details>
+    <h4><label for="tNote">言葉にする: ${t.ask}</label></h4>
+    <textarea id="tNote" placeholder="1〜2 行で十分です。このブラウザの進捗と一緒に保存されます。">${esc(rec.note)}</textarea>
+    <details><summary>Claude に見てもらう</summary><p>次の文を Claude に送ります。スマホの Claude アプリでもかまいません。</p>${codeBlock(tryPrompt(id), "tGrade")}</details>
+    <div class="btn-row"><button type="button" class="btn ${rec.done ? "" : "primary"}" id="tDone">${rec.done ? "練習済み（取り消す）" : "練習した"}</button></div>
+  </section>`);
+  $("#tNote").addEventListener("input", (e) => { saveMission(key, { note: e.target.value }); $("#tGrade").textContent = tryPrompt(id); });
+  $("#tDone").addEventListener("click", (e) => {
+    const done = !tryDone(id); saveMission(key, { done: done ? now() : 0 });
+    e.target.textContent = done ? "練習済み（取り消す）" : "練習した"; e.target.classList.toggle("primary", !done);
+    if (done) toast("練習を記録しました");
+  });
+}
+
 // ---------- practice
 const WHERE = { term: "ターミナルに打つ", claude: "Claude に送る", hand: "自分の手でやる", eye: "目で確かめる" };
 const codeBlock = (c, id = "") => `<div class="code"><button class="copy" type="button" aria-label="コードをコピー">コピー</button><pre><code class="hljs"${id ? ` id="${id}"` : ""}>${esc(c)}</code></pre></div>`;
@@ -1148,9 +1199,20 @@ function viewPractice() {
   if (!PR.missions.length) { main().innerHTML = `<div class="page"><h1>実践ミッション</h1><p class="panel">ミッションのデータを読み込めませんでした。ページを再読み込みしてください。</p></div>`; return; }
   const route = PR.missions.filter((m) => m.route), sum = (a) => Math.round(a.reduce((n, m) => n + m.min, 0) / 30) / 2;
   const done = missionsDone(), nx = nextMission(), lv = PR.level;
+  // Open the belt the learner gets wrong most often, as long as it still has exercises left.
+  const beltAcc = (b) => { const a = b.lessons.flatMap((id) => D.lessons[id].quizIds || []).map((q) => P.quiz[q]).filter(Boolean); return a.length ? a.reduce((n, q) => n + (q.ok || 0), 0) / a.reduce((n, q) => n + (q.seen || 1), 0) : null; };
+  const left = D.belts.filter((b) => triesDone(b.lessons) < b.lessons.length);
+  const weak = left.filter((b) => beltAcc(b) !== null).sort((x, y) => beltAcc(x) - beltAcc(y))[0] || left[0];
   main().innerHTML = `<div class="page">
-    <p class="eyebrow">読む → 作る</p><h1>実践ミッション</h1>
-    <p class="lede">Mac の中に練習用のフォルダを 1 つ作り、そこで 1 つの「調べ物ノート」を育てます。最初は空のフォルダ、最後は毎朝ひとりでに記事が増えるノートです。道具を足すたびに、足す前との違いを目で見ます。</p>
+    <p class="eyebrow">読む → 作る</p><h1>実践</h1>
+    <p class="lede">手を動かす場所は 2 つあります。レッスンを読んだ直後に、5〜10 分で 1 つ試す「練習」。いくつかのレッスンをまとめて、本物を育てる「ミッション」です。</p>
+    <h2 class="section-title">レッスンごとの練習</h2>
+    <p class="section-sub">各レッスンの「まとめ」のすぐ下にあります。全部やり直す必要はありません。むずかしく感じた帯だけ戻れば十分です。</p>
+    <div class="panel"><b>${triesDone()} / ${triesTotal()} 練習済み</b><div class="bar"><i style="width:${pct(triesDone(), triesTotal())}%"></i></div></div>
+    <div class="lv" style="margin-top:14px">${D.belts.map((b) => `<details class="panel try-belt" ${b === weak ? "open" : ""}><summary><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><b>${esc(b.name)}</b> <span class="pill">${triesDone(b.lessons)} / ${b.lessons.length}</span>${b === weak && beltAcc(b) !== null ? ' <span class="pill accent">確認問題のまちがいが多い帯</span>' : ""}</summary>
+      <div class="chip-grid">${b.lessons.filter(tryOf).map((id) => `<a class="lchip" href="#t-${id}"><span class="dot ${tryDone(id) ? "done" : ""}"></span><span>${tryOf(id).get}</span></a>`).join("")}</div></details>`).join("")}</div>
+    <h2 class="section-title">実践ミッション</h2>
+    <p class="section-sub">Mac の中にフォルダを 1 つ作り、そこで 1 つの「調べ物ノート」を育てます。最初は空のフォルダ、最後は毎朝ひとりでに記事が増えるノートです。道具を足すたびに、足す前との違いを目で見ます。</p>
     <div class="panel" style="margin:20px 0">
       <b>${done} / ${PR.missions.length} 完了</b><div class="bar"><i style="width:${pct(done, PR.missions.length)}%"></i></div>
       <p style="margin:14px 0 0;color:var(--muted);font-size:15px">「最短コース」の ${route.length} 個だけなら合計 約 ${sum(route)} 時間、全部で 約 ${sum(PR.missions)} 時間です。前半のレッスンが身についている人は、最短コースだけで進めてかまいません。1 日 1 個で十分です。</p>
@@ -1159,6 +1221,7 @@ function viewPractice() {
     <ol class="ms-list">${PR.missions.map(missionRow).join("")}</ol>
     ${lv ? `<h2 class="section-title" id="level">どこまで覚えればいいか</h2><p class="section-sub">${esc(lv.lead)}</p>
     <div class="lv">
+      ${lv.edge ? `<section class="panel lv-tier"><h3>${esc(lv.edge.title)}</h3><p>${esc(lv.edge.lead)}</p><dl class="ms-apply" style="margin-top:12px">${lv.edge.points.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><p style="margin-top:12px;font-size:15px">${esc(lv.edge.note)}</p></section>` : ""}
       ${lv.tiers.map((t) => `<section class="panel lv-tier"><h3>${esc(t.name)} <span class="pill">${t.lessons.length} レッスン</span></h3><p>${esc(t.desc)}</p><details><summary>レッスンを見る</summary><div class="chip-grid">${t.lessons.map(lessonChip).join("")}</div></details></section>`).join("")}
       <section class="panel"><h3 style="margin:0 0 4px;font-size:20px">${esc(lv.triggers_title)}</h3><p style="margin:0;color:var(--muted)">${esc(lv.triggers_lead)}</p>
         <div class="table-wrap"><table class="cheat-table"><thead><tr><th>こうなったら</th><th>これを使う</th></tr></thead><tbody>${lv.triggers.map((r) => `<tr><td style="font-family:var(--font-body);color:var(--fg);white-space:normal">${esc(r.when)}</td><td><a href="#${missionOf(r.to) ? "m" : "l"}-${r.to}">${esc(r.use)}</a></td></tr>`).join("")}</tbody></table></div></section>
@@ -1190,11 +1253,12 @@ function viewMission(id) {
       <h1>${esc(m.title)}</h1>
       <div class="meta"><span class="pill">約 ${m.min} 分</span>${m.route ? '<span class="pill accent">最短コース</span>' : ""}${rec.done ? '<span class="pill ok">完了</span>' : ""}</div>
       <p class="summary">手に入るもの: ${m.get}</p>
+      ${m.needs ? `<p class="summary">先に必要: ${m.needs.map((n) => `<a href="#m-${n}">${PR.missions.indexOf(missionOf(n)) + 1}. ${esc(missionOf(n).title)}</a>${missionRec(n).done ? "（完了）" : ""}`).join("、")}</p>` : ""}
     </header>
     <div class="callout note"><p class="callout-title">たとえると</p><p>${m.image}</p></div>
     <h2>まず、困りごと</h2><p>${m.pain}</p>
     <h2>やること</h2>
-    <ol class="ms-steps">${m.steps.map((s) => `<li><span class="ms-where">${WHERE[s.w]}</span><p>${s.t}</p>${s.c ? codeBlock(s.c) : ""}</li>`).join("")}</ol>
+    ${stepsHtml(m.steps)}
     <div class="callout tip"><p class="callout-title">ここを見る</p><p>${m.see}</p></div>
     <div class="callout warn"><p class="callout-title">うまくいかないとき</p><p>${m.stuck}</p></div>
     <section class="lab"><p class="lab-kicker">できたか確かめる</p><h3>合格条件</h3>
@@ -1400,7 +1464,7 @@ function viewProgress() {
     ${D.belts.map((b) => { const st = beltStats(b); const qs = qAll.filter((k) => D.lessons[D.quizzes[k].lesson]?.belt === b.id); const ok = qs.filter((k) => P.quiz[k]?.lastOk).length;
       return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ${esc(b.theme)}</td><td>${st.done} / ${st.total}</td><td>${ok} / ${qs.length}</td><td>${st.earned ? '<span class="pill ok">取得</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
     </tbody></table></div>
-    <p style="margin:0">実践ミッション: <a href="#practice">${missionsDone()} / ${PR.missions.length} 完了</a></p>
+    <p style="margin:0">レッスンごとの練習: <a href="#practice">${triesDone()} / ${triesTotal()} 練習済み</a> ・ 実践ミッション: <a href="#practice">${missionsDone()} / ${PR.missions.length} 完了</a></p>
     <h2 class="section-title">書き出しと読み込み</h2>
     <div class="panel data-actions">
       <div class="btn-row"><button type="button" class="btn" id="pExport">進捗をテキストで書き出す</button><button type="button" class="btn" id="pImport">貼り付けた進捗を読み込む</button></div>
@@ -1431,6 +1495,7 @@ function buildIndex() {
   const idx = [];
   for (const id of D.order) { const l = D.lessons[id]; idx.push({ kind: "レッスン", title: l.title, text: (l.text || "") + " " + (l.summary || ""), href: `#l-${id}` }); }
   for (const m of PR.missions) idx.push({ kind: "実践ミッション", title: m.title, text: strip([m.get, m.pain, ...m.steps.map((s) => `${s.t} ${s.c || ""}`)].join(" ")), href: `#m-${m.id}` });
+  for (const id of D.order) { const t = tryOf(id); if (t) idx.push({ kind: "練習", title: strip(t.get), text: strip([D.lessons[id].title, ...t.steps.map((s) => `${s.t} ${s.c || ""}`), t.see].join(" ")), href: `#t-${id}` }); }
   for (const s of D.cheats.sections || []) for (const r of s.rows) idx.push({ kind: `早見表 ・ ${s.title}`, title: strip(r.k), text: strip(r.d), href: "#cheats", cheat: s.id });
   for (const g of D.glossary) idx.push({ kind: "用語集", title: g.term, text: strip(g.def) + " " + g.reading, href: "#glossary" });
   return idx;
@@ -1473,7 +1538,7 @@ function route() {
   try {
     closeNav();
     $("#searchResults").hidden = true;
-    if (h.startsWith("l-")) viewLesson(h.slice(2));
+    if (h.startsWith("l-") || h.startsWith("t-")) viewLesson(h.slice(2)); // t-: the lesson, opened at its exercise
     else if (h.startsWith("m-")) { currentLesson = null; viewMission(h.slice(2)); }
     else { currentLesson = null; ({ practice: viewPractice, drill: viewDrill, cheats: viewCheats, glossary: viewGlossary, exam: viewExam, progress: viewProgress }[h] || viewHome)(); }
     renderSidebar(currentLesson);
@@ -1482,6 +1547,7 @@ function route() {
     main().innerHTML = `<div class="page"><h1>ページを表示できませんでした</h1><p>もう一度開くか、ホームから選び直してください。</p><p><a class="btn primary" href="#home">ホームへ戻る</a></p></div>`;
   }
   window.scrollTo(0, 0);
+  if (h.startsWith("t-")) document.getElementById("try")?.scrollIntoView({ block: "start" });
   const active = $(".lesson-list a.active"); if (active) active.scrollIntoView({ block: "nearest" });
 }
 function refreshAll() { const y = window.scrollY; const h = curView; if (h.startsWith("l-")) viewLesson(h.slice(2)); else route(); renderSidebar(currentLesson); window.scrollTo(0, y); }
