@@ -611,10 +611,65 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
 .ms-apply dt { font-weight: 700; color: var(--th); white-space: nowrap; }
 .ms-apply dd { margin: 0; }
 #level, #try { scroll-margin-top: calc(var(--top-h) + 20px); }
+/* ---------- scene, step player, colour-read settings ---------- */
+.scene { margin: 28px 0; padding: 20px; border-radius: 22px; background: color-mix(in srgb, var(--th) 8%, var(--surface)); }
+.scene figcaption { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 19px; line-height: 1.5; }
+.scene-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--th); }
+.scene-k svg { width: 18px; height: 18px; }
+.scene-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.scene-2 section { position: relative; padding: 14px 16px; border-radius: 16px; background: var(--surface); min-width: 0; }
+.scene-2 h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.scene-2 ul { margin: 0; padding: 0; list-style: none; }
+.scene-2 li { font-size: 15.5px; line-height: 1.65; margin: 4px 0; }
+.scene-2 .now { box-shadow: inset 0 0 0 2px var(--th); } .scene-2 .now h4 { color: var(--th); }
+.scene-2 .now::before { content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%); color: var(--th); font-weight: 700; }
+.st-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 6px; }
+.st-a { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; opacity: .5; transition: opacity .25s; }
+.st-a.on { opacity: 1; }
+.st-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--surface); color: var(--muted); box-shadow: var(--shadow-sm); transition: background .25s, color .25s; }
+.st-ic svg { width: 28px; height: 28px; }
+.st-a.on .st-ic { background: var(--th); color: var(--on-color); }
+.st-a b { font-size: 13px; line-height: 1.35; }
+.st-s { font-size: 12px; line-height: 1.4; padding: 3px 7px; border-radius: 8px; background: var(--surface); color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
+.st-s:empty { background: none; padding: 0; } .st-s.ok { background: var(--ok-soft); color: var(--fg); } .st-s.bad { background: var(--bad-soft); color: var(--fg); } .st-s.warn { background: var(--warn-soft); color: var(--fg); }
+.st-s.new { animation: st-pop .35s ease-out; }
+.st-wire { position: relative; height: 22px; margin-top: 8px; }
+.st-wire i { position: absolute; top: 10px; height: 3px; border-radius: 2px; background: var(--th); }
+.st-wire i::after { content: ""; position: absolute; top: -5px; border: 6.5px solid transparent; }
+.st-wire i.r::after { right: -4px; border-left-color: var(--th); border-right-width: 0; } .st-wire i.l::after { left: -4px; border-right-color: var(--th); border-left-width: 0; }
+.st-wire i::before { content: ""; position: absolute; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--th); }
+.st-wire i.r::before { animation: st-r .8s ease-in-out both; } .st-wire i.l::before { animation: st-l .8s ease-in-out both; }
+.st-wire i.self { width: 0; top: -2px; } .st-wire i.self::before { left: -5px; }  .st-wire i.self::after { display: none; }
+@keyframes st-r { from { left: 0; opacity: 1; } to { left: calc(100% - 11px); opacity: 0; } }
+@keyframes st-l { from { left: calc(100% - 11px); opacity: 1; } to { left: 0; opacity: 0; } }
+@keyframes st-pop { from { transform: scale(.7); } to { transform: none; } }
+.st-over { display: grid; } .st-over > * { grid-area: 1 / 1; visibility: hidden; margin: 0; } .st-over > .on { visibility: visible; }
+.st-ss { justify-items: center; align-items: start; } .st-m { justify-items: center; } .st-m > span { padding: 5px 13px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--th); font-size: 14.5px; font-weight: 600; line-height: 1.5; align-self: start; }
+.st-c { margin-top: 14px; } .st-c > p { font-size: 15.5px; line-height: 1.75; }
+.st-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.st-nav .btn { min-height: 44px; } .st-nav .btn:disabled { opacity: .35; }
+.st-dots { display: flex; gap: 6px; } .st-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .st-dots i.on { background: var(--th); }
+.rdl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rdl li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 12px; align-items: center; margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); border-left: 6px solid var(--rc); }
+.rdl .rd-k { font-size: 13px; font-weight: 700; color: var(--rc); } .rdl code { background: none; padding: 0; font-size: 14px; overflow-wrap: anywhere; color: var(--fg); } .rdl .rd-j { font-size: 15px; line-height: 1.6; }
+.rd-1 { --rc: var(--link); } .rd-2 { --rc: var(--warn-ink); } .rd-3 { --rc: var(--ok); } .rd-4 { --rc: var(--pro); }
+.fig .rd-ask { margin: 18px 0 0; font-size: 14px; font-weight: 600; } .fig .fig-cap { margin: 12px 0 0; font-size: 14px; line-height: 1.7; } .fig .cmp-sub { margin: 2px 0 0; font-size: 13px; } .fig .code pre { padding-top: 38px; } .fig .code { margin: 8px 0 0; background: var(--surface); } .fig .code pre { white-space: pre-wrap; } .fig .code code.hljs { white-space: pre-wrap; overflow-wrap: anywhere; }
+.fig .rd-src .code pre, .fig .rd-src .code code.hljs { white-space: pre; overflow-wrap: normal; }
+.rd-src { margin-top: 12px; } .rd-src summary { cursor: pointer; font-size: 14px; color: var(--link); }
+.nw { white-space: nowrap; }
+.lesson-head h1 small { display: block; margin-top: 8px; font-size: .55em; font-weight: 600; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 640px) {
+  .callout.terms ul { gap: 6px; } .callout.terms li { padding: 9px 13px; gap: 0; border-radius: 12px; box-shadow: none; }
+  .scene { padding: 16px 14px; } .scene-2 { grid-template-columns: 1fr; } .scene-2 .now::before { content: "↓"; left: 50%; top: -24px; transform: translateX(-50%); }
+  .cheat-table.prog th, .cheat-table.prog td { padding: 12px 8px; } .cheat-table.prog td:first-child { width: auto; min-width: 0; }
+  .rdl li { grid-template-columns: 1fr; } .st-ic { width: 46px; height: 46px; } .belt-theme { display: none; }
+}
 .ms .lab .code, .try .code { background: var(--surface); }
 .try h4 { margin: 28px 0 6px; font-size: 18px; line-height: 1.6; }
 .try details { margin: 14px 0; }
 .try summary, .try-belt > summary { cursor: pointer; }
+.prep { margin: 10px 0; padding-left: 1.4em; } .prep li { margin: 6px 0; font-size: 15.5px; }
 .try summary { font-size: 15px; color: var(--link); }
 .lv .try-belt { margin: 0; }
 .lv .try-belt > summary { font-size: 17px; color: var(--fg); }
@@ -698,6 +753,24 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
     <circle cx="19.5" cy="24.5" r="1.5" fill="#1d1d1f"/><circle cx="28.5" cy="24.5" r="1.5" fill="#1d1d1f"/>
     <path d="M20.5 28.8c1.8 2.4 5.2 2.4 7 0z" fill="#c2553f"/>
   </symbol>
+  <symbol id="ic-you" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></g></symbol>
+  <symbol id="ic-claude" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.500l15.6 9M19.8 7.500l-15.6 9"/></g></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></symbol>
+  <symbol id="ic-hook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></g></symbol>
+  <symbol id="ic-term" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.500l3 2.5-3 2.500M12.5 15H17"/></g></symbol>
+  <symbol id="ic-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.500c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.500V6z"/><path d="M9 12l2.2 2.200L15.2 10"/></g></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.5 2"/></g></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.500A1.5 1.5 0 0 1 4.5 5H10l2 2.500h7.500A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.500h-15A1.5 1.5 0 0 1 3 18z"/></g></symbol>
+  <symbol id="ic-git" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.3"/><circle cx="7" cy="18.5" r="2.3"/><circle cx="17" cy="8.5" r="2.3"/><path d="M7 7.800v8.400M17 10.800c0 3.7-5 3.2-9 5.7"/></g></symbol>
+  <symbol id="ic-helper" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.500M9 13v1.500M15 13v1.5"/><circle cx="12" cy="3.5" r="1"/></g></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.500h3"/></g></symbol>
+  <symbol id="ic-memo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.500v3M15 2.500v3M8.5 10h7M8.5 14h7M8.5 18h4"/></g></symbol>
+  <symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.500a4.3 4.3 0 0 1-.5-8.6 5.7 5.7 0 0 1 11-.7 4.7 4.7 0 0 1-.7 9.300z"/></g></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.8 2.700L16 9.5"/></g></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.5 2.5 0 0 1 6.5 3H20v15H6.500A2.5 2.5 0 0 0 4 20.500z"/><path d="M4 20.500A2.5 2.5 0 0 0 6.5 21H20"/></g></symbol>
+  <symbol id="ic-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></g></symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.700L20 3M16.5 6.500l3 3"/></g></symbol>
 </svg>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -724,7 +797,7 @@ function toast(msg) {
 // A short record of page loads, link taps and errors. It is saved next to the
 // progress in the cloud, so a problem seen only in a viewer we cannot open
 // ourselves (the iPhone app) can be read back afterwards instead of guessed.
-const BUILD = "2026-12-27-try";
+const BUILD = "2026-12-28-app";
 const LOG_KEY = "ccdojo-log-v1";
 let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
 let logTimer, logRef = null;
@@ -807,7 +880,9 @@ let PR = { missions: [], tries: {}, level: null }; // missions.json (実践ミ�
 
 // ---------------------------------------------------------------- progress store
 const LS_KEY = "ccdojo-progress-v1";
-const blank = () => ({ v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, missions: {}, last: null, updated: 0, resetAt: 0 });
+// Belts finished before the belt tests existed stay earned: `kept` is worked out once, from a record that has no such field.
+const keep = (r) => { if (r && !r.kept && D) r.kept = Object.fromEntries(D.belts.filter((b) => b.lessons.every((id) => r.done?.[id])).map((b) => [b.id, 1])); return r; };
+const blank = () => ({ kept: {}, v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, missions: {}, last: null, updated: 0, resetAt: 0 });
 let P = blank();
 let remote = { db: null, ref: null, state: "local" };
 
@@ -815,6 +890,7 @@ function lsRead() { try { const s = localStorage.getItem(LS_KEY); return s ? JSO
 function lsWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {} }
 
 function merge(a, b) {
+  keep(a); keep(b);
   if (!b) return { ...blank(), ...a }; // records saved before a field was added lack it
   // A reset on any device wins over records that were saved before it.
   const ra = a.resetAt || 0, rb = b.resetAt || 0;
@@ -822,6 +898,7 @@ function merge(a, b) {
   if (ra > rb && (b.updated || 0) <= ra) return { ...blank(), ...a };
   const out = blank();
   out.resetAt = Math.max(ra, rb);
+  out.kept = { ...b.kept, ...a.kept };
   out.done = { ...b.done, ...a.done };
   for (const k of Object.keys(out.done)) out.done[k] = Math.min(a.done?.[k] ?? Infinity, b.done?.[k] ?? Infinity);
   out.checks = { ...b.checks, ...a.checks };
@@ -883,12 +960,14 @@ const beltOf = (id) => D.belts.find((b) => b.id === D.lessons[id].belt);
 function beltStats(b) {
   const ids = b.lessons.filter((id) => D.lessons[id].ready);
   const done = ids.filter((id) => P.done[id]).length;
-  return { total: b.lessons.length, ready: ids.length, done, earned: ids.length > 0 && ids.length === b.lessons.length && done === ids.length };
+  const all = ids.length > 0 && ids.length === b.lessons.length && done === ids.length;
+  const tested = !!P.kept[b.id] || P.exams.some((e) => e.belt === b.id && e.passed);
+  return { total: b.lessons.length, ready: ids.length, done, all, tested, earned: all && tested };
 }
 function rank() {
   let r = null;
   for (const b of D.belts) { if (beltStats(b).earned) r = b; else break; }
-  const passed = P.exams.some((e) => e.passed);
+  const passed = P.exams.some((e) => e.passed && !e.belt);
   if (r && r.id === "k" && passed) return { label: "黒帯 初段", belt: "k" };
   return r ? { label: r.name, belt: r.id } : { label: "無級", belt: null };
 }
@@ -910,6 +989,7 @@ function nextLesson() {
   if (P.last && D.lessons[P.last]?.ready && !P.done[P.last]) return P.last;
   return ids.find((id) => !P.done[id]) || null;
 }
+const testDue = () => D.belts.find((b) => { const st = beltStats(b); return st.all && !st.tested; }); // lessons finished, test not passed yet
 const missionOf = (id) => PR.missions.find((m) => m.id === id);
 const missionRec = (id) => P.missions[id] || { checks: [], note: "", done: 0 };
 function saveMission(id, patch) { P.missions[id] = { ...missionRec(id), ...patch, at: now() }; save(); }
@@ -1064,13 +1144,14 @@ function viewHome() {
     </div>
     ${!ready.length ? "" : nx ? `<div class="next-up"><div><div class="nu-label">${P.visited[nx] ? "続きから" : "次の稽古"}</div><div class="nu-title">${esc(beltOf(nx).name)} ・ ${esc(D.lessons[nx].title)}</div></div><a class="btn primary" href="#l-${nx}">レッスンを開く</a></div>`
       : `<div class="next-up"><div><div class="nu-label">全レッスン修了</div><div class="nu-title">昇段審査で黒帯初段に挑戦しましょう</div></div><a class="btn primary" href="#exam">昇段審査へ</a></div>`}
+    ${testDue() ? `<div class="next-up"><div><div class="nu-label">レッスン修了 ・ あとはテストだけ</div><div class="nu-title">${esc(testDue().name)}のテスト（${BELT_N} 問）</div></div><a class="btn" href="#exam">テストへ</a></div>` : ""}
     ${nextMission() ? `<div class="next-up"><div><div class="nu-label">手を動かす ・ ${missionsDone()} / ${PR.missions.length} 完了</div><div class="nu-title">${esc(nextMission().title)}</div></div><a class="btn" href="#practice">実践ミッションへ</a></div>` : ""}
     <h2 class="section-title">稽古の道筋</h2>
-    <p class="section-sub">帯の中のレッスンをすべて修了すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
+    <p class="section-sub">帯の中のレッスンをすべて修了し、${BELT_N} 問のテストで ${BELT_OK} 問正解すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
     <div class="belt-track">${D.belts.map((b) => {
       const st = beltStats(b);
       return `<div class="belt-row" style="--th:var(--th-${b.id})">
-        <div class="belt-label"><div class="belt-bar" style="background:${BELT_VAR(b.id)}"></div><div><div class="bl-name">${esc(b.name)}</div><div class="bl-theme">${esc(b.theme)}</div><div class="bl-pct">${st.done}/${st.total} 修了${st.earned ? " ・ 取得済み" : ""}</div></div></div>
+        <div class="belt-label"><div class="belt-bar" style="background:${BELT_VAR(b.id)}"></div><div><div class="bl-name">${esc(b.name)}</div><div class="bl-theme">${esc(b.theme)}</div><div class="bl-pct">${st.done}/${st.total} 修了${st.earned ? " ・ 取得済み" : st.all ? " ・ テスト待ち" : ""}</div></div></div>
         <div class="belt-body"><p class="goal">${esc(b.goal)}</p>
           <div class="chip-grid">${b.lessons.map((id) => { const l = D.lessons[id]; const p = lessonProgress(id);
             return `<a class="lchip ${l.ready ? "" : "pending"}" href="#l-${id}"><span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span><span>${esc(l.title)}</span></a>`; }).join("")}</div>
@@ -1082,7 +1163,7 @@ function viewHome() {
       <a class="tool-card" href="#drill"><h3>復習ドリル</h3><p>間違えた問題ほど早く再出題される間隔反復方式。${due ? `今日は ${due} 問が復習待ちです。` : "全レッスンの問題から出題します。"}</p></a>
       <a class="tool-card" href="#cheats"><h3>早見表</h3><p>ショートカット、スラッシュコマンド、CLI フラグ、設定キー、Hook イベントを一覧で引けます。</p></a>
       <a class="tool-card" href="#glossary"><h3>用語集</h3><p>エージェントループ、コンテキスト、MCP など、Claude Code の頻出用語をまとめています。</p></a>
-      <a class="tool-card" href="#exam"><h3>昇段審査</h3><p>全範囲から 40 問。正答率 80% 以上で合格です。黒帯取得後の合格で初段になります。</p></a>
+      <a class="tool-card" href="#exam"><h3>昇段審査</h3><p>帯ごとのテストは ${BELT_N} 問中 ${BELT_OK} 問で合格。全範囲の審査は ${EXAM_N} 問で、黒帯取得後に合格すると初段です。</p></a>
     </div>
   </div>`;
 }
@@ -1105,18 +1186,19 @@ function viewLesson(id) {
     <article class="lesson" style="min-width:0;--th:var(--th-${b.id});--belt:${BELT_VAR(b.id)}">
       <header class="lesson-head">
         <p class="eyebrow"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ・ ${esc(b.theme)} ・ ${idx + 1} / ${D.order.length}</p>
-        <h1>${esc(l.title)}</h1>
+        <h1>${esc(l.title.split(" — ")[0])}${l.title.includes(" — ") ? `<small>${esc(l.title.split(" — ").slice(1).join(" — "))}</small>` : ""}</h1>
         <div class="meta"><span class="pill">約 ${l.minutes} 分</span>${tryOf(id) ? `<span class="pill">練習 約 ${tryOf(id).min} 分</span>` : ""}<span class="pill">確認問題 ${q.total} 問</span>${P.done[id] ? '<span class="pill ok">修了</span>' : ""}</div>
         ${l.summary ? `<p class="summary">${esc(l.summary)}</p>` : ""}
       </header>
       ${l.goals.length ? `<div class="goals"><p>このレッスンのゴール</p><ul>${l.goals.map((g) => `<li>${g}</li>`).join("")}</ul></div>` : ""}
       <div class="prose" id="prose">${l.html}</div>
       <div class="lesson-end">
-        ${PR.missions.filter((m) => m.lessons.includes(id)).map((m) => `<a class="ms-row" style="background:var(--fill-2);box-shadow:none" href="#m-${m.id}"><span class="dot ${missionRec(m.id).done ? "done" : ""}"></span><span><b>まとめて作る: ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span><span class="pill">約 ${m.min} 分</span></a>`).join("")}
+        ${PR.missions.filter((m) => m.lessons.includes(id)).map((m) => `<a class="ms-row" style="background:var(--fill-2);box-shadow:none" href="#m-${m.id}"><span class="dot ${missionRec(m.id).done ? "done" : ""}"></span><span><b>まとめて作る: ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span><span class="ms-meta"><span class="pill">約 ${m.min} 分</span></span></a>`).join("")}
         <div class="complete-box">
           <div><b>${P.done[id] ? "修了済みです" : "読み終えたら修了にしましょう"}</b><div style="font-size:13px;color:var(--muted)" id="qsum"></div></div>
           <button type="button" class="btn ${P.done[id] ? "" : "primary"}" id="doneBtn">${P.done[id] ? "修了を取り消す" : "このレッスンを修了する"}</button>
         </div>
+        ${beltStats(b).all && !beltStats(b).tested ? `<div class="complete-box"><div><b>${esc(b.name)}のレッスンはすべて修了しました</b><div style="font-size:13px;color:var(--muted)">${BELT_N} 問のテストで ${BELT_OK} 問正解すると、${esc(b.name)}を取得します。</div></div><a class="btn primary" href="#exam">テストへ</a></div>` : ""}
         <nav class="pager" aria-label="前後のレッスン">
           ${prev ? `<a href="#l-${prev}"><small>前のレッスン</small>${esc(D.lessons[prev].title)}</a>` : "<span></span>"}
           ${next ? `<a class="next" href="#l-${next}"><small>次のレッスン</small>${esc(D.lessons[next].title)}</a>` : ""}
@@ -1125,6 +1207,7 @@ function viewLesson(id) {
     </article>
     <nav class="toc" aria-label="このページの目次"><p>目次</p>${l.toc.map((t) => `<a href="#l-${id}" data-target="${t.id}">${esc(t.text)}</a>`).join("")}${tryOf(id) ? `<a href="#t-${id}" data-target="try">読んだらすぐ練習</a>` : ""}</nav>
   </div>`;
+  $$(".stepper", main()).forEach(mountStepper);
   if (tryOf(id)) mountTry(id);
   // mount quizzes
   $$(".quiz-mount", main()).forEach((m, i) => {
@@ -1134,7 +1217,7 @@ function viewLesson(id) {
   $("#doneBtn").addEventListener("click", () => {
     if (P.done[id]) delete P.done[id]; else { P.done[id] = now(); toast(`「${l.title}」を修了しました`); }
     save(); const y = window.scrollY; viewLesson(id); window.scrollTo(0, y); renderSidebar(id);
-    const st = beltStats(b); if (P.done[id] && st.earned) toast(`${b.name}を取得しました`);
+    const st = beltStats(b); if (P.done[id] && st.all) toast(st.earned ? `${b.name}を取得しました` : `${b.name}のレッスンはすべて修了。あとはテストだけです`);
   });
   function updateQsum() {
     const s = lessonQuizState(id);
@@ -1147,6 +1230,37 @@ function viewLesson(id) {
     ents.forEach((en) => { if (en.isIntersecting) $$(".toc a").forEach((a) => a.classList.toggle("on", a.dataset.target === en.target.id)); });
   }, { rootMargin: "-80px 0px -70% 0px" });
   $$(".prose h2[id]").forEach((h) => tocObserver.observe(h));
+}
+
+// ---------- step player: one figure frame per tap. The caption list in the page is the plain version of it.
+function mountStepper(el) {
+  const { a, f } = JSON.parse(el.dataset.steps), n = a.length, mid = (i) => ((i + .5) / n) * 100;
+  const over = (cls, tag, key) => `<div class="st-over ${cls}">${f.map((x) => `<${tag}>${x[key]}</${tag}>`).join("")}</div>`;
+  // Every state an actor can have is laid out in the same place, so the figure keeps its height.
+  const stateOf = (s0, k) => [s0 || ["", ""], ...f.map((x) => x.s?.[k]).filter(Boolean)].map(([t, tone]) => `<span class="st-s ${tone}">${t}</span>`).join("");
+  el.style.setProperty("--n", n);
+  el.innerHTML = `<div class="st-row">${a.map((x, k) => `<div class="st-a"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${x.icon}"/></svg></span><b>${esc(x.name)}</b><span class="st-over st-ss">${stateOf(x.s, k)}</span></div>`).join("")}</div>
+    <div class="st-wire" aria-hidden="true"></div>${over("st-m", "span", "m")}${over("st-c", "p", "c")}
+    <div class="st-nav"><button type="button" class="btn">戻る</button><span class="st-dots" aria-hidden="true">${"<i></i>".repeat(f.length)}</span><button type="button" class="btn primary"></button></div>
+    <p class="sr-only" aria-live="polite"></p>`;
+  let i = 0;
+  const [back, next] = $$(".st-nav .btn", el);
+  const show = (said) => {
+    const x = f[i], on = (sel) => $$(sel, el).forEach((e, k) => { e.classList.toggle("on", k === i); });
+    $$(".st-a", el).forEach((e, k) => {
+      e.classList.toggle("on", k === x.a || k === x.b);
+      const at = f.slice(0, i + 1).filter((y) => y.s?.[k]).length;
+      $$(".st-s", e).forEach((c, j) => { c.classList.toggle("on", j === at); c.classList.toggle("new", j === at && !!x.s?.[k]); });
+    });
+    const l = Math.min(x.a, x.b), w = Math.abs(x.a - x.b);
+    $(".st-wire", el).innerHTML = w ? `<i class="${x.a < x.b ? "r" : "l"}" style="left:calc(${mid(l)}% + 6px);width:calc(${(w / n) * 100}% - 12px)"></i>` : `<i class="self" style="left:${mid(x.a)}%"></i>`;
+    on(".st-m > *"); on(".st-c > *"); on(".st-dots i");
+    back.disabled = !i; next.textContent = i === f.length - 1 ? "最初から" : "次へ";
+    if (said) $(".sr-only", el).textContent = `${i + 1} / ${f.length} ${strip(x.c)}`;
+  };
+  back.addEventListener("click", () => { i--; show(true); });
+  next.addEventListener("click", () => { i = (i + 1) % f.length; show(true); });
+  show(false);
 }
 
 // ---------- exercise at the end of each lesson
@@ -1166,8 +1280,13 @@ function mountTry(id) {
   $(".recap", main()).insertAdjacentHTML("afterend", `<section class="lab ms try" id="try">
     <p class="lab-kicker">読んだらすぐ練習 ・ 約 ${t.min} 分</p>
     <h3>作る物: ${t.get}</h3>
-    <p>Mac がないときは、下の「見ないでやる」と「言葉にする」だけ先にできます。</p>
-    <details><summary>準備: 練習用フォルダを開く（どこを壊してもよい場所です）</summary>${codeBlock("mkdir -p ~/dojo-renshu && cd ~/dojo-renshu && git init -q\nclaude")}</details>
+    <p>Mac の Claude アプリで進めます。Mac がないときは、下の「見ないでやる」と「言葉にする」だけ先にできます。</p>
+    <details><summary>準備: 練習用フォルダを開く（どこを壊してもよい場所です）</summary>
+      <ol class="prep"><li>Claude アプリの <b>Code</b> タブで、<kbd>Cmd</kbd>+<kbd>N</kbd> を押して新しいセッションを開きます。</li>
+      <li>入力欄の下で、動かす場所を <b>Local</b>（この Mac）に、フォルダを <b>dojo-renshu</b> にします。初めてのときは「Open folder…」→「新規フォルダ」で <b>dojo-renshu</b> を作って選びます。</li>
+      <li>同じ並びにある権限モードを <b>Manual</b>（毎回確認する）にします。</li>
+      <li>初めてのときだけ、次の文を送ります。</li></ol>${codeBlock("このフォルダを git で管理できるようにして。git init だけでよいです。")}
+      <p>ボタンの名前は、アプリの版や表示する言葉によって少し変わります。</p></details>
     ${stepsHtml(t.steps)}
     <div class="callout tip"><p class="callout-title">ここを見る</p><p>${t.see}</p></div>
     <p>思ったとおりにならないときは、出てきた文をそのまま Claude に貼って「どういう意味？」と聞きます。</p>
@@ -1187,7 +1306,7 @@ function mountTry(id) {
 }
 
 // ---------- practice
-const WHERE = { term: "ターミナルに打つ", claude: "Claude に送る", hand: "自分の手でやる", eye: "目で確かめる" };
+const WHERE = { term: "アプリのターミナル欄に打つ", claude: "Claude に送る", hand: "自分の手でやる", eye: "目で確かめる" };
 const codeBlock = (c, id = "") => `<div class="code"><button class="copy" type="button" aria-label="コードをコピー">コピー</button><pre><code class="hljs"${id ? ` id="${id}"` : ""}>${esc(c)}</code></pre></div>`;
 const missionRow = (m) => { const p = missionProgress(m); return `<li><a class="ms-row" style="--th:var(--th-${m.belt})" href="#m-${m.id}">
   <span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span>
@@ -1356,25 +1475,31 @@ function runDrill(picks) {
 }
 
 // ---------- exam
-const EXAM_N = 40, PASS = 0.8;
+const EXAM_N = 40, PASS = 0.8, BELT_N = 10, BELT_OK = 8; // whole-course exam, and the short test at the end of each belt
 function viewExam() {
   setActiveNav("exam");
   const hist = P.exams.slice().reverse().slice(0, 8);
-  const best = P.exams.reduce((m, e) => Math.max(m, e.score / e.total), 0);
+  const best = P.exams.filter((e) => !e.belt).reduce((m, e) => Math.max(m, e.score / e.total), 0);
   const pool = Object.keys(D.quizzes).length;
   main().innerHTML = `<div class="page">
-    <p class="eyebrow">全範囲 ・ ${EXAM_N} 問</p><h1>昇段審査</h1>
-    <p class="lede">6 本の帯すべてから出題します。回答中は正誤を表示しません。正答率 80% 以上で合格です。黒帯を取得した状態で合格すると「黒帯 初段」になります。</p>
+    <p class="eyebrow">身についたかを確かめる</p><h1>昇段審査</h1>
+    <p class="lede">帯ごとのテストと、全範囲の審査があります。回答中は正誤を表示しません。</p>
+    <h2 class="section-title">帯ごとのテスト</h2>
+    <p class="section-sub">その帯の問題から ${BELT_N} 問出ます。${BELT_OK} 問正解で合格です。何度でも受けられます。テストができる前に修了した帯は、合格済みのままです。</p>
+    <div class="ms-list">${D.belts.map((b) => { const st = beltStats(b); return `<div class="ms-row" style="--th:var(--th-${b.id})"><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><span><b>${esc(b.name)}</b><span class="ms-get">レッスン ${st.done} / ${st.total} 修了${st.tested ? " ・ 合格" : ""}</span></span><span class="ms-meta"><button type="button" class="btn ${st.all && !st.tested ? "primary" : ""}" data-belt-test="${b.id}">${st.tested ? "もう一度受ける" : "テストを受ける"}</button></span></div>`; }).join("")}</div>
+    <h2 class="section-title">全範囲の審査（${EXAM_N} 問）</h2>
+    <p class="section-sub">6 本の帯すべてから出題します。正答率 80% 以上で合格です。黒帯を取得した状態で合格すると「黒帯 初段」になります。</p>
     <div class="panel" style="margin-top:20px">
       <ul class="exam-rules"><li>問題は ${pool} 問の問題集から帯ごとに均等に選ばれます</li><li>途中でページを離れると、その回は無効になります</li><li>結果画面で間違えた問題と解説を確認できます</li></ul>
       <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="xStart">審査を始める</button>${best ? `<span class="pill">最高 ${Math.round(best * 100)}%</span>` : ""}</div>
     </div>
-    ${hist.length ? `<h2 class="section-title">受験記録</h2><div class="table-wrap"><table class="cheat-table"><thead><tr><th>日時</th><th>得点</th><th>結果</th><th>所要</th></tr></thead><tbody>${hist.map((e) => `<tr><td style="font-family:var(--font-body);color:var(--fg)">${new Date(e.at).toLocaleString("ja-JP")}</td><td>${e.score} / ${e.total}</td><td>${e.passed ? '<span class="pill ok">合格</span>' : '<span class="pill bad">不合格</span>'}</td><td>${Math.round(e.secs / 60)} 分</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${hist.length ? `<h2 class="section-title">受験記録</h2><div class="table-wrap"><table class="cheat-table"><thead><tr><th>日時</th><th>種類</th><th>得点</th><th>結果</th></tr></thead><tbody>${hist.map((e) => `<tr><td style="font-family:var(--font-body);color:var(--fg)">${new Date(e.at).toLocaleString("ja-JP")}</td><td class="nw">${e.belt ? esc(D.belts.find((b) => b.id === e.belt)?.name || "") : "全範囲"}</td><td class="nw">${e.score} / ${e.total}</td><td class="nw">${e.passed ? '<span class="pill ok">合格</span>' : '<span class="pill bad">不合格</span>'}</td></tr>`).join("")}</tbody></table></div>` : ""}
     <div id="xStage" class="drill-stage"></div>
   </div>`;
-  $("#xStart").addEventListener("click", startExam);
+  $("#xStart").addEventListener("click", () => startExam());
+  $$("[data-belt-test]").forEach((b) => b.addEventListener("click", () => startExam(b.dataset.beltTest)));
 }
-function startExam() {
+function startExam(belt) {
   const byBelt = {};
   for (const k of Object.keys(D.quizzes)) { const l = D.quizzes[k].lesson; const b = D.lessons[l]?.belt || "k"; (byBelt[b] = byBelt[b] || []).push(k); }
   const belts = Object.keys(byBelt);
@@ -1382,29 +1507,31 @@ function startExam() {
   const per = Math.ceil(EXAM_N / belts.length);
   for (const b of belts) picks.push(...shuffle(byBelt[b]).slice(0, per));
   picks = shuffle(picks).slice(0, EXAM_N);
+  if (belt) picks = shuffle(byBelt[belt]).slice(0, BELT_N);
   const t0 = now(); let i = 0; const answers = {};
   const stage = $("#xStage");
-  $("#xStart").disabled = true;
+  $$("#xStart, [data-belt-test]").forEach((b) => { b.disabled = true; });
   stage.scrollIntoView({ behavior: "smooth" });
   const step = () => {
-    if (i >= picks.length) return finishExam(picks, answers, t0);
+    if (i >= picks.length) return finishExam(picks, answers, t0, belt);
     stage.innerHTML = `<div class="drill-progress"><span>${i + 1} / ${picks.length}</span><span id="xClock"></span></div><div class="bar" style="margin-bottom:14px"><i style="width:${pct(i, picks.length)}%"></i></div>`;
     const qid = picks[i];
-    stage.appendChild(quizBlock([qid], { mode: "exam", title: "審査問題", onAnswer: (_, c, picked) => { answers[qid] = { c, picked }; setTimeout(() => { i++; step(); }, 250); } }));
+    stage.appendChild(quizBlock([qid], { mode: "exam", title: belt ? `${D.belts.find((b) => b.id === belt).name}のテスト` : "審査問題", onAnswer: (_, c, picked) => { answers[qid] = { c, picked }; setTimeout(() => { i++; step(); }, 250); } }));
   };
   step();
 }
-function finishExam(picks, answers, t0) {
+function finishExam(picks, answers, t0, belt) {
   const score = picks.filter((q) => answers[q]?.c).length;
-  const passed = score / picks.length >= PASS;
-  const rec = { at: now(), score, total: picks.length, passed, secs: Math.round((now() - t0) / 1000) };
+  const passed = belt ? score >= BELT_OK : score / picks.length >= PASS;
+  const rec = { at: now(), score, total: picks.length, passed, secs: Math.round((now() - t0) / 1000), ...(belt && { belt }) };
   P.exams.push(rec);
   for (const q of picks) if (!q.startsWith("x-")) recordAnswer(q, !!answers[q]?.c);
   save();
   const wrong = picks.filter((q) => !answers[q]?.c);
-  const r = rank();
+  const r = rank(), bt = D.belts.find((b) => b.id === belt);
   $("#xStage").innerHTML = `
-    ${passed ? `<div class="certificate"><p class="eyebrow">CLAUDE CODE 道場</p><h2>${r.belt === "k" ? "黒帯 初段 認定" : "昇段審査 合格"}</h2><p>${score} / ${picks.length} 問正解（${pct(score, picks.length)}%）</p><p style="font-size:13px;color:var(--muted)">${new Date(rec.at).toLocaleDateString("ja-JP")}</p>${r.belt === "k" ? "" : '<p style="font-size:13px;color:var(--muted)">全レッスンを修了して黒帯を取得すると、初段として認定されます。</p>'}</div>`
+    ${passed && bt ? `<div class="certificate"><p class="eyebrow">CLAUDE CODE 道場</p><h2>${esc(bt.name)} ${beltStats(bt).earned ? "取得" : "テスト合格"}</h2><p>${score} / ${picks.length} 問正解</p>${beltStats(bt).earned ? "" : `<p style="font-size:13px;color:var(--muted)">残りのレッスンを修了すると、${esc(bt.name)}を取得します。</p>`}</div>`
+      : passed ? `<div class="certificate"><p class="eyebrow">CLAUDE CODE 道場</p><h2>${r.belt === "k" ? "黒帯 初段 認定" : "昇段審査 合格"}</h2><p>${score} / ${picks.length} 問正解（${pct(score, picks.length)}%）</p><p style="font-size:13px;color:var(--muted)">${new Date(rec.at).toLocaleDateString("ja-JP")}</p>${r.belt === "k" ? "" : '<p style="font-size:13px;color:var(--muted)">全レッスンを修了して黒帯を取得すると、初段として認定されます。</p>'}</div>`
       : `<div class="panel"><p class="eyebrow">結果</p><div class="result-big">${score} / ${picks.length}</div><p style="color:var(--muted)">正答率 ${pct(score, picks.length)}%。合格ラインは 80% です。下の問題を復習してから再挑戦しましょう。</p></div>`}
     ${wrong.length ? `<h2 class="section-title">間違えた問題</h2><div class="review-list">${wrong.map((q) => { const Q = D.quizzes[q]; return `<div class="review-item"><div class="ri-q">${Q.q}</div><div class="ri-a">正解: ${Q.answer.map((a) => Q.choices[a]).join(" / ")}</div><div class="explain">${Q.explain}</div>${Q.lesson && D.lessons[Q.lesson] ? `<a href="#l-${Q.lesson}" style="font-size:13px">${esc(D.lessons[Q.lesson].title)} を読み直す</a>` : ""}</div>`; }).join("")}</div>` : ""}
     <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="xAgain">審査ページに戻る</button></div>`;
@@ -1418,7 +1545,7 @@ function viewCheats() {
   setActiveNav("cheats");
   const secs = D.cheats.sections || [];
   main().innerHTML = `<div class="page wide">
-    <p class="eyebrow">QUICK REFERENCE</p><h1>早見表</h1>
+    <p class="eyebrow">すぐ引ける一覧</p><h1>早見表</h1>
     <p class="lede">稽古中に手元で引くための一覧です。キーワードで絞り込めます。</p>
     <div class="filter-bar"><input id="cFilter" type="search" placeholder="例: resume, hooks, Shift+Tab, permissions" aria-label="早見表を絞り込む">
       <div class="tabchips" id="cTabs"><button type="button" data-t="all" class="${cheatTab === "all" ? "on" : ""}">すべて</button>${secs.map((s) => `<button type="button" data-t="${esc(s.id)}" class="${cheatTab === s.id ? "on" : ""}">${esc(s.title)}</button>`).join("")}</div></div>
@@ -1428,7 +1555,7 @@ function viewCheats() {
     $("#cBody").innerHTML = secs.filter((s) => cheatTab === "all" || s.id === cheatTab).map((s) => {
       const rows = s.rows.filter((r) => !f || strip(r.k).toLowerCase().includes(f) || strip(r.d).toLowerCase().includes(f));
       if (!rows.length) return "";
-      return `<section class="cheat-section"><h2>${esc(s.title)}</h2>${s.note ? `<p class="cs-note">${esc(s.note)}</p>` : ""}
+      return `<section class="cheat-section"><h2>${esc(s.title)}</h2>${s.note ? `<p class="cs-note">${esc(s.note).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>` : ""}
         <div class="table-wrap"><table class="cheat-table"><tbody>${rows.map((r) => `<tr><td>${r.k}</td><td>${r.d}</td></tr>`).join("")}</tbody></table></div></section>`;
     }).join("") || `<p class="panel">一致する項目がありません。</p>`;
   };
@@ -1440,7 +1567,7 @@ function viewCheats() {
 // ---------- glossary
 function viewGlossary() {
   setActiveNav("glossary");
-  main().innerHTML = `<div class="page wide"><p class="eyebrow">GLOSSARY</p><h1>用語集</h1>
+  main().innerHTML = `<div class="page wide"><p class="eyebrow">ことばの意味</p><h1>用語集</h1>
     <p class="lede">${D.glossary.length} 語。レッスン中に分からない言葉が出てきたらここで確認してください。</p>
     <div class="filter-bar"><input id="gFilter" type="search" placeholder="用語を絞り込む" aria-label="用語を絞り込む"></div>
     <div class="gloss" id="gBody"></div></div>`;
@@ -1458,11 +1585,11 @@ function viewGlossary() {
 function viewProgress() {
   setActiveNav("");
   const qAll = Object.keys(D.quizzes).filter((k) => !k.startsWith("x-"));
-  main().innerHTML = `<div class="page"><p class="eyebrow">RECORD</p><h1>進捗とデータ</h1>
+  main().innerHTML = `<div class="page"><p class="eyebrow">学習の記録</p><h1>進捗とデータ</h1>
     <p class="lede">進捗は${remote.ref ? "あなたのアカウントに紐づけてクラウドに保存され、別の端末でも引き継がれます。他の人からは見えません。" : "このブラウザに保存されています。別の端末に移すときは、下の書き出しを使ってください。"}</p>
-    <div class="table-wrap" style="margin-top:20px"><table class="cheat-table"><thead><tr><th>帯</th><th>修了</th><th>問題の正解</th><th>状態</th></tr></thead><tbody>
+    <div class="table-wrap" style="margin-top:20px"><table class="cheat-table prog"><thead><tr><th>帯</th><th>修了</th><th>正解</th><th>状態</th></tr></thead><tbody>
     ${D.belts.map((b) => { const st = beltStats(b); const qs = qAll.filter((k) => D.lessons[D.quizzes[k].lesson]?.belt === b.id); const ok = qs.filter((k) => P.quiz[k]?.lastOk).length;
-      return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ${esc(b.theme)}</td><td>${st.done} / ${st.total}</td><td>${ok} / ${qs.length}</td><td>${st.earned ? '<span class="pill ok">取得</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
+      return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span><span class="nw">${esc(b.name)}</span> <span class="belt-theme">${esc(b.theme)}</span></td><td class="nw">${st.done} / ${st.total}</td><td class="nw">${ok} / ${qs.length}</td><td class="nw">${st.earned ? '<span class="pill ok">取得</span>' : st.all ? '<span class="pill accent">テスト待ち</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
     </tbody></table></div>
     <p style="margin:0">レッスンごとの練習: <a href="#practice">${triesDone()} / ${triesTotal()} 練習済み</a> ・ 実践ミッション: <a href="#practice">${missionsDone()} / ${PR.missions.length} 完了</a></p>
     <h2 class="section-title">書き出しと読み込み</h2>
@@ -1557,7 +1684,6 @@ function closeNav() { $("#app").classList.remove("nav-open"); $("#scrim").hidden
 
 // ---------------------------------------------------------------- boot
 async function boot() {
-  P = merge(lsRead() || blank(), null);
   try {
     const r = await fetch("data.json", { cache: "no-cache" });
     D = await r.json();
@@ -1566,6 +1692,7 @@ async function boot() {
     $("#loading").textContent = "教材データを読み込めませんでした。ページを再読み込みしてください。";
     return;
   }
+  P = merge(lsRead() || blank(), null);
   // The lessons still work without the missions, so a failure here is only logged.
   try { const r = await fetch("missions.json", { cache: "no-cache" }); if (!r.ok) throw new Error(`missions.json ${r.status}`); PR = await r.json(); }
   catch (e) { log("missionsErr", { m: msg(e) }); }
