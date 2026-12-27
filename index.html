@@ -657,6 +657,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .fig .rd-src .code pre, .fig .rd-src .code code.hljs { white-space: pre; overflow-wrap: normal; }
 .rd-src { margin-top: 12px; } .rd-src summary { cursor: pointer; font-size: 14px; color: var(--link); }
 .nw { white-space: nowrap; }
+.prose .tbl-title { margin: 28px 0 8px; font-size: 17px; font-weight: 600; } .prose .tbl-title + .table-wrap { margin-top: 0; }
 .lesson-head h1 small { display: block; margin-top: 8px; font-size: .55em; font-weight: 600; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 640px) {
@@ -666,6 +667,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
   .prose .table-wrap { border: 0; background: none; box-shadow: none; overflow: visible; } .prose .table-wrap table, .prose .table-wrap tbody, .prose .table-wrap tr, .prose .table-wrap td { display: block; width: auto; } .prose .table-wrap thead { display: none; }
   .prose .table-wrap tr { margin: 0 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
   .prose .table-wrap td { padding: 0; border: 0; } .prose .table-wrap td + td { margin-top: 6px; } .prose .table-wrap td:first-child { font-weight: 600; font-size: 16px; } .prose .table-wrap td + td::before { content: attr(data-h); display: block; font-size: 12px; font-weight: 600; color: var(--th); } .prose td code { white-space: normal; overflow-wrap: anywhere; }
+  .prose > .code pre, .prose > .code code.hljs { white-space: pre-wrap; overflow-wrap: anywhere; }
   .rdl li { grid-template-columns: 1fr; } .st-ic { width: 46px; height: 46px; } .belt-theme { display: none; }
 }
 .ms .lab .code, .try .code { background: var(--surface); }

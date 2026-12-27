@@ -254,7 +254,8 @@ def b_table(title, lines, opt):
     head = [html.escape(plain(inline(c)), quote=True) for c in rows[0]]
     th = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
     tr = "".join("<tr>" + "".join(f'<td data-h="{h}">{inline(c)}</td>' for h, c in zip(head, r)) + "</tr>" for r in rows[1:])
-    return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    name = f'<p class="tbl-title">{inline(title)}</p>' if title else ""
+    return f'{name}<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
 def b_code(title, lines, opt):

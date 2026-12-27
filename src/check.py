@@ -7,7 +7,7 @@ import re, sys
 from build import SRC, Err, build, parse, plain
 
 # デスクトップアプリでは動かない・画面が出ないもの。使うなら、同じ行に「ターミナル」と書いて区別する。
-TERMINAL_ONLY = ["Shift+Tab", "/hooks", "/memory", "/plugin", "/sandbox", "/skills", "/tasks", "/resume", "/permissions", "/rewind", "/branch", "/diff", "/export", "claude -p", "claude --"]
+TERMINAL_ONLY = ["Shift+Tab", "/hooks", "/memory", "/plugin", "/sandbox", "/skills", "/tasks", "/permissions", "/rewind", "/branch", "/diff", "/export", "claude -p", "claude --"]
 
 
 def check(lid):
