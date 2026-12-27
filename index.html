@@ -176,7 +176,7 @@ button { font: inherit; color: inherit; }
 .page { max-width: 860px; margin: 0 auto; }
 .page.wide { max-width: 1080px; }
 .eyebrow { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0; letter-spacing: 0; }
-h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
+h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
 .page h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 4.6vw, 48px); margin: 6px 0 14px; letter-spacing: -.025em; line-height: 1.15; }
 .lede { color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.6; max-width: 40em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--fill); color: var(--fg); border-radius: 980px; padding: 9px 20px; font-size: 15px; font-weight: 500; cursor: pointer; line-height: 1.4; transition: background .2s var(--ease), transform .1s var(--ease); }
@@ -663,6 +663,9 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
   .callout.terms ul { gap: 6px; } .callout.terms li { padding: 9px 13px; gap: 0; border-radius: 12px; box-shadow: none; }
   .scene { padding: 16px 14px; } .scene-2 { grid-template-columns: 1fr; } .scene-2 .now::before { content: "↓"; left: 50%; top: -24px; transform: translateX(-50%); }
   .cheat-table.prog th, .cheat-table.prog td { padding: 12px 8px; } .cheat-table.prog td:first-child { width: auto; min-width: 0; }
+  .prose .table-wrap { border: 0; background: none; box-shadow: none; overflow: visible; } .prose .table-wrap table, .prose .table-wrap tbody, .prose .table-wrap tr, .prose .table-wrap td { display: block; width: auto; } .prose .table-wrap thead { display: none; }
+  .prose .table-wrap tr { margin: 0 0 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .prose .table-wrap td { padding: 0; border: 0; } .prose .table-wrap td + td { margin-top: 6px; } .prose .table-wrap td:first-child { font-weight: 600; font-size: 16px; } .prose .table-wrap td + td::before { content: attr(data-h); display: block; font-size: 12px; font-weight: 600; color: var(--th); } .prose td code { white-space: normal; overflow-wrap: anywhere; }
   .rdl li { grid-template-columns: 1fr; } .st-ic { width: 46px; height: 46px; } .belt-theme { display: none; }
 }
 .ms .lab .code, .try .code { background: var(--surface); }

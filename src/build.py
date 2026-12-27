@@ -248,8 +248,11 @@ def b_terms(title, lines, opt):
 def b_table(title, lines, opt):
     rows = [cells(l) for l in lines if l.strip()]
     if len({len(r) for r in rows}) != 1: raise Err("table: 列の数がそろっていない: " + " / ".join(str(len(r)) for r in rows))
-    tr = lambda r, t: "<tr>" + "".join(f"<{t}>{inline(c)}</{t}>" for c in r) + "</tr>"
-    return f'<div class="table-wrap"><table><thead>{tr(rows[0], "th")}</thead><tbody>{"".join(tr(r, "td") for r in rows[1:])}</tbody></table></div>'
+    # data-h は、スマホで 1 行を 1 枚のカードにするときの見出し
+    head = [html.escape(plain(inline(c)), quote=True) for c in rows[0]]
+    th = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
+    tr = "".join("<tr>" + "".join(f'<td data-h="{h}">{inline(c)}</td>' for h, c in zip(head, r)) + "</tr>" for r in rows[1:])
+    return f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
 def b_code(title, lines, opt):
