@@ -3,7 +3,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>/* Layout: Apple-style study app — frosted global bar, translucent source-list sidebar, content on soft grey with white rounded sheets; belt colours are the only ornament. */
 :root {
   --bg: #f5f5f7;
@@ -200,7 +199,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px; border-radius: 980px; background: var(--fill); color: var(--muted); font-weight: 500; white-space: nowrap; }
-.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.ok { background: var(--ok-soft); color: color-mix(in srgb, var(--ok) 85%, var(--fg)); }
 .pill.bad { background: var(--bad-soft); color: var(--bad); }
 .pill.accent { background: var(--accent-soft); color: var(--link); }
 
@@ -238,6 +237,9 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .next-up { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--surface); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 40px; box-shadow: var(--shadow-sm); }
 .next-up .nu-label { font-size: 13px; color: var(--accent); font-weight: 600; }
 .next-up .nu-title { font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.4; }
+.today { margin: 0 0 14px; } .today .next-up { margin: 0 0 12px; padding: 18px 22px; }
+.home-h1 { font-family: var(--font-display); font-size: 34px; letter-spacing: -.025em; margin: 0 0 14px; }
+.how-steps.plain { margin-top: 20px; max-width: none; }
 .section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.025em; margin: 72px 0 8px; }
 .section-sub { color: var(--muted); margin: 0 0 24px; font-size: 17px; max-width: 40em; }
 
@@ -386,20 +388,22 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0; }
 .filter-bar input { font: inherit; font-size: 15px; padding: 9px 14px; border-radius: 10px; border: 0; background: var(--fill); color: var(--fg); min-width: 0; flex: 1 1 240px; outline: none; }
 .filter-bar input:focus { box-shadow: 0 0 0 3px var(--accent-soft), inset 0 0 0 1px var(--accent); }
-.tabchips { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabchips button { border: 0; background: var(--fill); border-radius: 980px; padding: 5px 14px; font-size: 13px; cursor: pointer; color: var(--fg); transition: background .2s var(--ease); }
-.tabchips button:hover { background: color-mix(in srgb, var(--fill) 100%, var(--fg) 6%); }
-.tabchips button.on { background: var(--fg); color: var(--bg); }
-.cheat-section { margin: 36px 0; }
-.cheat-section h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.cheat-section { margin: 0 0 10px; scroll-margin-top: 70px; }
+.cheat-section[open] { margin: 24px 0 36px; }
+.cheat-section > summary, .gloss-item > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
+.cheat-section > summary::-webkit-details-marker, .gloss-item > summary::-webkit-details-marker { display: none; }
+.cheat-section > summary { background: var(--surface); border-radius: 16px; padding: 14px 18px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
+.cheat-section > summary::after, .gloss-item > summary::after { content: "＋"; margin-left: auto; color: var(--link); font-weight: 700; }
+.cheat-section[open] > summary::after, .gloss-item[open] > summary::after { content: "−"; }
+.cheat-section h2 { font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.45; margin: 0; }
 .cheat-section .cs-note { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
 .cheat-table td:first-child { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; color: var(--link); min-width: 180px; }
 .cheat-table td code { font-family: var(--font-mono); font-size: .88em; background: var(--fill); padding: .1em .35em; border-radius: 5px; }
 .cheat-table tr:last-child td { border-bottom: 0; }
-.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-.gloss-item { background: var(--surface); border-radius: 16px; padding: 16px 18px; min-width: 0; box-shadow: var(--shadow-sm); }
+.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 12px; align-items: start; }
+.gloss-item { background: var(--surface); border-radius: 14px; padding: 11px 18px; min-width: 0; box-shadow: var(--shadow-sm); }
 .gloss-item h3 { margin: 0; font-size: 15px; font-family: var(--font-mono); font-weight: 600; letter-spacing: 0; }
-.gloss-item .rd { font-size: 12px; color: var(--tertiary); }
+.gloss-item .rd { font-size: 12px; color: var(--muted); }
 .gloss-item p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; }
 .gloss-item code { font-family: var(--font-mono); font-size: .86em; background: var(--fill); padding: .1em .35em; border-radius: 5px; }
 .gloss-item .see { font-size: 13px; margin-top: 8px; display: inline-block; }
@@ -407,6 +411,10 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .data-actions textarea { width: 100%; min-height: 120px; font-family: var(--font-mono); font-size: 12px; border-radius: 12px; border: 0; background: var(--fill); color: var(--fg); padding: 12px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 11px 22px; border-radius: 980px; font-size: 14px; font-weight: 500; z-index: 60; box-shadow: var(--shadow-lg); max-width: calc(100vw - 32px); }
+
+.toast { width: max-content; }
+.toast button { border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; margin-left: 12px; padding: 6px 4px; cursor: pointer; white-space: nowrap; }
+.save-warn { position: fixed; inset: auto 0 0; z-index: 50; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 3px solid var(--bad); box-shadow: var(--shadow-lg); font-size: 15px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
@@ -420,6 +428,8 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
   .app.nav-open .sidebar { transform: none; }
   .main { margin-left: 0; }
   .side-mobile-nav { display: flex !important; }
+  /* iPhone zooms the page in when a field with letters under 16px is tapped. */
+  .search-box input, .filter-bar input, .field select, .data-actions textarea { font-size: 16px; }
 }
 .side-mobile-nav { display: none; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
 .side-mobile-nav a { font-size: 13px; padding: 5px 12px; border-radius: 980px; background: var(--fill); color: var(--fg); }
@@ -785,6 +795,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
   <symbol id="ic-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.700L20 3M16.5 6.500l3 3"/></g></symbol>
 </svg>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="save-warn" id="saveWarn" role="alert" hidden><span></span><button type="button" class="btn">もう一度保存する</button></div>
 
 <script>(() => {
 "use strict";
@@ -800,17 +811,21 @@ const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; 
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const BELT_VAR = (id) => `var(--belt-${id})`;
 const beltStyle = (id) => `--bt:var(--bt-${id});--bi:var(--bi-${id});--bon:var(--bo-${id}, var(--bo))`; // fill, text, and text on the fill
+const SCROLL = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 let toastTimer;
-function toast(msg) {
+function toast(msg, act) { // act: { label, run } adds a button
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 2600);
+  if (act) { const b = document.createElement("button"); b.type = "button"; b.textContent = act.label; b.addEventListener("click", () => { t.hidden = true; act.run(); }); t.append(b); }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), act ? 6000 : 2600);
 }
+// The web fonts are added from here, so a slow font server cannot keep the page blank.
+document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" }));
 
 // ---------------------------------------------------------------- field log
 // A short record of page loads, link taps and errors. It is saved next to the
 // progress in the cloud, so a problem seen only in a viewer we cannot open
 // ourselves (the iPhone app) can be read back afterwards instead of guessed.
-const BUILD = "2026-12-28-color";
+const BUILD = "2026-12-28-fix13";
 const LOG_KEY = "ccdojo-log-v1";
 let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
 let logTimer, logRef = null;
@@ -852,9 +867,10 @@ function linkOf(el) {
 }
 function follow(t, via) {
   lastNavAt = now();
-  if (t.target) { document.getElementById(t.target)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.target) { document.getElementById(t.target)?.scrollIntoView({ behavior: SCROLL, block: "start" }); return; }
   if (t.a.closest("#searchResults")) {
     if (t.a.dataset.cheat) cheatTab = t.a.dataset.cheat;
+    if (t.a.dataset.word) glossWord = t.a.dataset.word;
     const s = $("#search"); if (s) s.value = "";
     $("#searchResults").hidden = true;
   }
@@ -874,10 +890,12 @@ window.addEventListener("click", (e) => {
   follow(t, "click");
 }, true);
 window.addEventListener("click", (e) => { e.__dojoBubbled = true; });
-let touch = null;
+// A touch that starts while the page is still moving, or that moves it, is a scroll and not a tap.
+let touch = null, scrolledAt = 0;
+window.addEventListener("scroll", () => { scrolledAt = now(); }, { capture: true, passive: true });
 window.addEventListener("touchstart", (e) => {
   const p = e.touches[0];
-  touch = e.touches.length === 1 ? { x: p.clientX, y: p.clientY, at: now(), t: linkOf(e.target) } : null;
+  touch = e.touches.length === 1 && now() - scrolledAt > 200 ? { x: p.clientX, y: p.clientY, at: now(), t: linkOf(e.target) } : null;
 }, { capture: true, passive: true });
 window.addEventListener("touchend", (e) => {
   const s = touch; touch = null;
@@ -885,7 +903,7 @@ window.addEventListener("touchend", (e) => {
   const p = e.changedTouches[0];
   if (Math.hypot(p.clientX - s.x, p.clientY - s.y) > 10 || now() - s.at > 700) return;
   const endAt = now();
-  setTimeout(() => { if (lastNavAt < endAt) { touchNavAt = now(); follow(s.t, "touch"); } }, 450);
+  setTimeout(() => { if (lastNavAt < endAt && scrolledAt < s.at) { touchNavAt = now(); follow(s.t, "touch"); } }, 450);
 }, { capture: true, passive: true });
 
 let D = null; // data.json
@@ -893,79 +911,154 @@ let PR = { missions: [], tries: {}, level: null }; // missions.json (実践ミ�
 
 // ---------------------------------------------------------------- progress store
 const LS_KEY = "ccdojo-progress-v1";
-// kept = belts whose test is passed. Belts finished before the tests existed count as passed: worked out once, from a record that has no such field.
-const keep = (r) => { if (r && !r.kept && D) r.kept = Object.fromEntries(D.belts.filter((b) => b.lessons.every((id) => r.done?.[id])).map((b) => [b.id, 1])); return r; };
-const blank = () => ({ kept: {}, v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, missions: {}, last: null, updated: 0, resetAt: 0 });
-let P = blank();
-let remote = { db: null, ref: null, state: "local" };
+const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+const mapOf = (v, f) => { const o = {}; for (const [k, x] of Object.entries(obj(v))) { const y = f(x, k); if (y) o[k] = y; } return o; };
+const dayNo = (t = now()) => Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / DAY); // days are counted by the calendar, not by 24 hours
 
-function lsRead() { try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch { return null; } }
-function lsWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {} }
-
-function merge(a, b) {
-  keep(a); keep(b);
-  if (!b) return { ...blank(), ...a }; // records saved before a field was added lack it
-  // A reset on any device wins over records that were saved before it.
-  const ra = a.resetAt || 0, rb = b.resetAt || 0;
-  if (rb > ra && (a.updated || 0) <= rb) return { ...blank(), ...b };
-  if (ra > rb && (b.updated || 0) <= ra) return { ...blank(), ...a };
-  const out = blank();
-  out.resetAt = Math.max(ra, rb);
-  out.kept = { ...b.kept, ...a.kept };
-  out.done = { ...b.done, ...a.done };
-  for (const k of Object.keys(out.done)) out.done[k] = Math.min(a.done?.[k] ?? Infinity, b.done?.[k] ?? Infinity);
-  out.checks = { ...b.checks, ...a.checks };
-  out.visited = { ...b.visited, ...a.visited };
-  out.quiz = { ...b.quiz };
-  for (const [k, v] of Object.entries(a.quiz || {})) if (!out.quiz[k] || (v.last || 0) >= (out.quiz[k].last || 0)) out.quiz[k] = v;
-  out.missions = { ...b.missions };
-  for (const [k, v] of Object.entries(a.missions || {})) if (!out.missions[k] || (v.at || 0) >= (out.missions[k].at || 0)) out.missions[k] = v;
-  const ex = new Map();
-  for (const e of [...(b.exams || []), ...(a.exams || [])]) ex.set(e.at, e);
-  out.exams = [...ex.values()].sort((x, y) => x.at - y.at).slice(-50);
-  out.last = (a.updated || 0) >= (b.updated || 0) ? a.last : b.last;
-  out.updated = Math.max(a.updated || 0, b.updated || 0);
-  return out;
+// Review boxes. 1 = answered wrong, asked again the same day. A right answer moves a question up one box and sets the day it comes back.
+const BOX_DAYS = [0, 0, 1, 3, 7, 16];
+function quizRec(s, qid) {
+  s = obj(s);
+  const r = { box: Math.min(5, Math.max(1, num(s.box))), seen: num(s.seen), ok: num(s.ok), lastOk: !!s.lastOk, last: num(s.last), due: num(s.due) };
+  // Records saved before 2026-12-28 have no due day. Those already overdue are spread over two weeks, so they do not all come on one day.
+  if (!r.lastOk) { r.box = 1; r.due = dayNo(r.last); }
+  else if (!Number.isInteger(s.due)) {
+    r.box = Math.max(2, r.box); r.due = dayNo(r.last) + BOX_DAYS[r.box];
+    if (r.due <= dayNo()) r.due = dayNo() + ([...qid].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) % 14);
+  }
+  return r;
 }
 
-let saveTimer;
-function save() {
-  P.updated = now();
-  lsWrite();
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(pushRemote, 1500);
+// Every record that comes in (this browser, another tab, the cloud, pasted text) goes through here. The result is a fresh copy:
+// what the cloud hands back cannot be written to, and pasted text may hold anything.
+function norm(r) {
+  r = obj(r);
+  const done = mapOf(r.done, num);
+  return {
+    v: 1, updated: num(r.updated), resetAt: num(r.resetAt), last: typeof r.last === "string" ? r.last : null,
+    done, undone: mapOf(r.undone, num), visited: mapOf(r.visited, num), checks: { ...obj(r.checks) },
+    // kept = belts whose test is passed. Belts finished before the tests existed count as passed: worked out once, from a record that has no such field.
+    kept: r.kept ? mapOf(r.kept, num) : Object.fromEntries(D.belts.filter((b) => b.lessons.every((id) => done[id])).map((b) => [b.id, 1])),
+    quiz: mapOf(r.quiz, quizRec),
+    missions: mapOf(r.missions, (m) => ({ checks: (Array.isArray(m?.checks) ? m.checks : []).filter(Number.isInteger), done: num(m?.done), at: num(m?.at), note: String(m?.note ?? ""), noteAt: num(m?.noteAt) || (m?.note ? num(m.at) : 0) })), // the note has its own time: it may be written on the phone while the Mac ticks the boxes
+    pos: mapOf(r.pos, (p) => ({ f: num(p?.f), at: num(p?.at) })), // how far down an unfinished lesson was read, 0..1
+    exams: (Array.isArray(r.exams) ? r.exams : []).filter((e) => num(e?.at)).map((e) => ({ at: num(e.at), score: num(e.score), total: num(e.total) || 1, passed: !!e.passed, secs: num(e.secs), ...(typeof e.belt === "string" && { belt: e.belt }) })),
+  };
 }
-let pushing = false, pushAgain = false;
-async function pushRemote() {
-  if (!remote.ref) return;
-  if (pushing) { pushAgain = true; return; }
-  pushing = true;
-  try { await remote.ref.set(JSON.parse(JSON.stringify(P))); setSync("クラウドに保存済み"); }
-  catch (e) { setSync("この端末にのみ保存"); }
+// Drop what a record holds from before a reset it has not heard of.
+function since(r, t) {
+  if (r.resetAt >= t) return r;
+  const after = (f) => (x) => (f(x) > t ? x : 0), self = after((x) => x), at = after((x) => x.at);
+  return { ...r, done: mapOf(r.done, self), undone: mapOf(r.undone, self), visited: mapOf(r.visited, self), checks: {}, kept: mapOf(r.kept, self),
+    quiz: mapOf(r.quiz, after((x) => x.last)), missions: mapOf(r.missions, after((x) => Math.max(x.at, x.noteAt))), pos: mapOf(r.pos, at), exams: r.exams.filter(at) };
+}
+// all: the learner pasted this record in on purpose, so even what is older than a reset or a taken-back completion counts.
+function merge(a, b, all = false) {
+  a = norm(a); b = norm(b);
+  const t = Math.max(a.resetAt, b.resetAt);
+  if (!all) { a = since(a, t); b = since(b, t); }
+  const newer = (k, time) => { const o = { ...b[k] }; for (const [id, x] of Object.entries(a[k])) if (!o[id] || time(x) >= time(o[id])) o[id] = x; return o; };
+  const at = (x) => x.at, self = (x) => x;
+  const missions = newer("missions", at), notes = newer("missions", (x) => x.noteAt);
+  for (const id of Object.keys(missions)) missions[id] = { ...missions[id], note: notes[id].note, noteAt: notes[id].noteAt };
+  const undone = newer("undone", self), done = {};
+  for (const r of [a, b]) for (const [id, d] of Object.entries(r.done)) {
+    const x = d > (undone[id] || 0) ? d : all ? now() : 0;
+    if (x) done[id] = Math.min(x, done[id] || Infinity);
+  }
+  const exams = [...new Map([...b.exams, ...a.exams].map((e) => [e.at, e])).values()].sort((x, y) => x.at - y.at);
+  const dan = exams.find((e) => e.passed && !e.belt); // the pass that gives 初段 stays, however many tests come after it
+  return {
+    v: 1, updated: Math.max(a.updated, b.updated), resetAt: t, last: a.updated >= b.updated ? a.last || b.last : b.last || a.last,
+    done, undone, visited: newer("visited", self), checks: { ...b.checks, ...a.checks }, kept: newer("kept", self),
+    quiz: newer("quiz", (x) => x.last), missions, pos: newer("pos", at),
+    exams: exams.filter((e, i) => e === dan || i >= exams.length - 50),
+  };
+}
+// What a record says, for telling whether two of them differ. The time of the last save alone does not count.
+const stamp = (r) => JSON.stringify({ ...r, updated: 0 }, (_, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => (x < y ? -1 : 1))) : v));
+
+let P = null; // the progress record; set in boot(), once data.json is in
+
+// ---- this browser. Another tab may have saved since, so its record is taken in before ours is written.
+let lsText = "", lsOk = true;
+const lsRead = () => { try { return JSON.parse(localStorage.getItem(LS_KEY)); } catch { return null; } };
+function lsWrite() {
+  try {
+    if ((localStorage.getItem(LS_KEY) || "") !== lsText) P = merge(P, lsRead());
+    lsText = JSON.stringify(P); localStorage.setItem(LS_KEY, lsText); lsOk = true;
+  } catch { lsOk = false; }
+}
+window.addEventListener("storage", (e) => { if (P && e.key === LS_KEY && e.newValue) takeIn(lsRead()); });
+// Take in a record saved elsewhere. The page is redrawn only if something on it could look different. Returns whether anything was new.
+function takeIn(r) {
+  const look = () => stamp({ ...P, pos: 0 }), was = stamp(P), shown = look();
+  P = merge(P, r);
+  if (look() !== shown) showChange();
+  return stamp(P) !== was;
+}
+
+// ---- the cloud (only in the claude.ai version). It is read and merged right before every write, so a device that was
+// open all along cannot put back an old record. If it cannot be read, nothing is written and it is tried again.
+let cloud = null, cloudSays = "", readAt = 0, dirty = false, pushing = false, fails = 0, lost = false, pushTimer, pushAt = 0;
+const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]);
+const FATAL = /^(invalid_argument|quota_exceeded|revoked|not_granted|capability_\w+)$/;
+
+function save(wait = 0) { P.updated = now(); lsWrite(); pushSoon(wait); if (!cloud && !lost) warnSave(!lsOk); }
+function pushSoon(ms) {
+  dirty = true;
+  if (!cloud || (pushAt && pushAt <= now() + ms)) return;
+  clearTimeout(pushTimer); pushAt = now() + ms; pushTimer = setTimeout(push, ms);
+}
+async function pull() {
+  const snap = await within(cloud.get(), 10000);
+  if (!snap.exists && snap.metadata?.fromCache) throw new Error("not confirmed");
+  const theirs = snap.exists ? norm(snap.data()) : null;
+  cloudSays = theirs ? stamp(theirs) : ""; readAt = now();
+  if (theirs && takeIn(theirs)) lsWrite();
+}
+async function push(leaving = false) {
+  clearTimeout(pushTimer); pushAt = 0;
+  if (!cloud || !dirty || pushing) return;
+  pushing = true; dirty = false;
+  try {
+    if (!(leaving === true && now() - readAt < 60000)) await pull(); // while the page is closing there is time for one call only
+    const s = stamp(P);
+    if (s !== cloudSays) { setSync("保存しています…"); await within(cloud.set(JSON.parse(JSON.stringify(P))), 10000); cloudSays = s; }
+    fails = 0; setSync("クラウドに保存済み"); warnSave(false);
+  } catch (e) {
+    dirty = true; fails++; log("saveErr", { m: String(e?.code || msg(e)) });
+    setSync("クラウドに保存できていません");
+    if (FATAL.test(e?.code)) { cloud = null; lost = true; warnSave(true); } else { if (fails > 1) warnSave(true); pushSoon(Math.min(30000, 3000 * fails)); }
+  }
   pushing = false;
-  if (pushAgain) { pushAgain = false; pushRemote(); }
+  if (dirty && !pushAt) pushSoon(0);
 }
 function setSync(t) { const el = $("#syncState"); if (el) el.textContent = t; }
+function warnSave(on) {
+  $("#saveWarn").hidden = !on;
+  if (on) $("#saveWarn span").textContent = lsOk ? "クラウドに保存できていません。この端末には残っています。" : "記録を保存できていません。「進捗とデータ」から書き出しておいてください。";
+}
+$("#saveWarn button").addEventListener("click", () => { if (cloud) { dirty = true; push(); } else { lost = false; lsWrite(); warnSave(!lsOk); initRemote(); } });
 
 async function initRemote() {
+  setSync("この端末に保存");
+  if (cloud || !window.claude?.use) return;
   try {
-    if (!window.claude?.use) { setSync("この端末に保存"); return; }
     const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-    const uid = user ? await user.id() : null;
-    if (!db || !uid) { setSync("この端末に保存"); return; }
-    const ref = db.doc(`data/users/${uid}/progress`);
-    const snap = await Promise.race([ref.get(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 10000))]);
-    remote = { db, ref, state: "cloud" };
+    const uid = user ? await within(user.id(), 10000) : null;
+    if (!db || !uid) return;
+    cloud = db.doc(`data/users/${uid}/progress`);
     attachLog(db.doc(`data/users/${uid}/log`));
-    if (snap.exists) {
-      P = merge(P, snap.data());
-      lsWrite();
-      refreshAll();
-    }
-    setSync("クラウドと同期中");
-    if (!snap.exists && P.updated) pushRemote();
-  } catch { setSync("この端末に保存"); }
+  } catch { return; }
+  dirty = true; await push();
 }
+// Coming back to the page reads the cloud again; leaving it sends what has not been sent yet.
+const leave = () => { if (!P) return; notePos(); if (dirty) push(true); };
+window.addEventListener("pagehide", leave);
+document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); else if (cloud && now() - readAt > 5000) { dirty = true; push(); } });
+window.addEventListener("online", () => { if (cloud) { dirty = true; push(); } });
 
 // ---------------------------------------------------------------- derived
 const readyLessons = () => D.order.filter((id) => D.lessons[id].ready);
@@ -1004,8 +1097,8 @@ function nextLesson() {
 }
 const testDue = () => D.belts.find((b) => { const st = beltStats(b); return st.all && !st.tested; }); // lessons finished, test not passed yet
 const missionOf = (id) => PR.missions.find((m) => m.id === id);
-const missionRec = (id) => P.missions[id] || { checks: [], note: "", done: 0 };
-function saveMission(id, patch) { P.missions[id] = { ...missionRec(id), ...patch, at: now() }; save(); }
+const missionRec = (id) => P.missions[id] || { checks: [], done: 0, at: 0, note: "", noteAt: 0 };
+function saveMission(id, patch) { const note = "note" in patch; P.missions[id] = { ...missionRec(id), ...patch, [note ? "noteAt" : "at"]: now() }; save(note ? 1500 : 0); }
 function missionProgress(m) { const r = missionRec(m.id); return r.done ? 1 : (r.checks.length / m.checks.length) * 0.95; }
 const missionsDone = () => PR.missions.filter((m) => missionRec(m.id).done).length;
 const nextMission = () => PR.missions.find((m) => m.route && !missionRec(m.id).done) || PR.missions.find((m) => !missionRec(m.id).done);
@@ -1014,16 +1107,15 @@ const tryOf = (id) => PR.tries?.[id];
 const tryDone = (id) => !!missionRec(`t-${id}`).done;
 const triesDone = (ids = D.order) => ids.filter((id) => tryOf(id) && tryDone(id)).length;
 const triesTotal = () => Object.keys(PR.tries || {}).length;
-const BOX_INTERVAL = [0, 0, 1, 3, 7, 16]; // days by box 1..5
-function isDue(qid) { const s = P.quiz[qid]; if (!s) return false; return now() - (s.last || 0) >= BOX_INTERVAL[s.box || 1] * DAY; }
-function recordAnswer(qid, ok) {
-  const s = P.quiz[qid] || { box: 0, seen: 0, ok: 0 };
-  s.seen = (s.seen || 0) + 1;
-  if (ok) s.ok = (s.ok || 0) + 1;
-  s.box = ok ? Math.min(5, (s.box || 0) + 1) : 1;
-  s.lastOk = ok; s.last = now();
-  P.quiz[qid] = s;
-  save();
+const isDue = (qid) => !!P.quiz[qid] && P.quiz[qid].due <= dayNo();
+function recordAnswer(qid, ok, write = true) {
+  const today = dayNo(), r = { box: 1, seen: 0, ok: 0, due: today, ...P.quiz[qid], lastOk: ok, last: now() };
+  r.seen++; if (ok) r.ok++;
+  if (!ok) { r.box = 1; r.due = today; }
+  // Only an answer given when it is due counts as remembering; one more right answer on the same day changes nothing.
+  else if (r.due <= today) { r.box = Math.min(5, r.box + 1); r.due = today + BOX_DAYS[r.box]; }
+  P.quiz[qid] = r;
+  if (write) save();
 }
 
 // ---------------------------------------------------------------- sidebar
@@ -1080,15 +1172,15 @@ function quizBlock(qids, { mode = "lesson", title = "確認問題", onAnswer } =
       <div class="choices">${order.map((ci, k) => `<button type="button" class="choice" data-ci="${ci}"><span class="mark">${"ABCDEFG"[k]}</span><span>${q.choices[ci]}</span></button>`).join("")}</div>
       <div class="qfoot">${q.multi ? '<button type="button" class="btn check-btn">答え合わせ</button>' : ""}
       ${mode === "lesson" && prev ? `<span class="pill ${prev.lastOk ? "ok" : "bad"}">前回: ${prev.lastOk ? "正解" : "不正解"}</span>` : ""}
-      <span class="verdict"></span></div>`;
+      <span class="verdict" role="status"></span></div>`;
     const picked = new Set();
-    const finish = () => {
+    const finish = (e) => {
       const correct = q.answer.length === picked.size && q.answer.every((a) => picked.has(a));
       $$(".choice", item).forEach((b) => {
         const ci = Number(b.dataset.ci); b.disabled = true;
         if (mode !== "exam") {
-          if (q.answer.includes(ci)) b.classList.add("correct");
-          else if (picked.has(ci)) b.classList.add("wrong");
+          const right = q.answer.includes(ci);
+          if (right || picked.has(ci)) { b.classList.add(right ? "correct" : "wrong"); b.insertAdjacentHTML("beforeend", `<span class="sr-only">（${right ? "正解" : "まちがい"}${picked.has(ci) ? "・選んだ答え" : ""}）</span>`); }
         }
       });
       const chk = $(".check-btn", item); if (chk) chk.remove();
@@ -1096,7 +1188,8 @@ function quizBlock(qids, { mode = "lesson", title = "確認問題", onAnswer } =
         const v = $(".verdict", item);
         v.textContent = correct ? "正解" : "不正解"; v.className = `verdict ${correct ? "ok" : "bad"}`;
         const ex = document.createElement("div"); ex.className = "explain"; ex.innerHTML = q.explain || "";
-        item.appendChild(ex);
+        ex.tabIndex = -1; item.appendChild(ex);
+        if (!e.detail) ex.focus({ preventScroll: true }); // keyboard: the pressed button is gone, go on from the explanation
         recordAnswer(qid, correct);
       }
       ans++; if (correct) ok++;
@@ -1104,13 +1197,13 @@ function quizBlock(qids, { mode = "lesson", title = "確認問題", onAnswer } =
       onAnswer && onAnswer(qid, correct, [...picked]);
       if (mode === "lesson") renderSidebar(currentLesson);
     };
-    $$(".choice", item).forEach((b) => b.addEventListener("click", () => {
+    $$(".choice", item).forEach((b) => b.addEventListener("click", (e) => {
       const ci = Number(b.dataset.ci);
-      if (q.multi) { if (picked.has(ci)) { picked.delete(ci); b.classList.remove("picked"); } else { picked.add(ci); b.classList.add("picked"); } }
-      else { picked.add(ci); b.classList.add("picked"); finish(); }
+      if (q.multi) { if (picked.has(ci)) { picked.delete(ci); b.classList.remove("picked"); } else { picked.add(ci); b.classList.add("picked"); } b.setAttribute("aria-pressed", picked.has(ci)); }
+      else { picked.add(ci); b.classList.add("picked"); finish(e); }
     }));
     const chk = $(".check-btn", item);
-    if (chk) chk.addEventListener("click", () => { if (!picked.size) { toast("選択肢を選んでください"); return; } finish(); });
+    if (chk) chk.addEventListener("click", (e) => { if (!picked.size) { toast("選択肢を選んでください"); return; } finish(e); });
     wrap.appendChild(item);
   });
   updateScore();
@@ -1133,32 +1226,38 @@ function viewHome() {
   const due = qAll.filter(isDue).length;
   const nx = nextLesson();
   const r = rank();
-  main().innerHTML = `<div class="page wide">
-    <section class="hero">
-      <p class="eyebrow">Claude Code ${esc(D.version)} 対応 ・ 全 ${D.order.length} レッスン</p>
-      <h1>Claude Code を、<br><em>やさしく知る。</em></h1>
-      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、手を動かして、解いて、復習する。読むのはスマホ、手を動かすのは Mac がおすすめです。</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#l-${nx || D.order[0]}">${nx && P.visited[nx] ? "続きから稽古する" : "稽古を始める"}</a>
-        <a class="more" href="#glossary">用語集を見る</a>
-      </div>
-      <ol class="how-steps" aria-label="学び方">
+  const started = done > 0 || Object.keys(P.visited).length > 0;
+  const steps = `<ol class="how-steps" aria-label="学び方">
         <li><b>読む</b><span>1 レッスン 10〜20 分。生徒の質問に、先生が答えていきます。</span></li>
         <li><b>手を動かす</b><span>読んだ直後の練習で、小さな実物を 1 つ作ります。</span></li>
         <li><b>解く</b><span>確認問題で、分かったつもりをなくします。</span></li>
-        <li><b>復習する</b><span>間違えた問題は、日をおいてもう一度出てきます。</span></li>
-      </ol>
-    </section>
-    <div class="stats">
+        <li><b>復習する</b><span>解いた問題は、忘れるころにもう一度出てきます。</span></li>
+      </ol>`;
+  const card = (label, title, href, btn, main = false) => `<div class="next-up"><div><div class="nu-label">${label}</div><div class="nu-title">${title}</div></div><a class="btn ${main ? "primary" : ""}" href="${href}">${btn}</a></div>`;
+  const cards = [
+    !ready.length ? "" : nx ? card(P.visited[nx] ? "続きから" : "次の稽古", `${esc(beltOf(nx).name)} ・ ${esc(D.lessons[nx].title)}`, `#l-${nx}`, "レッスンを開く", true)
+      : card("全レッスン修了", "昇段審査で黒帯初段に挑戦しましょう", "#exam", "昇段審査へ", true),
+    testDue() ? card("レッスン修了 ・ あとはテストだけ", `${esc(testDue().name)}のテスト（${BELT_N} 問）`, "#exam", "テストへ") : "",
+    due ? card("今日の復習", `${due} 問${due > 20 ? "（1 日 20 問で十分です）" : ""}`, "#drill", "復習する") : "",
+    nextMission() ? card(`手を動かす ・ ${missionsDone()} / ${PR.missions.length} 完了`, esc(nextMission().title), "#practice", "実践ミッションへ") : "",
+  ].join("");
+  const stats = `<div class="stats">
       <div class="stat"><b>${esc(r.label)}</b><span>現在の段位</span></div>
       <div class="stat"><b>${done}<small style="font-size:15px;color:var(--muted)"> / ${D.order.length}</small></b><span>修了レッスン</span></div>
       <div class="stat"><b>${qOk}<small style="font-size:15px;color:var(--muted)"> / ${qAll.length}</small></b><span>正解済みの問題</span></div>
       <div class="stat"><b>${due}</b><span>今日の復習</span></div>
-    </div>
-    ${!ready.length ? "" : nx ? `<div class="next-up"><div><div class="nu-label">${P.visited[nx] ? "続きから" : "次の稽古"}</div><div class="nu-title">${esc(beltOf(nx).name)} ・ ${esc(D.lessons[nx].title)}</div></div><a class="btn primary" href="#l-${nx}">レッスンを開く</a></div>`
-      : `<div class="next-up"><div><div class="nu-label">全レッスン修了</div><div class="nu-title">昇段審査で黒帯初段に挑戦しましょう</div></div><a class="btn primary" href="#exam">昇段審査へ</a></div>`}
-    ${testDue() ? `<div class="next-up"><div><div class="nu-label">レッスン修了 ・ あとはテストだけ</div><div class="nu-title">${esc(testDue().name)}のテスト（${BELT_N} 問）</div></div><a class="btn" href="#exam">テストへ</a></div>` : ""}
-    ${nextMission() ? `<div class="next-up"><div><div class="nu-label">手を動かす ・ ${missionsDone()} / ${PR.missions.length} 完了</div><div class="nu-title">${esc(nextMission().title)}</div></div><a class="btn" href="#practice">実践ミッションへ</a></div>` : ""}
+    </div>`;
+  main().innerHTML = `<div class="page wide">
+    ${started ? `<h1 class="home-h1">稽古場</h1><div class="today">${cards}</div>${stats}` : `<section class="hero">
+      <p class="eyebrow">Claude Code ${esc(D.version)} 対応 ・ 全 ${D.order.length} レッスン</p>
+      <h1>Claude Code を、<br><em>やさしく知る。</em></h1>
+      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、手を動かして、解いて、復習する。読むのはスマホ、手を動かすのは Mac がおすすめです。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#l-${nx || D.order[0]}">稽古を始める</a>
+        <a class="more" href="#glossary">用語集を見る</a>
+      </div>
+      ${steps}
+    </section>${stats}<div class="today">${cards}</div>`}
     <h2 class="section-title">稽古の道筋</h2>
     <p class="section-sub">帯の中のレッスンをすべて修了し、${BELT_N} 問のテストで ${BELT_OK} 問正解すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
     <div class="belt-track">${D.belts.map((b) => {
@@ -1178,12 +1277,13 @@ function viewHome() {
       <a class="tool-card" href="#glossary"><h3>用語集</h3><p>エージェントループ、コンテキスト、MCP など、Claude Code の頻出用語をまとめています。</p></a>
       <a class="tool-card" href="#exam"><h3>昇段審査</h3><p>帯ごとのテストは ${BELT_N} 問中 ${BELT_OK} 問で合格。全範囲の審査は ${EXAM_N} 問で、黒帯取得後に合格すると初段です。</p></a>
     </div>
+    ${started ? `<h2 class="section-title">学び方</h2>${steps.replace("how-steps", "how-steps plain")}` : ""}
   </div>`;
 }
 
 function viewLesson(id) {
   const l = D.lessons[id];
-  if (!l) return viewHome();
+  if (!l) { currentLesson = null; return viewHome(); }
   setActiveNav("");
   currentLesson = id;
   const b = beltOf(id);
@@ -1193,7 +1293,6 @@ function viewLesson(id) {
     main().innerHTML = `<div class="page"><p class="eyebrow">${esc(b.name)} ・ ${esc(b.theme)}</p><h1>${esc(l.title)}</h1><p class="pending-page">このレッスンは準備中です。</p></div>`;
     return;
   }
-  P.visited[id] = P.visited[id] || now(); P.last = id; save();
   const q = lessonQuizState(id);
   main().innerHTML = `<div class="lesson-wrap">
     <article class="lesson" style="min-width:0;${beltStyle(b.id)};--belt:${BELT_VAR(b.id)}">
@@ -1227,8 +1326,9 @@ function viewLesson(id) {
     const ids = m.dataset.quiz.split(",").filter(Boolean);
     m.replaceWith(quizBlock(ids, { mode: "lesson", title: `確認問題`, onAnswer: updateQsum }));
   });
+  const was = P.done[id]; // the button does what it says, even if another device has changed the record since
   $("#doneBtn").addEventListener("click", () => {
-    if (P.done[id]) delete P.done[id]; else { P.done[id] = now(); toast(`「${l.title}」を修了しました`); }
+    if (was) { delete P.done[id]; P.undone[id] = now(); } else { P.done[id] = now(); toast(`「${l.title}」を修了しました`); }
     save(); const y = window.scrollY; viewLesson(id); window.scrollTo(0, y); renderSidebar(id);
     const st = beltStats(b); if (P.done[id] && st.all) toast(st.earned ? `${b.name}を取得しました` : `${b.name}のレッスンはすべて修了。あとはテストだけです`);
   });
@@ -1313,8 +1413,9 @@ function mountTry(id) {
     <div class="btn-row"><button type="button" class="btn ${rec.done ? "" : "primary"}" id="tDone">${rec.done ? "練習済み（取り消す）" : "練習した"}</button></div>
   </section>`);
   $("#tNote").addEventListener("input", (e) => { saveMission(key, { note: e.target.value }); $("#tGrade").textContent = tryPrompt(id); });
+  let done = !!rec.done;
   $("#tDone").addEventListener("click", (e) => {
-    const done = !tryDone(id); saveMission(key, { done: done ? now() : 0 });
+    done = !done; saveMission(key, { done: done ? now() : 0 });
     e.target.textContent = done ? "練習済み（取り消す）" : "練習した"; e.target.classList.toggle("primary", !done);
     if (done) toast("練習を記録しました");
   });
@@ -1330,7 +1431,7 @@ const missionRow = (m) => { const p = missionProgress(m); return `<li><a class="
 const lessonChip = (id) => { const p = lessonProgress(id); return `<a class="lchip" href="#l-${id}"><span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span><span>${esc(D.lessons[id].title)}</span></a>`; };
 function viewPractice() {
   setActiveNav("practice");
-  if (!PR.missions.length) { main().innerHTML = `<div class="page"><h1>実践ミッション</h1><p class="panel">ミッションのデータを読み込めませんでした。ページを再読み込みしてください。</p></div>`; return; }
+  if (!PR.missions.length) { main().innerHTML = `<div class="page"><h1>実践ミッション</h1><div class="panel"><p style="margin-top:0">${practiceState === "wait" ? "ミッションを読み込んでいます…" : "ミッションのデータを読み込めませんでした。"}</p>${practiceState === "wait" ? "" : '<button type="button" class="btn primary" id="pRetry">もう一度読み込む</button>'}</div></div>`; $("#pRetry")?.addEventListener("click", () => { loadPractice(); viewPractice(); }); return; }
   const route = PR.missions.filter((m) => m.route), sum = (a) => Math.round(a.reduce((n, m) => n + m.min, 0) / 30) / 2;
   const done = missionsDone(), nx = nextMission(), lv = PR.level;
   // Open the belt the learner gets wrong most often, as long as it still has exercises left.
@@ -1411,10 +1512,10 @@ function viewMission(id) {
   $$(".check input", main()).forEach((c) => c.addEventListener("change", () => saveMission(id, { checks: $$(".check input:checked", main()).map((x) => Number(x.dataset.n)) })));
   $("#mNote").addEventListener("input", (e) => { saveMission(id, { note: e.target.value }); $("#mGrade").textContent = gradingPrompt(m); });
   $("#mDone").addEventListener("click", () => {
-    const was = missionRec(id);
-    if (!was.done && was.checks.length < m.checks.length) { toast(`合格条件があと ${m.checks.length - was.checks.length} つ残っています`); return; }
-    saveMission(id, { done: was.done ? 0 : now() });
-    if (!was.done) toast(`「${m.title}」を完了しました`);
+    const left = m.checks.length - missionRec(id).checks.length;
+    if (!rec.done && left) { toast(`合格条件があと ${left} つ残っています`); return; }
+    saveMission(id, { done: rec.done ? 0 : now() });
+    if (!rec.done) toast(`「${m.title}」を完了しました`);
     const y = window.scrollY; viewMission(id); window.scrollTo(0, y);
   });
 }
@@ -1428,9 +1529,9 @@ function viewDrill() {
   const due = qAll.filter(isDue).length;
   main().innerHTML = `<div class="page">
     <p class="eyebrow">間隔反復</p><h1>復習ドリル</h1>
-    <p class="lede">正解した問題は 1 → 3 → 7 → 16 日と間隔をあけて再出題し、間違えた問題はすぐに戻ってきます。毎日少しずつ解くのが一番の近道です。</p>
+    <p class="lede">正解した問題は、1 日後 → 3 日後 → 7 日後 → 16 日後と間をあけて、もう一度出ます。間違えた問題は、その日のうちに戻ってきます。</p>
     <div class="panel" style="margin-top:20px">
-      <div class="boxes">${boxCount.map((c, i) => `<div class="box"><b>${c}</b><span>箱 ${i + 1}${i === 4 ? "（定着）" : ""}</span></div>`).join("")}</div>
+      <div class="boxes">${boxCount.map((c, i) => `<div class="box"><b>${c}</b><span>${i ? `${BOX_DAYS[i + 1]} 日後の箱` : "今日の箱"}</span></div>`).join("")}</div>
       <p style="font-size:13px;color:var(--muted);margin:6px 0 16px">未出題 ${unseen} 問 ・ 今日の復習 ${due} 問</p>
       <div class="drill-config">
         <label class="field" for="dScope">範囲<select id="dScope"><option value="all">全範囲</option>${D.belts.map((b) => `<option value="${b.id}">${esc(b.name)}（${esc(b.theme)}）</option>`).join("")}<option value="done">修了したレッスンのみ</option></select></label>
@@ -1469,7 +1570,7 @@ function runDrill(picks) {
   const step = () => {
     if (i >= picks.length) {
       stage.innerHTML = `<div class="panel"><p class="eyebrow">結果</p><div class="result-big">${ok} / ${picks.length}</div>
-        <p style="color:var(--muted)">正答率 ${pct(ok, picks.length)}%。${wrong.length ? "間違えた問題は箱 1 に戻り、次回すぐに出題されます。" : "全問正解です。"}</p>
+        <p style="color:var(--muted)">正答率 ${pct(ok, picks.length)}%。${wrong.length ? "間違えた問題は、今日のうちにもう一度出ます。" : "全問正解です。"}</p>
         ${wrong.length ? `<div class="review-list">${wrong.map((q) => `<div class="review-item"><div class="ri-q">${D.quizzes[q].q}</div><div class="ri-a">正解: ${D.quizzes[q].answer.map((a) => D.quizzes[q].choices[a]).join(" / ")}</div><a href="#l-${D.quizzes[q].lesson}" style="font-size:13px">${esc(D.lessons[D.quizzes[q].lesson]?.title || "")} を読み直す</a></div>`).join("")}</div>` : ""}
         <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="dAgain">もう一度</button></div></div>`;
       $("#dAgain").addEventListener("click", viewDrill);
@@ -1491,6 +1592,14 @@ function runDrill(picks) {
 
 // ---------- exam
 const EXAM_N = 40, PASS = 0.8, BELT_N = 10, BELT_OK = 8; // whole-course exam, and the short test at the end of each belt
+// The test in progress: { picks, right: {question id: 0 or 1}, i, belt, t0 }. Kept in this browser, so leaving the page or closing the app does not lose it.
+const EXAM_KEY = "ccdojo-exam-v1";
+let exam = null;
+const examSave = () => { try { if (exam) localStorage.setItem(EXAM_KEY, JSON.stringify(exam)); else localStorage.removeItem(EXAM_KEY); } catch {} };
+function examLoad() {
+  try { const e = JSON.parse(localStorage.getItem(EXAM_KEY)); if (e && now() - e.t0 < DAY && e.picks.length && e.picks.every((q) => D.quizzes[q])) exam = { picks: e.picks, right: obj(e.right), i: num(e.i), belt: D.belts.some((b) => b.id === e.belt) ? e.belt : undefined, t0: num(e.t0) }; } catch {}
+}
+const examName = (belt) => (belt ? `${D.belts.find((b) => b.id === belt).name}のテスト` : "全範囲の審査");
 function viewExam() {
   setActiveNav("exam");
   const hist = P.exams.slice().reverse().slice(0, 8);
@@ -1499,18 +1608,21 @@ function viewExam() {
   main().innerHTML = `<div class="page">
     <p class="eyebrow">身についたかを確かめる</p><h1>昇段審査</h1>
     <p class="lede">帯ごとのテストと、全範囲の審査があります。回答中は正誤を表示しません。</p>
+    ${exam ? `<div class="next-up" id="xResume"><div><div class="nu-label">途中のテスト</div><div class="nu-title">${esc(examName(exam.belt))}（${exam.i} / ${exam.picks.length} 問まで回答）</div></div><div class="btn-row"><button type="button" class="btn primary" id="xGo">${exam.i < exam.picks.length ? "続きから受ける" : "結果を見る"}</button><button type="button" class="btn" id="xDrop">やめる</button></div></div>` : ""}
     <h2 class="section-title">帯ごとのテスト</h2>
     <p class="section-sub">その帯の問題から ${BELT_N} 問出ます。${BELT_OK} 問正解で合格です。何度でも受けられます。テストができる前に修了した帯は、合格済みのままです。</p>
     <div class="ms-list">${D.belts.map((b) => { const st = beltStats(b); return `<div class="ms-row" style="${beltStyle(b.id)}"><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><span><b>${esc(b.name)}</b><span class="ms-get">レッスン ${st.done} / ${st.total} 修了${st.tested ? " ・ 合格" : ""}</span></span><span class="ms-meta"><button type="button" class="btn ${st.all && !st.tested ? "primary" : ""}" data-belt-test="${b.id}">${st.tested ? "もう一度受ける" : "テストを受ける"}</button></span></div>`; }).join("")}</div>
     <h2 class="section-title">全範囲の審査（${EXAM_N} 問）</h2>
     <p class="section-sub">6 本の帯すべてから出題します。正答率 80% 以上で合格です。黒帯を取得した状態で合格すると「黒帯 初段」になります。</p>
     <div class="panel" style="margin-top:20px">
-      <ul class="exam-rules"><li>問題は ${pool} 問の問題集から帯ごとに均等に選ばれます</li><li>途中でページを離れると、その回は無効になります</li><li>結果画面で間違えた問題と解説を確認できます</li></ul>
+      <ul class="exam-rules"><li>問題は ${pool} 問の問題集から帯ごとに均等に選ばれます</li><li>途中でページを離れても、24 時間以内なら続きから受けられます</li><li>結果画面で間違えた問題と解説を確認できます</li></ul>
       <div class="btn-row" style="margin-top:16px"><button type="button" class="btn primary" id="xStart">審査を始める</button>${best ? `<span class="pill">最高 ${Math.round(best * 100)}%</span>` : ""}</div>
     </div>
     ${hist.length ? `<h2 class="section-title">受験記録</h2><div class="table-wrap"><table class="cheat-table"><thead><tr><th>日時</th><th>種類</th><th>得点</th><th>結果</th></tr></thead><tbody>${hist.map((e) => `<tr><td style="font-family:var(--font-body);color:var(--fg)">${new Date(e.at).toLocaleString("ja-JP")}</td><td class="nw">${e.belt ? esc(D.belts.find((b) => b.id === e.belt)?.name || "") : "全範囲"}</td><td class="nw">${e.score} / ${e.total}</td><td class="nw">${e.passed ? '<span class="pill ok">合格</span>' : '<span class="pill bad">不合格</span>'}</td></tr>`).join("")}</tbody></table></div>` : ""}
     <div id="xStage" class="drill-stage"></div>
   </div>`;
+  $("#xGo")?.addEventListener("click", runExam);
+  $("#xDrop")?.addEventListener("click", () => { exam = null; examSave(); $("#xResume").remove(); });
   $("#xStart").addEventListener("click", () => startExam());
   $$("[data-belt-test]").forEach((b) => b.addEventListener("click", () => startExam(b.dataset.beltTest)));
 }
@@ -1523,27 +1635,33 @@ function startExam(belt) {
   for (const b of belts) picks.push(...shuffle(byBelt[b]).slice(0, per));
   picks = shuffle(picks).slice(0, EXAM_N);
   if (belt) picks = shuffle(byBelt[belt]).slice(0, BELT_N);
-  const t0 = now(); let i = 0; const answers = {};
-  const stage = $("#xStage");
+  exam = { picks, right: {}, i: 0, belt, t0: now() }; examSave();
+  runExam();
+}
+function runExam() {
+  const { picks, belt } = exam, stage = $("#xStage");
+  $("#xResume")?.remove();
   $$("#xStart, [data-belt-test]").forEach((b) => { b.disabled = true; });
-  stage.scrollIntoView({ behavior: "smooth" });
+  stage.scrollIntoView({ behavior: SCROLL });
   const step = () => {
-    if (i >= picks.length) return finishExam(picks, answers, t0, belt);
+    const { i } = exam;
+    if (i >= picks.length) return finishExam();
     stage.innerHTML = `<div class="drill-progress"><span>${i + 1} / ${picks.length}</span><span id="xClock"></span></div><div class="bar" style="margin-bottom:14px"><i style="width:${pct(i, picks.length)}%"></i></div>`;
     const qid = picks[i];
-    stage.appendChild(quizBlock([qid], { mode: "exam", title: belt ? `${D.belts.find((b) => b.id === belt).name}のテスト` : "審査問題", onAnswer: (_, c, picked) => { answers[qid] = { c, picked }; setTimeout(() => { i++; step(); }, 250); } }));
+    stage.appendChild(quizBlock([qid], { mode: "exam", title: examName(belt), onAnswer: (_, c) => { exam.right[qid] = c ? 1 : 0; exam.i++; examSave(); setTimeout(() => { if (stage.isConnected) step(); }, 250); } }));
   };
   step();
 }
-function finishExam(picks, answers, t0, belt) {
-  const score = picks.filter((q) => answers[q]?.c).length;
+function finishExam() {
+  const { picks, right, t0, belt } = exam; exam = null; examSave();
+  const score = picks.filter((q) => right[q]).length;
   const passed = belt ? score >= BELT_OK : score / picks.length >= PASS;
   const rec = { at: now(), score, total: picks.length, passed, secs: Math.round((now() - t0) / 1000), ...(belt && { belt }) };
   P.exams.push(rec);
-  if (belt && passed) P.kept[belt] = 1;
-  for (const q of picks) if (!q.startsWith("x-")) recordAnswer(q, !!answers[q]?.c);
+  if (belt && passed) P.kept[belt] = rec.at;
+  for (const q of picks) if (!q.startsWith("x-")) recordAnswer(q, !!right[q], false);
   save();
-  const wrong = picks.filter((q) => !answers[q]?.c);
+  const wrong = picks.filter((q) => !right[q]);
   const r = rank(), bt = D.belts.find((b) => b.id === belt);
   $("#xStage").innerHTML = `
     ${passed && bt ? `<div class="certificate"><p class="eyebrow">CLAUDE CODE 道場</p><h2>${esc(bt.name)} ${beltStats(bt).earned ? "取得" : "テスト合格"}</h2><p>${score} / ${picks.length} 問正解</p>${beltStats(bt).earned ? "" : `<p style="font-size:13px;color:var(--muted)">残りのレッスンを修了すると、${esc(bt.name)}を取得します。</p>`}</div>`
@@ -1556,42 +1674,46 @@ function finishExam(picks, answers, t0, belt) {
 }
 
 // ---------- cheats
-let cheatTab = "all";
+let cheatTab = ""; // the table a search result was opened for
 function viewCheats() {
   setActiveNav("cheats");
-  const secs = D.cheats.sections || [];
+  const secs = D.cheats.sections || [], open = cheatTab; cheatTab = "";
   main().innerHTML = `<div class="page wide">
     <p class="eyebrow">すぐ引ける一覧</p><h1>早見表</h1>
-    <p class="lede">稽古中に手元で引くための一覧です。キーワードで絞り込めます。</p>
-    <div class="filter-bar"><input id="cFilter" type="search" placeholder="例: resume, hooks, Shift+Tab, permissions" aria-label="早見表を絞り込む">
-      <div class="tabchips" id="cTabs"><button type="button" data-t="all" class="${cheatTab === "all" ? "on" : ""}">すべて</button>${secs.map((s) => `<button type="button" data-t="${esc(s.id)}" class="${cheatTab === s.id ? "on" : ""}">${esc(s.title)}</button>`).join("")}</div></div>
+    <p class="lede">稽古中に手元で引くための一覧です。見たい表を押すと開きます。言葉でも探せます。</p>
+    <div class="filter-bar"><input id="cFilter" type="search" placeholder="例: resume, hooks, Shift+Tab, permissions" aria-label="早見表を絞り込む"></div>
     <div id="cBody"></div></div>`;
   const draw = () => {
     const f = $("#cFilter").value.trim().toLowerCase();
-    $("#cBody").innerHTML = secs.filter((s) => cheatTab === "all" || s.id === cheatTab).map((s) => {
+    $("#cBody").innerHTML = secs.map((s) => {
       const rows = s.rows.filter((r) => !f || strip(r.k).toLowerCase().includes(f) || strip(r.d).toLowerCase().includes(f));
       if (!rows.length) return "";
-      return `<section class="cheat-section"><h2>${esc(s.title)}</h2>${s.note ? `<p class="cs-note">${esc(s.note).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>` : ""}
-        <div class="table-wrap"><table class="cheat-table"><tbody>${rows.map((r) => `<tr><td>${r.k}</td><td>${r.d}</td></tr>`).join("")}</tbody></table></div></section>`;
+      return `<details class="cheat-section" id="c-${esc(s.id)}" ${f || s.id === open ? "open" : ""}><summary><h2>${esc(s.title)}</h2><span class="pill">${rows.length}</span></summary>${s.note ? `<p class="cs-note">${esc(s.note).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>` : ""}
+        <div class="table-wrap"><table class="cheat-table"><tbody>${rows.map((r) => `<tr><td>${r.k}</td><td>${r.d}</td></tr>`).join("")}</tbody></table></div></details>`;
     }).join("") || `<p class="panel">一致する項目がありません。</p>`;
   };
   $("#cFilter").addEventListener("input", draw);
-  $$("#cTabs button").forEach((b) => b.addEventListener("click", () => { cheatTab = b.dataset.t; $$("#cTabs button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
   draw();
+  if (open) setTimeout(() => $(`#c-${open}`)?.scrollIntoView({ block: "start" }), 0); // after the router has gone to the top
 }
 
 // ---------- glossary
+let glossWord = ""; // the word a search result was opened for
 function viewGlossary() {
   setActiveNav("glossary");
   main().innerHTML = `<div class="page wide"><p class="eyebrow">ことばの意味</p><h1>用語集</h1>
-    <p class="lede">${D.glossary.length} 語。レッスン中に分からない言葉が出てきたらここで確認してください。</p>
-    <div class="filter-bar"><input id="gFilter" type="search" placeholder="用語を絞り込む" aria-label="用語を絞り込む"></div>
-    <div class="gloss" id="gBody"></div></div>`;
+    <p class="lede">${D.glossary.length} 語を、くわしく習う帯ごとに分けています。レッスン中に分からない言葉が出てきたら、ここで確かめてください。</p>
+    <div class="filter-bar"><input id="gFilter" type="search" placeholder="用語を絞り込む" aria-label="用語を絞り込む" value="${esc(glossWord)}"></div>
+    <div id="gBody"></div></div>`;
+  glossWord = "";
+  const item = (open) => (g) => `<details class="gloss-item" ${open ? "open" : ""}><summary><h3>${esc(g.term)}</h3>${g.reading ? `<span class="rd">${esc(g.reading)}</span>` : ""}</summary><p>${g.def}</p>${D.lessons[g.see] ? `<a class="see" href="#l-${g.see}">→ ${esc(D.lessons[g.see].title)}</a>` : ""}</details>`;
   const draw = () => {
     const f = $("#gFilter").value.trim().toLowerCase();
-    $("#gBody").innerHTML = D.glossary.filter((g) => !f || (g.term + g.reading + strip(g.def)).toLowerCase().includes(f))
-      .map((g) => `<div class="gloss-item"><h3>${esc(g.term)}</h3>${g.reading ? `<div class="rd">${esc(g.reading)}</div>` : ""}<p>${g.def}</p>${g.see && D.lessons[g.see] ? `<a class="see" href="#l-${g.see}">→ ${esc(D.lessons[g.see].title)}</a>` : ""}</div>`).join("")
-      || `<p>一致する用語がありません。</p>`;
+    const hits = D.glossary.filter((g) => !f || (g.term + g.reading + strip(g.def)).toLowerCase().includes(f));
+    if (f) hits.sort((a, b) => b.term.toLowerCase().includes(f) - a.term.toLowerCase().includes(f)); // the word itself before words that only mention it
+    $("#gBody").innerHTML = !hits.length ? "<p>一致する用語がありません。</p>"
+      : f ? `<div class="gloss">${hits.map(item(true)).join("")}</div>`
+      : D.belts.map((b) => { const own = hits.filter((g) => D.lessons[g.see]?.belt === b.id); return `<details class="cheat-section"><summary><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><h2>${esc(b.name)}で習う言葉</h2><span class="pill">${own.length}</span></summary><div class="gloss">${own.map(item(false)).join("")}</div></details>`; }).join("");
   };
   $("#gFilter").addEventListener("input", draw);
   draw();
@@ -1602,7 +1724,7 @@ function viewProgress() {
   setActiveNav("");
   const qAll = Object.keys(D.quizzes).filter((k) => !k.startsWith("x-"));
   main().innerHTML = `<div class="page"><p class="eyebrow">学習の記録</p><h1>進捗とデータ</h1>
-    <p class="lede">進捗は${remote.ref ? "あなたのアカウントに紐づけてクラウドに保存され、別の端末でも引き継がれます。他の人からは見えません。" : "このブラウザに保存されています。別の端末に移すときは、下の書き出しを使ってください。"}</p>
+    <p class="lede">進捗は${cloud ? "あなたのアカウントに紐づけてクラウドに保存され、別の端末でも引き継がれます。他の人からは見えません。" : "このブラウザに保存されています。別の端末に移すときは、下の書き出しを使ってください。"}</p>
     <div class="table-wrap" style="margin-top:20px"><table class="cheat-table prog"><thead><tr><th>帯</th><th>修了</th><th>正解</th><th>状態</th></tr></thead><tbody>
     ${D.belts.map((b) => { const st = beltStats(b); const qs = qAll.filter((k) => D.lessons[D.quizzes[k].lesson]?.belt === b.id); const ok = qs.filter((k) => P.quiz[k]?.lastOk).length;
       return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span><span class="nw">${esc(b.name)}</span> <span class="belt-theme">${esc(b.theme)}</span></td><td class="nw">${st.done} / ${st.total}</td><td class="nw">${ok} / ${qs.length}</td><td class="nw">${st.earned ? '<span class="pill ok">取得</span>' : st.all ? '<span class="pill accent">テスト待ち</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
@@ -1623,13 +1745,13 @@ function viewProgress() {
     try { await navigator.clipboard.writeText(t); toast("コピーしました"); } catch { $("#pText").select(); toast("テキストを選択しました。コピーしてください"); }
   });
   $("#pImport").addEventListener("click", () => {
-    try { const o = JSON.parse($("#pText").value); if (!o || o.v !== 1) throw 0; P = merge(o, P); save(); refreshAll(); toast("進捗を読み込みました"); }
+    try { const o = JSON.parse($("#pText").value); if (!o || o.v !== 1) throw 0; P = merge(o, P, true); save(); refreshAll(); toast(`進捗を読み込みました（修了 ${D.order.filter((id) => P.done[id]).length} / ${D.order.length}）`); }
     catch { toast("読み込めませんでした。書き出したテキストをそのまま貼り付けてください"); }
   });
   $("#pReset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span style="font-weight:700;color:var(--bad)">本当に消去しますか？</span><button type="button" class="btn" id="pResetYes" style="border-color:var(--bad);color:var(--bad)">消去する</button><button type="button" class="btn ghost" id="pResetNo">やめる</button>`;
     $("#pResetNo").addEventListener("click", viewProgress);
-    $("#pResetYes").addEventListener("click", () => { P = blank(); P.updated = now(); P.resetAt = P.updated; lsWrite(); pushRemote(); refreshAll(); toast("進捗をリセットしました"); });
+    $("#pResetYes").addEventListener("click", () => { P = norm({ resetAt: now() }); exam = null; examSave(); save(); refreshAll(); toast("進捗をリセットしました"); });
   });
 }
 
@@ -1640,7 +1762,7 @@ function buildIndex() {
   for (const m of PR.missions) idx.push({ kind: "実践ミッション", title: m.title, text: strip([m.get, m.pain, ...m.steps.map((s) => `${s.t} ${s.c || ""}`)].join(" ")), href: `#m-${m.id}` });
   for (const id of D.order) { const t = tryOf(id); if (t) idx.push({ kind: "練習", title: strip(t.get), text: strip([D.lessons[id].title, ...t.steps.map((s) => `${s.t} ${s.c || ""}`), t.see].join(" ")), href: `#t-${id}` }); }
   for (const s of D.cheats.sections || []) for (const r of s.rows) idx.push({ kind: `早見表 ・ ${s.title}`, title: strip(r.k), text: strip(r.d), href: "#cheats", cheat: s.id });
-  for (const g of D.glossary) idx.push({ kind: "用語集", title: g.term, text: strip(g.def) + " " + g.reading, href: "#glossary" });
+  for (const g of D.glossary) idx.push({ kind: "用語集", title: g.term, text: strip(g.def) + " " + g.reading, href: "#glossary", word: g.term });
   return idx;
 }
 let IDX = [];
@@ -1657,9 +1779,11 @@ function doSearch(qs) {
     hits.push({ it, score });
   }
   hits.sort((a, b) => b.score - a.score);
-  const hl = (s) => { let h = esc(s); for (const t of terms) { if (!t) continue; h = h.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), (m) => `<mark>${m}</mark>`); } return h; };
+  // Every other piece of the split is a match; each piece is escaped on its own, so the marks cannot land inside a tag.
+  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  const hl = (s) => s.split(re).map((x, n) => (n % 2 ? `<mark>${esc(x)}</mark>` : esc(x))).join("");
   const snip = (text) => { const i = text.toLowerCase().indexOf(terms[0]); const s = Math.max(0, i - 30); return (s ? "…" : "") + text.slice(s, s + 90) + "…"; };
-  box.innerHTML = hits.slice(0, 14).map(({ it }, n) => `<a href="${it.href}" ${it.cheat ? `data-cheat="${esc(it.cheat)}"` : ""} class="${n === 0 ? "sel" : ""}"><div class="sr-kind">${esc(it.kind)}</div><div class="sr-title">${hl(it.title)}</div><div class="sr-snip">${hl(snip(it.text))}</div></a>`).join("") || `<div class="empty">「${esc(qs)}」に一致する項目はありません</div>`;
+  box.innerHTML = hits.slice(0, 14).map(({ it }, n) => `<a href="${it.href}" ${it.cheat ? `data-cheat="${esc(it.cheat)}"` : ""} ${it.word ? `data-word="${esc(it.word)}"` : ""} class="${n === 0 ? "sel" : ""}"><div class="sr-kind">${esc(it.kind)}</div><div class="sr-title">${hl(it.title)}</div><div class="sr-snip">${hl(snip(it.text))}</div></a>`).join("") || `<div class="empty">「${esc(qs)}」に一致する項目はありません</div>`;
   box.hidden = false;
 }
 
@@ -1671,13 +1795,47 @@ function doSearch(qs) {
 // A #name the page is opened with is honoured as the starting view.
 const STANDALONE = (() => { try { return window === window.top; } catch { return false; } })();
 let curView = (location.hash || "#home").slice(1) || "home";
+if (STANDALONE) try { history.scrollRestoration = "manual"; } catch {} // the views put the page where it was themselves
+let shown = "", touched = false, moved = false; // the view on screen; whether the learner has used it; whether they have scrolled it
+const lastY = {}; // where each view was left, for the browser's back button
+for (const k of ["click", "input"]) window.addEventListener(k, (e) => { if (e.target.closest?.("#main")) touched = true; }, true);
+for (const k of ["touchmove", "wheel", "keydown", "mousedown"]) window.addEventListener(k, () => { moved = true; }, { capture: true, passive: true });
+// The record or the missions changed under the page. A page in use (answers, notes, a test) is left alone.
+function showChange() { if (!shown) return; if (touched) renderSidebar(currentLesson); else refreshAll(); }
+
+// ---- where an unfinished lesson was left, as a share of its text, so it also fits a screen of another width
+const HEAD = 70; // height of the bar at the top, with a little air
+function notePos() {
+  const el = $("#prose"), id = currentLesson;
+  if (!el || !id || !P || P.done[id]) return;
+  const b = el.getBoundingClientRect(), f = Math.round(Math.max(0, (HEAD - b.top) / b.height) * 1e4) / 1e4;
+  if (Math.abs(f - (P.pos[id]?.f || 0)) < .002) return;
+  P.pos[id] = { f, at: now() }; save(30000); // the cloud gets it with the next save, or on leaving
+}
+let posTimer;
+window.addEventListener("scroll", () => { clearTimeout(posTimer); posTimer = setTimeout(notePos, 400); }, { passive: true });
+function resume(id) {
+  const f = P.done[id] ? 0 : P.pos[id]?.f || 0;
+  if (f < .03) return;
+  const put = () => { const b = $("#prose").getBoundingClientRect(); window.scrollTo(0, window.scrollY + b.top + f * b.height - HEAD); };
+  put(); moved = false;
+  document.fonts?.ready.then(() => { if (!moved && currentLesson === id && $("#prose")) put(); }); // letters may have changed width
+  toast("前回の続きから開きました", { label: "最初から読む", run: () => window.scrollTo(0, 0) });
+}
+const TITLES = { practice: "実践", drill: "復習ドリル", cheats: "早見表", glossary: "用語集", exam: "昇段審査", progress: "進捗とデータ" };
+function setTitle(h) {
+  const t = TITLES[h] || (/^[lt]-/.test(h) ? D.lessons[h.slice(2)]?.title.split(" — ")[0] : h.startsWith("m-") ? missionOf(h.slice(2))?.title : "");
+  document.title = (t ? `${t} ・ ` : "") + "Claude Code 道場";
+}
 function go(name) {
   curView = name || "home";
   if (STANDALONE) try { if (location.hash !== "#" + curView) history.pushState(null, "", "#" + curView); } catch {}
   if (D) route(); // before the data loads, boot() shows curView once it is in
 }
-function route() {
-  const h = curView;
+function route(back = false) {
+  const h = curView, from = shown;
+  if (from) { notePos(); lastY[from] = window.scrollY; }
+  shown = h; touched = false;
   try {
     closeNav();
     $("#searchResults").hidden = true;
@@ -1689,38 +1847,60 @@ function route() {
     log("routeErr", { to: h, m: msg(err) });
     main().innerHTML = `<div class="page"><h1>ページを表示できませんでした</h1><p>もう一度開くか、ホームから選び直してください。</p><p><a class="btn primary" href="#home">ホームへ戻る</a></p></div>`;
   }
+  setTitle(h);
+  if (currentLesson && D.lessons[currentLesson].ready) { P.visited[currentLesson] ||= now(); P.last = currentLesson; save(); }
   window.scrollTo(0, 0);
   if (h.startsWith("t-")) document.getElementById("try")?.scrollIntoView({ block: "start" });
+  else if (back && lastY[h]) window.scrollTo(0, lastY[h]);
+  else if (h.startsWith("l-")) resume(h.slice(2));
+  if (from && from !== h) main().focus({ preventScroll: true }); // for keyboards and screen readers
+  if (from === "exam" && h !== "exam" && exam?.i) toast("テストの途中です。昇段審査から続きを受けられます");
   const active = $(".lesson-list a.active"); if (active) active.scrollIntoView({ block: "nearest" });
 }
 function refreshAll() { const y = window.scrollY; const h = curView; if (h.startsWith("l-")) viewLesson(h.slice(2)); else route(); renderSidebar(currentLesson); window.scrollTo(0, y); }
 
-function openNav() { $("#app").classList.add("nav-open"); $("#scrim").hidden = false; $("#navToggle").setAttribute("aria-expanded", "true"); }
-function closeNav() { $("#app").classList.remove("nav-open"); $("#scrim").hidden = true; $("#navToggle").setAttribute("aria-expanded", "false"); }
+// On a narrow screen the closed menu is off the page, so it must not take the keyboard either.
+const NARROW = matchMedia("(max-width: 1000px)");
+function setNav(open) {
+  $("#app").classList.toggle("nav-open", open); $("#scrim").hidden = !open; $("#sidebar").inert = NARROW.matches && !open;
+  const b = $("#navToggle"); b.setAttribute("aria-expanded", open); b.setAttribute("aria-label", open ? "目次を閉じる" : "目次を開く");
+}
+const openNav = () => setNav(true), closeNav = () => setNav(false);
+NARROW.addEventListener("change", closeNav);
 
 // ---------------------------------------------------------------- boot
+const getJson = async (name) => { const r = await within(fetch(name, { cache: "no-cache" }), 20000); if (!r.ok) throw new Error(`${name} ${r.status}`); return within(r.json(), 20000); };
+// The lessons work without the missions, so they are loaded on the side and never hold up the page.
+let practiceState = "wait"; // wait | ok | err
+async function loadPractice() {
+  practiceState = "wait";
+  try { PR = await getJson("missions.json"); practiceState = "ok"; } catch (e) { practiceState = "err"; log("missionsErr", { m: msg(e) }); }
+  if (!D || !shown) return;
+  IDX = buildIndex();
+  if (!touched || /^(practice|m-)/.test(curView)) refreshAll(); else if (currentLesson && !$("#try") && tryOf(currentLesson)) mountTry(currentLesson);
+}
 async function boot() {
-  try {
-    const r = await fetch("data.json", { cache: "no-cache" });
-    D = await r.json();
-  } catch (e) {
+  const practice = loadPractice();
+  try { D = await getJson("data.json"); }
+  catch (e) {
     log("dataErr", { m: msg(e) });
-    $("#loading").textContent = "教材データを読み込めませんでした。ページを再読み込みしてください。";
+    main().innerHTML = '<div class="loading" id="loading" role="alert"><p>教材を読み込めませんでした。電波の届く所で、もう一度試してください。</p><button type="button" class="btn primary">もう一度読み込む</button></div>';
+    $("#loading button").addEventListener("click", () => { main().innerHTML = '<div class="loading" id="loading">稽古場を準備しています…</div>'; boot(); });
     return;
   }
-  P = merge(lsRead() || blank(), null);
-  // The lessons still work without the missions, so a failure here is only logged.
-  try { const r = await fetch("missions.json", { cache: "no-cache" }); if (!r.ok) throw new Error(`missions.json ${r.status}`); PR = await r.json(); }
-  catch (e) { log("missionsErr", { m: msg(e) }); }
+  P = norm(lsRead()); lsText = (() => { try { return localStorage.getItem(LS_KEY) || ""; } catch { return ""; } })();
+  examLoad();
+  await Promise.race([practice, new Promise((ok) => setTimeout(ok, 1500))]);
+  // With nothing on this device yet, the cloud's record is waited for a moment, so a learner does not see the first-time page.
+  const synced = initRemote();
+  if (!P.updated && window.claude?.use) await Promise.race([synced, new Promise((ok) => setTimeout(ok, 3000))]);
   IDX = buildIndex();
-  const fromUrl = () => { const n = (location.hash || "#home").slice(1) || "home"; if (n !== curView) { log("nav", { via: "url", to: n }); curView = n; route(); } };
+  const fromUrl = () => { const n = (location.hash || "#home").slice(1) || "home"; if (n !== curView) { log("nav", { via: "url", to: n }); curView = n; route(true); } };
   window.addEventListener("hashchange", fromUrl);
   window.addEventListener("popstate", fromUrl);
   // In-page links are handled by the window listeners at the top of the file.
   log("boot", { ua: navigator.userAgent.slice(0, 160), view: curView, framed: window !== window.top, build: BUILD, hist: history.length });
   route();
-  setSync("この端末に保存");
-  initRemote();
 
   $("#navToggle").addEventListener("click", () => ($("#app").classList.contains("nav-open") ? closeNav() : openNav()));
   $("#scrim").addEventListener("click", closeNav);
@@ -1728,6 +1908,7 @@ async function boot() {
   s.addEventListener("input", () => doSearch(s.value));
   s.addEventListener("focus", () => s.value && doSearch(s.value));
   s.addEventListener("keydown", (e) => {
+    if (e.isComposing || e.keyCode === 229) return; // Enter that only confirms a kana-kanji conversion
     const items = $$("#searchResults a"); const cur = items.findIndex((a) => a.classList.contains("sel"));
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!items.length) return; const n = (cur + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.classList.toggle("sel", i === n)); items[n].scrollIntoView({ block: "nearest" }); }
     if (e.key === "Enter" && items[cur]) { e.preventDefault(); items[cur].click(); }
