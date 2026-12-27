@@ -158,6 +158,7 @@ TONE = r"!(ok|bad|warn)$"
 
 def b_steps(title, lines, opt):
     """ボタンで 1 コマずつ進む図。中身は JSON で持ち、index.html が描く。"""
+    cap, lines = take(lines, "cap")
     actors, frames = [], []
     for l in lines:
         if not l.strip(): continue
@@ -187,7 +188,7 @@ def b_steps(title, lines, opt):
         if len(a["name"]) > 9: raise Err(f"steps: 名前は 9 文字まで: {a['name']}")
     data = html.escape(json.dumps({"a": actors, "f": frames}, ensure_ascii=False, separators=(",", ":")), quote=True)
     plain = "".join(f"<li>{f['c']}</li>" for f in frames)
-    return fig("steps", title, f'<div class="stepper" data-steps="{data}"><ol>{plain}</ol></div>')
+    return fig("steps", title, f'<div class="stepper" data-steps="{data}"><ol>{plain}</ol></div>', cap)
 
 
 def state(v):
@@ -213,20 +214,21 @@ def b_scene(title, lines, opt):
 
 def b_read(title, lines, opt):
     """設定を色分けして日本語で読む。ask = Claude への頼み方、code = 折りたたむ全文。"""
-    ask, src, lang, rows, mode = [], [], "", [], "rows"
+    ask, src, lang, rows, mode, cap = [], [], "", [], "rows", ""
     for l in lines:
         m = re.match(r"code (\w+):$", l)
         if m: mode, lang = "code", m[1]; continue
         if l.startswith("ask:") and mode != "code": mode = "ask"; ask.append(l[4:].strip()); continue
         if mode == "code": src.append(l)
         elif mode == "ask": ask.append(l)
+        elif l.startswith("cap:"): cap = l[4:].strip()
         elif l.strip(): rows.append(cells(l) + ["", ""])
     trs = "".join(f'<li class="rd-{i % 4 + 1}"><span class="rd-k">{inline(r[0])}</span><code>{html.escape(r[1])}</code><span class="rd-j">{inline(r[2])}</span></li>' for i, r in enumerate(rows))
     out = f'<ol class="rdl">{trs}</ol>' if rows else ""
     askt = "\n".join(ask).strip()
     if askt: out += f'<p class="rd-ask">Claude にこう頼めば書いてくれます</p>{code(askt, "")}'
-    if src: out += f'<details class="rd-src"><summary>設定の全文を見る（覚えなくて大丈夫です）</summary>{code(chr(10).join(src).strip(chr(10)), lang)}</details>'
-    return fig("read", title, out)
+    if src: out += f'<details class="rd-src"><summary>全文を見る（覚えなくて大丈夫です）</summary>{code(chr(10).join(src).strip(chr(10)), lang)}</details>'
+    return fig("read", title, out, cap)
 
 
 CALL = {"tip": "tip", "warn": "warn", "pro": "pro", "work": "tip work"}

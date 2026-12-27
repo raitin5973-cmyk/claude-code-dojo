@@ -54,7 +54,7 @@ T: 先生の発言。続く行は段落、「- 」「1. 」は箇条書き
 | `:::terms` | このレッスンの言葉。`- 言葉 \| 意味` |
 | `:::warn` `:::tip` `:::pro` `:::work` `:::recap` | 注意・こつ・発展・仕事ではこう使う・まとめ |
 
-部品は `:::` だけの行で閉じる。図には `cap: 補足` を付けられる（`:::read` には付けられない）。
+部品は `:::` だけの行で閉じる。図には `cap: 補足` を付けられる（`:::read` では `ask:` より前に書く。`:::table` には付けられない）。
 文の中では `` `コード` ``、`**太字**`、`[[g3|緑帯『settings.json』]]`、`[[https://… |文]]`、`<kbd>Cmd</kbd>`、`<br>` が使える。
 `steps` の絵: you claude file hook term web shield clock folder git helper phone memo cloud check book db key（ID と同じ名前なら `(icon)` は省ける）
 
