@@ -12,12 +12,12 @@
   --fill: rgba(118, 118, 128, .12);
   --fill-2: rgba(118, 118, 128, .07);
   --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --tertiary: #86868b;
+  --muted: #55565c;
+  --tertiary: #6b6b70;
   --line: #d2d2d7;
-  --accent: #0071e3;
+  --accent: #0066cc;
   --link: #0066cc;
-  --accent-soft: rgba(0, 113, 227, .1);
+  --accent-soft: rgba(0, 102, 204, .1);
   --accent-fg: #ffffff;
   --on-color: #ffffff;
   --green: #34c759;
@@ -38,8 +38,15 @@
   --sx-title: #0f68a0; --sx-var: #643820; --sx-meta: #78492a; --sx-del: #d70015;
   --term-bg: #1e1e20; --term-fg: #f5f5f7; --term-dim: #8e8e93; --term-prompt: #64d2ff; --term-ok: #30d158; --term-you: #ffd60a;
   --term-red: #ff5f57; --term-yellow: #febc2e; --term-green: #28c840;
-  --th-w: #0d8a7c; --th-y: #a86400; --th-g: #1f8443; --th-b: #0a62c9; --th-c: #95562a; --th-k: #5643cf;
-  --tip: #1d8139; --tip-soft: rgba(52,199,89,.12); --warn-ink: #c2410c; --warn-bg: rgba(255,120,40,.12); --pro: #7a3fd1; --pro-soft: rgba(140,80,230,.1);
+  /* One color, one meaning, the same in all 39 lessons. Belt colors (--bt-*) only say where you are. */
+  --you: #0a5bc4; --you-bg: #e7f0fd;     /* the learner, links, neutral figures */
+  --cl: #b5420a; --cl-bg: #fff0e4;       /* Claude, and what you send to it */
+  --good: #14713a; --good-bg: #e6f5eb;   /* the working way, tips, summary */
+  --care: #c01c1c; --care-bg: #fdecec;   /* cautions */
+  --word: #6a35c9; --word-bg: #f2edfc;   /* explanations of words */
+  --thing: #4a5361; --mark: #ffed8a;     /* tools and files; the highlighter pen */
+  --bt-w: #64748b; --bt-y: #ffc81a; --bt-g: #1f8443; --bt-b: #0a62c9; --bt-c: #8b5730; --bt-k: #1d1d1f;
+  --bi-w: #55637a; --bi-y: #7a5600; --bi-g: #1b763b; --bi-b: #0a62c9; --bi-c: #7d4c28; --bi-k: #1d1d1f; --bo: #ffffff; --bo-y: #1d1d1f;
   --belt-w: #f2f2f7; --belt-w-ink: #8e8e93;
   --belt-y: #ffcc00; --belt-y-ink: #a37c00;
   --belt-g: #34c759; --belt-g-ink: #1d8139;
@@ -57,8 +64,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --fill: rgba(118, 118, 128, .24); --fill-2: rgba(118, 118, 128, .14);
-    --fg: #f5f5f7; --muted: #a1a1a6; --tertiary: #86868b; --line: #38383a;
-    --accent: #2997ff; --link: #2997ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #ffffff; --on-color: #ffffff;
+    --fg: #f5f5f7; --muted: #b8b8be; --tertiary: #9a9aa0; --line: #38383a;
+    --accent: #5cadff; --link: #6db6ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #0a1a2b; --on-color: #101418;
     --green: #30d158; --ok: #30d158; --ok-soft: rgba(48, 209, 88, .16); --bad: #ff6961; --bad-soft: rgba(255, 69, 58, .16); --warn: #ffb340; --warn-soft: rgba(255, 159, 10, .16);
     --nav-bg: rgba(22, 22, 23, .8); --side-bg: rgba(28, 28, 30, .72); --scrim: rgba(0, 0, 0, .55);
     --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
@@ -66,14 +73,16 @@
     --sx-com: #7f8c98; --sx-kw: #ff7ab2; --sx-str: #ff8170; --sx-attr: #67b7a4; --sx-num: #d9c97c;
     --sx-title: #6bdfff; --sx-var: #ffa14f; --sx-meta: #fd8f3f; --sx-del: #ff6961;
     --belt-w: #e5e5ea; --belt-w-ink: #c7c7cc; --belt-y: #ffd60a; --belt-y-ink: #ffd60a; --belt-g: #30d158; --belt-g-ink: #30d158;
-    --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7; --th-w: #3fd0bd; --th-y: #ffbd45; --th-g: #52d27e; --th-b: #5ea9ff; --th-c: #e5a46e; --th-k: #a99bff; --tip: #4cd47a; --tip-soft: rgba(48,209,88,.14); --warn-ink: #ff9f5a; --warn-bg: rgba(255,140,60,.14); --pro: #c09bff; --pro-soft: rgba(170,120,255,.14);
+    --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7;
+    --you: #7ab8ff; --you-bg: #17283d; --cl: #ffa266; --cl-bg: #38241a; --good: #5fd68a; --good-bg: #17301f; --care: #ff8f88; --care-bg: #3b1e1e; --word: #c3a6ff; --word-bg: #2a2240; --thing: #b9c0cb; --mark: rgba(255, 214, 10, .3);
+    --bt-w: #cbd5e1; --bt-y: #ffd60a; --bt-g: #4fce7a; --bt-b: #7ab8ff; --bt-c: #d79a68; --bt-k: #55555a; --bi-w: #cbd5e1; --bi-y: #ffd60a; --bi-g: #5fd68a; --bi-b: #7ab8ff; --bi-c: #e0a878; --bi-k: #e5e5ea; --bo: #101418; --bo-y: #101418; --bo-k: #ffffff;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #000000; --surface: #1c1c1e; --surface-2: #2c2c2e; --fill: rgba(118, 118, 128, .24); --fill-2: rgba(118, 118, 128, .14);
-  --fg: #f5f5f7; --muted: #a1a1a6; --tertiary: #86868b; --line: #38383a;
-  --accent: #2997ff; --link: #2997ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #ffffff; --on-color: #ffffff;
+  --fg: #f5f5f7; --muted: #b8b8be; --tertiary: #9a9aa0; --line: #38383a;
+  --accent: #5cadff; --link: #6db6ff; --accent-soft: rgba(41, 151, 255, .16); --accent-fg: #0a1a2b; --on-color: #101418;
   --green: #30d158; --ok: #30d158; --ok-soft: rgba(48, 209, 88, .16); --bad: #ff6961; --bad-soft: rgba(255, 69, 58, .16); --warn: #ffb340; --warn-soft: rgba(255, 159, 10, .16);
   --nav-bg: rgba(22, 22, 23, .8); --side-bg: rgba(28, 28, 30, .72); --scrim: rgba(0, 0, 0, .55);
   --shadow-sm: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 12px 40px rgba(0, 0, 0, .5);
@@ -81,7 +90,9 @@
   --sx-com: #7f8c98; --sx-kw: #ff7ab2; --sx-str: #ff8170; --sx-attr: #67b7a4; --sx-num: #d9c97c;
   --sx-title: #6bdfff; --sx-var: #ffa14f; --sx-meta: #fd8f3f; --sx-del: #ff6961;
   --belt-w: #e5e5ea; --belt-w-ink: #c7c7cc; --belt-y: #ffd60a; --belt-y-ink: #ffd60a; --belt-g: #30d158; --belt-g-ink: #30d158;
-  --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7; --th-w: #3fd0bd; --th-y: #ffbd45; --th-g: #52d27e; --th-b: #5ea9ff; --th-c: #e5a46e; --th-k: #a99bff; --tip: #4cd47a; --tip-soft: rgba(48,209,88,.14); --warn-ink: #ff9f5a; --warn-bg: rgba(255,140,60,.14); --pro: #c09bff; --pro-soft: rgba(170,120,255,.14);
+  --belt-b: #0a84ff; --belt-b-ink: #409cff; --belt-c: #ac8e68; --belt-c-ink: #c4a77d; --belt-k: #000000; --belt-k-ink: #f5f5f7;
+  --you: #7ab8ff; --you-bg: #17283d; --cl: #ffa266; --cl-bg: #38241a; --good: #5fd68a; --good-bg: #17301f; --care: #ff8f88; --care-bg: #3b1e1e; --word: #c3a6ff; --word-bg: #2a2240; --thing: #b9c0cb; --mark: rgba(255, 214, 10, .3);
+  --bt-w: #cbd5e1; --bt-y: #ffd60a; --bt-g: #4fce7a; --bt-b: #7ab8ff; --bt-c: #d79a68; --bt-k: #55555a; --bi-w: #cbd5e1; --bi-y: #ffd60a; --bi-g: #5fd68a; --bi-b: #7ab8ff; --bi-c: #e0a878; --bi-k: #e5e5ea; --bo: #101418; --bo-y: #101418; --bo-k: #ffffff;
   color-scheme: dark;
 }
 
@@ -510,26 +521,26 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 @media (max-width: 640px) { .fig { padding: 18px 14px 16px; border-radius: 18px; } }
 
 /* ---------- lesson: study-friendly color & hierarchy ---------- */
-.lesson { --th: var(--accent); }
-.lesson-head::before { content: ""; display: block; width: 56px; height: 6px; border-radius: 3px; background: var(--th); margin-bottom: 18px; }
-.lesson-head .eyebrow { color: var(--th); font-weight: 600; }
-.goals { background: color-mix(in srgb, var(--th) 8%, var(--surface)); border-radius: 18px; padding: 18px 22px; }
-.goals p { color: var(--th); font-size: 13px; letter-spacing: .02em; }
+.lesson { --th: var(--you); }
+.lesson-head::before { content: ""; display: block; width: 56px; height: 6px; border-radius: 3px; background: var(--bt); margin-bottom: 18px; }
+.lesson-head .eyebrow { color: var(--bi); font-weight: 600; }
+.goals { background: var(--fill-2); border-radius: 18px; padding: 18px 22px; }
+.goals p { color: var(--you); font-size: 13px; letter-spacing: .02em; }
 .goals ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .goals li { position: relative; padding-left: 30px; line-height: 1.6; }
 .goals li::before { content: "✓"; position: absolute; left: 0; top: .2em; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--th); color: var(--on-color); font-size: 12px; font-weight: 700; }
 
 .prose h2 { display: flex; gap: 12px; align-items: flex-start; padding-top: 22px; border-top: 1px solid var(--line); }
 .prose h2:first-child { border-top: 0; padding-top: 0; }
-.h2n { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--th); color: var(--on-color); font-size: 17px; font-weight: 700; letter-spacing: 0; margin-top: 1px; }
-.recap-h .h2n { font-size: 0; }
+.h2n { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--bt, var(--accent)); color: var(--bon, var(--accent-fg)); font-size: 17px; font-weight: 700; letter-spacing: 0; margin-top: 1px; }
+.recap-h .h2n { font-size: 0; background: var(--good); color: var(--on-color); }
 .recap-h .h2n::before { content: "✓"; font-size: 18px; }
-.prose h3 { color: var(--th); }
 .prose p { margin: 0 0 1.1em; }
 
 /* key phrases read like a highlighter pen */
-.prose strong { font-weight: 700; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--th) 22%, transparent) 60%); padding: 0 .08em; border-radius: 2px; }
+.prose strong { font-weight: 700; background: var(--mark); border-radius: 3px; padding: .05em .12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prose .callout.terms strong, .prose .fig strong, .prose th strong { background: none; padding: 0; }
+.prose strong .yomi { color: inherit; }
 
 .prose th, .cheat-table th { background: color-mix(in srgb, var(--th, var(--accent)) 9%, var(--surface)); color: var(--fg); }
 
@@ -537,36 +548,33 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .callout { border-radius: 18px; padding: 16px 20px 14px; }
 .callout .callout-title { display: flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
 .callout .ci { flex-shrink: 0; }
-.callout.tip { background: var(--tip-soft); } .callout.tip .callout-title { color: var(--tip); }
-.callout.warn { background: var(--warn-bg); } .callout.warn .callout-title { color: var(--warn-ink); }
+.callout.tip, .callout.work { background: var(--good-bg); } .callout.tip .callout-title, .callout.work .callout-title { color: var(--good); }
+.callout.warn { background: var(--care-bg); } .callout.warn .callout-title { color: var(--care); }
 .callout.note { background: var(--fill-2); } .callout.note .callout-title { color: var(--muted); }
-.callout.pro { background: var(--pro-soft); } .callout.pro .callout-title { color: var(--pro); }
-.callout.work { background: color-mix(in srgb, var(--th) 8%, var(--surface)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--th) 45%, transparent); }
-.callout.work .callout-title { color: var(--th); }
+.callout.pro, .callout.terms { background: var(--word-bg); } .callout.pro .callout-title, .callout.terms .callout-title { color: var(--word); }
 
 /* このレッスンの言葉: vocabulary cards */
-.callout.terms { background: color-mix(in srgb, var(--th) 6%, var(--surface-2)); padding: 18px; }
-.callout.terms .callout-title { color: var(--th); }
+.callout.terms { padding: 18px; }
 .callout.terms ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
 .callout.terms li { margin: 0; background: var(--surface); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .callout.terms .t-term { font-weight: 700; font-size: 16px; line-height: 1.45; color: var(--fg); }
 .callout.terms .t-def { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
 
 /* まとめ: a checklist card */
-.prose ul.recap { list-style: none; padding: 18px 20px; margin: 6px 0 8px; border-radius: 18px; background: color-mix(in srgb, var(--th) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; }
+.prose ul.recap { list-style: none; padding: 18px 20px; margin: 6px 0 8px; border-radius: 18px; background: var(--good-bg); display: flex; flex-direction: column; gap: 10px; }
 .prose ul.recap li { position: relative; padding-left: 34px; margin: 0; line-height: 1.7; }
-.prose ul.recap li::before { content: "✓"; position: absolute; left: 0; top: .25em; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--th); color: var(--on-color); font-size: 12px; font-weight: 700; }
+.prose ul.recap li::before { content: "✓"; position: absolute; left: 0; top: .25em; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--good); color: var(--on-color); font-size: 12px; font-weight: 700; }
 @media (max-width: 640px) {
   .prose h2 { font-size: 23px; gap: 10px; }
   .h2n { width: 30px; height: 30px; font-size: 15px; border-radius: 10px; }
 }
 
 /* home: each belt carries its study color */
-.belt-row { box-shadow: var(--shadow-sm), inset 4px 0 0 var(--th, var(--accent)); }
-.belt-row .bl-name { color: var(--th, var(--fg)); }
+.belt-row { box-shadow: var(--shadow-sm), inset 5px 0 0 var(--bt); }
+.belt-row .bl-name { color: var(--bi); }
 .belt-row .goal { color: var(--fg); }
-.belt-row .lchip:hover { background: color-mix(in srgb, var(--th, var(--accent)) 10%, var(--surface)); }
-.belt-row .dot.done { background: var(--th, var(--green)); border-color: var(--th, var(--green)); }
+.belt-row .lchip:hover { background: color-mix(in srgb, var(--bt) 10%, var(--surface)); }
+.belt-row .dot.done { background: var(--bt); border-color: var(--bt); --on-color: var(--bon); }
 
 /* 先生と生徒の会話 */
 .turn { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0; }
@@ -576,12 +584,11 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .turn .bubble { padding: 12px 16px; border-radius: 6px 20px 20px 20px; background: var(--surface-2); }
 .turn.s { flex-direction: row-reverse; }
 .turn.s .who { text-align: right; }
-.turn.s .bubble { border-radius: 20px 6px 20px 20px; background: color-mix(in srgb, var(--th) 14%, var(--surface)); }
+.turn.s .bubble { border-radius: 20px 6px 20px 20px; background: var(--you-bg); }
 .turn .bubble p, .turn .bubble li { font-size: 16.5px; line-height: 1.8; }
 .turn .bubble p { margin: 0 0 .7em; }
 .turn .bubble ul, .turn .bubble ol { margin: 0 0 .7em; padding-left: 1.3em; }
 .turn .bubble > :last-child { margin-bottom: 0; }
-.turn .bubble strong { background: none; padding: 0; color: var(--th); }
 @media (max-width: 640px) {
   .turn { gap: 8px; margin: 16px 0; }
   .turn .av { flex-basis: 36px; width: 36px; height: 36px; }
@@ -591,16 +598,16 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 }
 /* 実践ミッション */
 .ms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.ms-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); border-left: 5px solid var(--th, var(--accent)); }
-.ms-row:hover { text-decoration: none; background: color-mix(in srgb, var(--th, var(--accent)) 6%, var(--surface)); }
+.ms-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); border-left: 5px solid var(--bt); }
+.ms-row:hover { text-decoration: none; background: color-mix(in srgb, var(--bt) 6%, var(--surface)); }
 .ms-row .dot { margin: 0; width: 20px; height: 20px; }
 .ms-row b { display: block; font-size: 17px; line-height: 1.45; }
 .ms-row .ms-get { display: block; font-size: 14px; color: var(--muted); line-height: 1.6; }
 .ms-row .ms-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .ms-steps { list-style: none; counter-reset: ms; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
 .ms-steps > li { counter-increment: ms; position: relative; padding-left: 44px; margin: 0; min-width: 0; }
-.ms-steps > li::before { content: counter(ms); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--th); color: var(--on-color); font-weight: 700; font-size: 14px; }
-.ms-steps .ms-where { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--th); margin: 4px 0 2px; }
+.ms-steps > li::before { content: counter(ms); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ac, var(--th)); color: var(--on-color); font-weight: 700; font-size: 14px; }
+.ms-steps .ms-where { display: inline-block; font-size: 13px; font-weight: 700; color: var(--ac, var(--th)); margin: 4px 0 2px; }
 .ms-steps p { margin: 0; }
 .ms-steps .code { margin: 10px 0 0; }
 .ms .code pre { padding-top: 34px; }
@@ -612,39 +619,39 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .ms-apply dd { margin: 0; }
 #level, #try { scroll-margin-top: calc(var(--top-h) + 20px); }
 /* ---------- scene, step player, colour-read settings ---------- */
-.scene { margin: 28px 0; padding: 20px; border-radius: 22px; background: color-mix(in srgb, var(--th) 8%, var(--surface)); }
+.scene { margin: 28px 0; padding: 20px; border-radius: 22px; background: var(--fill-2); }
 .scene figcaption { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 19px; line-height: 1.5; }
-.scene-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--th); }
+.scene-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .scene-k svg { width: 18px; height: 18px; }
 .scene-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .scene-2 section { position: relative; padding: 14px 16px; border-radius: 16px; background: var(--surface); min-width: 0; }
 .scene-2 h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
 .scene-2 ul { margin: 0; padding: 0; list-style: none; }
 .scene-2 li { font-size: 15.5px; line-height: 1.65; margin: 4px 0; }
-.scene-2 .now { box-shadow: inset 0 0 0 2px var(--th); } .scene-2 .now h4 { color: var(--th); }
-.scene-2 .now::before { content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%); color: var(--th); font-weight: 700; }
+.scene-2 .now { background: var(--good-bg); box-shadow: inset 0 0 0 2px var(--good); } .scene-2 .now h4 { color: var(--good); }
+.scene-2 .now::before { content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%); color: var(--good); font-weight: 700; }
 .st-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 6px; }
-.st-a { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; opacity: .5; transition: opacity .25s; }
-.st-a.on { opacity: 1; }
-.st-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--surface); color: var(--muted); box-shadow: var(--shadow-sm); transition: background .25s, color .25s; }
+.st-a { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.k-you { --ac: var(--you); } .k-claude { --ac: var(--cl); } .k-thing { --ac: var(--thing); }
+.st-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--surface); color: var(--ac); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ac) 35%, transparent); transition: background .25s, color .25s; }
 .st-ic svg { width: 28px; height: 28px; }
-.st-a.on .st-ic { background: var(--th); color: var(--on-color); }
-.st-a b { font-size: 13px; line-height: 1.35; }
+.st-a.on .st-ic { background: var(--ac); color: var(--on-color); }
+.st-a b { font-size: 13px; line-height: 1.35; color: var(--muted); } .st-a.on b { color: var(--fg); }
 .st-s { font-size: 12px; line-height: 1.4; letter-spacing: 0; padding: 3px 5px; border-radius: 8px; background: var(--surface); color: var(--muted); max-width: 100%; overflow-wrap: anywhere; }
 .st-s:empty { background: none; padding: 0; } .st-s.ok { background: var(--ok-soft); color: var(--fg); } .st-s.bad { background: var(--bad-soft); color: var(--fg); } .st-s.warn { background: var(--warn-soft); color: var(--fg); }
 .st-s.new { animation: st-pop .35s ease-out; }
 .st-wire { position: relative; height: 22px; margin-top: 8px; }
-.st-wire i { position: absolute; top: 10px; height: 3px; border-radius: 2px; background: var(--th); }
+.st-wire i { position: absolute; top: 10px; height: 3px; border-radius: 2px; background: var(--ac); }
 .st-wire i::after { content: ""; position: absolute; top: -5px; border: 6.5px solid transparent; }
-.st-wire i.r::after { right: -4px; border-left-color: var(--th); border-right-width: 0; } .st-wire i.l::after { left: -4px; border-right-color: var(--th); border-left-width: 0; }
-.st-wire i::before { content: ""; position: absolute; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--th); }
+.st-wire i.r::after { right: -4px; border-left-color: var(--ac); border-right-width: 0; } .st-wire i.l::after { left: -4px; border-right-color: var(--ac); border-left-width: 0; }
+.st-wire i::before { content: ""; position: absolute; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--ac); }
 .st-wire i.r::before { animation: st-r .8s ease-in-out both; } .st-wire i.l::before { animation: st-l .8s ease-in-out both; }
 .st-wire i.self { width: 0; top: -2px; } .st-wire i.self::before { left: -5px; }  .st-wire i.self::after { display: none; }
 @keyframes st-r { from { left: 0; opacity: 1; } to { left: calc(100% - 11px); opacity: 0; } }
 @keyframes st-l { from { left: calc(100% - 11px); opacity: 1; } to { left: 0; opacity: 0; } }
 @keyframes st-pop { from { transform: scale(.7); } to { transform: none; } }
 .st-over { display: grid; } .st-over > * { grid-area: 1 / 1; visibility: hidden; margin: 0; } .st-over > .on { visibility: visible; }
-.st-ss { justify-items: center; align-items: start; } .st-m { justify-items: center; } .st-m > span { padding: 5px 13px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--th); font-size: 14.5px; font-weight: 600; line-height: 1.5; align-self: start; }
+.st-ss { justify-items: center; align-items: start; } .st-m { justify-items: center; } .st-m > span { padding: 5px 13px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ac); font-size: 14.5px; font-weight: 600; line-height: 1.5; align-self: start; }
 .st-c { margin-top: 14px; } .st-c > p { font-size: 15.5px; line-height: 1.75; }
 .st-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
 .st-nav .btn { min-height: 44px; } .st-nav .btn:disabled { opacity: .35; }
@@ -652,7 +659,7 @@ h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; let
 .rdl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .rdl li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 12px; align-items: center; margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface); border-left: 6px solid var(--rc); }
 .rdl .rd-k { font-size: 13px; font-weight: 700; color: var(--rc); } .rdl code { background: none; padding: 0; font-size: 14px; overflow-wrap: anywhere; color: var(--fg); } .rdl .rd-j { font-size: 15px; line-height: 1.6; }
-.rd-1 { --rc: var(--link); } .rd-2 { --rc: var(--warn-ink); } .rd-3 { --rc: var(--ok); } .rd-4 { --rc: var(--pro); }
+.rd-1 { --rc: var(--you); } .rd-2 { --rc: var(--word); } .rd-3 { --rc: var(--good); } .rd-4 { --rc: var(--thing); }
 .fig .rd-ask { margin: 18px 0 0; font-size: 14px; font-weight: 600; } .fig .fig-cap { margin: 12px 0 0; font-size: 14px; line-height: 1.7; } .fig .cmp-sub { margin: 2px 0 0; font-size: 13px; } .fig .code pre { padding-top: 38px; } .fig .code { margin: 8px 0 0; background: var(--surface); } .fig .code pre { white-space: pre-wrap; } .fig .code code.hljs { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fig .rd-src .code pre, .fig .rd-src .code code.hljs { white-space: pre; overflow-wrap: normal; }
 .rd-src { margin-top: 12px; } .rd-src summary { cursor: pointer; font-size: 14px; color: var(--link); }
@@ -792,6 +799,7 @@ const DAY = 86400000;
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const BELT_VAR = (id) => `var(--belt-${id})`;
+const beltStyle = (id) => `--bt:var(--bt-${id});--bi:var(--bi-${id});--bon:var(--bo-${id}, var(--bo))`; // fill, text, and text on the fill
 let toastTimer;
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
@@ -802,7 +810,7 @@ function toast(msg) {
 // A short record of page loads, link taps and errors. It is saved next to the
 // progress in the cloud, so a problem seen only in a viewer we cannot open
 // ourselves (the iPhone app) can be read back afterwards instead of guessed.
-const BUILD = "2026-12-28-app";
+const BUILD = "2026-12-28-color";
 const LOG_KEY = "ccdojo-log-v1";
 let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
 let logTimer, logRef = null;
@@ -1155,7 +1163,7 @@ function viewHome() {
     <p class="section-sub">帯の中のレッスンをすべて修了し、${BELT_N} 問のテストで ${BELT_OK} 問正解すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
     <div class="belt-track">${D.belts.map((b) => {
       const st = beltStats(b);
-      return `<div class="belt-row" style="--th:var(--th-${b.id})">
+      return `<div class="belt-row" style="${beltStyle(b.id)}">
         <div class="belt-label"><div class="belt-bar" style="background:${BELT_VAR(b.id)}"></div><div><div class="bl-name">${esc(b.name)}</div><div class="bl-theme">${esc(b.theme)}</div><div class="bl-pct">${st.done}/${st.total} 修了${st.earned ? " ・ 取得済み" : st.all ? " ・ テスト待ち" : ""}</div></div></div>
         <div class="belt-body"><p class="goal">${esc(b.goal)}</p>
           <div class="chip-grid">${b.lessons.map((id) => { const l = D.lessons[id]; const p = lessonProgress(id);
@@ -1188,7 +1196,7 @@ function viewLesson(id) {
   P.visited[id] = P.visited[id] || now(); P.last = id; save();
   const q = lessonQuizState(id);
   main().innerHTML = `<div class="lesson-wrap">
-    <article class="lesson" style="min-width:0;--th:var(--th-${b.id});--belt:${BELT_VAR(b.id)}">
+    <article class="lesson" style="min-width:0;${beltStyle(b.id)};--belt:${BELT_VAR(b.id)}">
       <header class="lesson-head">
         <p class="eyebrow"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ・ ${esc(b.theme)} ・ ${idx + 1} / ${D.order.length}</p>
         <h1>${esc(l.title.split(" — ")[0])}${l.title.includes(" — ") ? `<small>${esc(l.title.split(" — ").slice(1).join(" — "))}</small>` : ""}</h1>
@@ -1240,11 +1248,12 @@ function viewLesson(id) {
 // ---------- step player: one figure frame per tap. The caption list in the page is the plain version of it.
 function mountStepper(el) {
   const { a, f } = JSON.parse(el.dataset.steps), n = a.length, mid = (i) => ((i + .5) / n) * 100;
-  const over = (cls, tag, key) => `<div class="st-over ${cls}">${f.map((x) => `<${tag}>${x[key]}</${tag}>`).join("")}</div>`;
+  const kind = (k) => `k-${a[k].icon === "you" || a[k].icon === "claude" ? a[k].icon : "thing"}`;
+  const over = (cls, tag, key) => `<div class="st-over ${cls}">${f.map((x) => `<${tag} class="${kind(x.a)}">${x[key]}</${tag}>`).join("")}</div>`;
   // Every state an actor can have is laid out in the same place, so the figure keeps its height.
   const stateOf = (s0, k) => [s0 || ["", ""], ...f.map((x) => x.s?.[k]).filter(Boolean)].map(([t, tone]) => `<span class="st-s ${tone}">${t}</span>`).join("");
   el.style.setProperty("--n", n);
-  el.innerHTML = `<div class="st-row">${a.map((x, k) => `<div class="st-a"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${x.icon}"/></svg></span><b>${esc(x.name)}</b><span class="st-over st-ss">${stateOf(x.s, k)}</span></div>`).join("")}</div>
+  el.innerHTML = `<div class="st-row">${a.map((x, k) => `<div class="st-a ${kind(k)}"><span class="st-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-${x.icon}"/></svg></span><b>${esc(x.name)}</b><span class="st-over st-ss">${stateOf(x.s, k)}</span></div>`).join("")}</div>
     <div class="st-wire" aria-hidden="true"></div>${over("st-m", "span", "m")}${over("st-c", "p", "c")}
     <div class="st-nav"><button type="button" class="btn">戻る</button><span class="st-dots" aria-hidden="true">${"<i></i>".repeat(f.length)}</span><button type="button" class="btn primary"></button></div>
     <p class="sr-only" aria-live="polite"></p>`;
@@ -1258,6 +1267,7 @@ function mountStepper(el) {
       $$(".st-s", e).forEach((c, j) => { c.classList.toggle("on", j === at); c.classList.toggle("new", j === at && !!x.s?.[k]); });
     });
     const l = Math.min(x.a, x.b), w = Math.abs(x.a - x.b);
+    $(".st-wire", el).className = `st-wire ${kind(x.a)}`;
     $(".st-wire", el).innerHTML = w ? `<i class="${x.a < x.b ? "r" : "l"}" style="left:calc(${mid(l)}% + 6px);width:calc(${(w / n) * 100}% - 12px)"></i>` : `<i class="self" style="left:${mid(x.a)}%"></i>`;
     on(".st-m > *"); on(".st-c > *"); on(".st-dots i");
     back.disabled = !i; next.textContent = i === f.length - 1 ? "最初から" : "次へ";
@@ -1269,7 +1279,7 @@ function mountStepper(el) {
 }
 
 // ---------- exercise at the end of each lesson
-const stepsHtml = (steps) => `<ol class="ms-steps">${steps.map((s) => `<li><span class="ms-where">${WHERE[s.w]}</span><p>${s.t}</p>${s.c ? codeBlock(s.c) : ""}</li>`).join("")}</ol>`;
+const stepsHtml = (steps) => `<ol class="ms-steps">${steps.map((s) => `<li class="${s.w === "claude" ? "k-claude" : "k-you"}"><span class="ms-where">${WHERE[s.w]}</span><p>${s.t}</p>${s.c ? codeBlock(s.c) : ""}</li>`).join("")}</ol>`;
 function tryPrompt(id) {
   const t = tryOf(id), note = missionRec(`t-${id}`).note.trim();
   return `Claude Code の学習サイトで「${D.lessons[id].title}」を読み、練習をしました。先生役をしてください。ファイルは書き換えないでください。
@@ -1313,7 +1323,7 @@ function mountTry(id) {
 // ---------- practice
 const WHERE = { term: "アプリのターミナル欄に打つ", claude: "Claude に送る", hand: "自分の手でやる", eye: "目で確かめる" };
 const codeBlock = (c, id = "") => `<div class="code"><button class="copy" type="button" aria-label="コードをコピー">コピー</button><pre><code class="hljs"${id ? ` id="${id}"` : ""}>${esc(c)}</code></pre></div>`;
-const missionRow = (m) => { const p = missionProgress(m); return `<li><a class="ms-row" style="--th:var(--th-${m.belt})" href="#m-${m.id}">
+const missionRow = (m) => { const p = missionProgress(m); return `<li><a class="ms-row" style="${beltStyle(m.belt)}" href="#m-${m.id}">
   <span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span>
   <span><b>${PR.missions.indexOf(m) + 1}. ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span>
   <span class="ms-meta"><span class="pill">約 ${m.min} 分</span>${m.route ? '<span class="pill accent">最短コース</span>' : ""}</span></a></li>`; };
@@ -1371,7 +1381,7 @@ function viewMission(id) {
   if (!m) return viewPractice();
   setActiveNav("practice");
   const i = PR.missions.indexOf(m), prev = PR.missions[i - 1], next = PR.missions[i + 1], rec = missionRec(id);
-  main().innerHTML = `<div class="page"><article class="lesson ms prose" style="--th:var(--th-${m.belt})">
+  main().innerHTML = `<div class="page"><article class="lesson ms prose" style="${beltStyle(m.belt)}">
     <header class="lesson-head">
       <p class="eyebrow">実践ミッション ${i + 1} / ${PR.missions.length} ・ ${esc(D.belts.find((b) => b.id === m.belt).name)}</p>
       <h1>${esc(m.title)}</h1>
@@ -1491,7 +1501,7 @@ function viewExam() {
     <p class="lede">帯ごとのテストと、全範囲の審査があります。回答中は正誤を表示しません。</p>
     <h2 class="section-title">帯ごとのテスト</h2>
     <p class="section-sub">その帯の問題から ${BELT_N} 問出ます。${BELT_OK} 問正解で合格です。何度でも受けられます。テストができる前に修了した帯は、合格済みのままです。</p>
-    <div class="ms-list">${D.belts.map((b) => { const st = beltStats(b); return `<div class="ms-row" style="--th:var(--th-${b.id})"><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><span><b>${esc(b.name)}</b><span class="ms-get">レッスン ${st.done} / ${st.total} 修了${st.tested ? " ・ 合格" : ""}</span></span><span class="ms-meta"><button type="button" class="btn ${st.all && !st.tested ? "primary" : ""}" data-belt-test="${b.id}">${st.tested ? "もう一度受ける" : "テストを受ける"}</button></span></div>`; }).join("")}</div>
+    <div class="ms-list">${D.belts.map((b) => { const st = beltStats(b); return `<div class="ms-row" style="${beltStyle(b.id)}"><span class="belt-swatch" style="background:${BELT_VAR(b.id)}"></span><span><b>${esc(b.name)}</b><span class="ms-get">レッスン ${st.done} / ${st.total} 修了${st.tested ? " ・ 合格" : ""}</span></span><span class="ms-meta"><button type="button" class="btn ${st.all && !st.tested ? "primary" : ""}" data-belt-test="${b.id}">${st.tested ? "もう一度受ける" : "テストを受ける"}</button></span></div>`; }).join("")}</div>
     <h2 class="section-title">全範囲の審査（${EXAM_N} 問）</h2>
     <p class="section-sub">6 本の帯すべてから出題します。正答率 80% 以上で合格です。黒帯を取得した状態で合格すると「黒帯 初段」になります。</p>
     <div class="panel" style="margin-top:20px">
