@@ -883,7 +883,7 @@ let PR = { missions: [], tries: {}, level: null }; // missions.json (実践ミ�
 
 // ---------------------------------------------------------------- progress store
 const LS_KEY = "ccdojo-progress-v1";
-// Belts finished before the belt tests existed stay earned: `kept` is worked out once, from a record that has no such field.
+// kept = belts whose test is passed. Belts finished before the tests existed count as passed: worked out once, from a record that has no such field.
 const keep = (r) => { if (r && !r.kept && D) r.kept = Object.fromEntries(D.belts.filter((b) => b.lessons.every((id) => r.done?.[id])).map((b) => [b.id, 1])); return r; };
 const blank = () => ({ kept: {}, v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, missions: {}, last: null, updated: 0, resetAt: 0 });
 let P = blank();
@@ -964,7 +964,7 @@ function beltStats(b) {
   const ids = b.lessons.filter((id) => D.lessons[id].ready);
   const done = ids.filter((id) => P.done[id]).length;
   const all = ids.length > 0 && ids.length === b.lessons.length && done === ids.length;
-  const tested = !!P.kept[b.id] || P.exams.some((e) => e.belt === b.id && e.passed);
+  const tested = !!P.kept[b.id];
   return { total: b.lessons.length, ready: ids.length, done, all, tested, earned: all && tested };
 }
 function rank() {
@@ -1528,6 +1528,7 @@ function finishExam(picks, answers, t0, belt) {
   const passed = belt ? score >= BELT_OK : score / picks.length >= PASS;
   const rec = { at: now(), score, total: picks.length, passed, secs: Math.round((now() - t0) / 1000), ...(belt && { belt }) };
   P.exams.push(rec);
+  if (belt && passed) P.kept[belt] = 1;
   for (const q of picks) if (!q.startsWith("x-")) recordAnswer(q, !!answers[q]?.c);
   save();
   const wrong = picks.filter((q) => !answers[q]?.c);
