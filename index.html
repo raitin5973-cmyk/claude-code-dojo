@@ -214,7 +214,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
 .term .c { color: var(--term-dim); }
 .term .o { color: var(--term-ok); }
 .term .y { color: var(--term-you); }
-.how-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 820px; margin: 48px 0 0; padding: 0; text-align: left; }
+.how-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; width: 100%; max-width: 820px; margin: 48px 0 0; padding: 0; text-align: left; }
 .how-steps li { counter-increment: step; background: var(--surface); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
 .how-steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-color); font-weight: 700; font-size: 14px; }
 .how-steps b { font-family: var(--font-display); font-size: 19px; }
@@ -589,6 +589,43 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
   .turn .bubble { padding: 11px 14px; }
   .turn .bubble p, .turn .bubble li { font-size: 16px; line-height: 1.75; }
 }
+/* 実践ミッション */
+.ms-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ms-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); border-left: 5px solid var(--th, var(--accent)); }
+.ms-row:hover { text-decoration: none; background: color-mix(in srgb, var(--th, var(--accent)) 6%, var(--surface)); }
+.ms-row .dot { margin: 0; width: 20px; height: 20px; }
+.ms-row b { display: block; font-size: 17px; line-height: 1.45; }
+.ms-row .ms-get { display: block; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.ms-row .ms-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.ms-steps { list-style: none; counter-reset: ms; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.ms-steps > li { counter-increment: ms; position: relative; padding-left: 44px; margin: 0; min-width: 0; }
+.ms-steps > li::before { content: counter(ms); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--th); color: var(--on-color); font-weight: 700; font-size: 14px; }
+.ms-steps .ms-where { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--th); margin: 4px 0 2px; }
+.ms-steps p { margin: 0; }
+.ms-steps .code { margin: 10px 0 0; }
+.ms .code pre { padding-top: 34px; }
+.ms .code code.hljs { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ms kbd { font-family: var(--font-mono); font-size: .84em; padding: .1em .45em; border-radius: 6px; background: var(--fill); }
+.ms textarea { width: 100%; min-height: 96px; font: inherit; font-size: 16px; line-height: 1.7; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 12px 14px; }
+.ms-apply { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; font-size: 16px; }
+.ms-apply dt { font-weight: 700; color: var(--th); white-space: nowrap; }
+.ms-apply dd { margin: 0; }
+#level { scroll-margin-top: calc(var(--top-h) + 20px); }
+.lv { display: flex; flex-direction: column; gap: 14px; }
+.lv-tier h3 { margin: 0 0 4px; font-size: 20px; }
+.lv-tier p { margin: 0; color: var(--muted); }
+.lv details { margin-top: 12px; }
+.lv details > summary { cursor: pointer; font-size: 14px; color: var(--link); }
+.lv details .chip-grid { margin-top: 10px; }
+.lv-basis { font-size: 14px; color: var(--muted); }
+.lv-basis li { margin: 6px 0; }
+@media (max-width: 640px) {
+  .ms-row { grid-template-columns: auto minmax(0, 1fr); padding: 16px; }
+  .ms-row .ms-meta { grid-column: 2; flex-direction: row; align-items: center; }
+  .ms-steps > li { padding-left: 0; }
+  .ms-steps > li::before { position: static; margin-bottom: 6px; }
+  .ms-apply { grid-template-columns: 1fr; gap: 2px; } .ms-apply dd { margin-bottom: 10px; }
+}
 </style>
 
 <div class="app" id="app">
@@ -602,6 +639,7 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.015em; }
     </a>
     <nav class="topnav" aria-label="主要メニュー">
       <a href="#home" data-nav="home">稽古場</a>
+      <a href="#practice" data-nav="practice">実践</a>
       <a href="#drill" data-nav="drill">復習ドリル</a>
       <a href="#cheats" data-nav="cheats">早見表</a>
       <a href="#glossary" data-nav="glossary">用語集</a>
@@ -678,7 +716,7 @@ function toast(msg) {
 // A short record of page loads, link taps and errors. It is saved next to the
 // progress in the cloud, so a problem seen only in a viewer we cannot open
 // ourselves (the iPhone app) can be read back afterwards instead of guessed.
-const BUILD = "2026-12-09-site";
+const BUILD = "2026-12-27-practice";
 const LOG_KEY = "ccdojo-log-v1";
 let LOG = (() => { try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch { return []; } })();
 let logTimer, logRef = null;
@@ -757,10 +795,11 @@ window.addEventListener("touchend", (e) => {
 }, { capture: true, passive: true });
 
 let D = null; // data.json
+let PR = { missions: [], level: null }; // missions.json (実践ミッション と どこまで覚えるか)
 
 // ---------------------------------------------------------------- progress store
 const LS_KEY = "ccdojo-progress-v1";
-const blank = () => ({ v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, last: null, updated: 0, resetAt: 0 });
+const blank = () => ({ v: 1, done: {}, quiz: {}, checks: {}, exams: [], visited: {}, missions: {}, last: null, updated: 0, resetAt: 0 });
 let P = blank();
 let remote = { db: null, ref: null, state: "local" };
 
@@ -768,7 +807,7 @@ function lsRead() { try { const s = localStorage.getItem(LS_KEY); return s ? JSO
 function lsWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {} }
 
 function merge(a, b) {
-  if (!b) return a;
+  if (!b) return { ...blank(), ...a }; // records saved before a field was added lack it
   // A reset on any device wins over records that were saved before it.
   const ra = a.resetAt || 0, rb = b.resetAt || 0;
   if (rb > ra && (a.updated || 0) <= rb) return { ...blank(), ...b };
@@ -781,6 +820,8 @@ function merge(a, b) {
   out.visited = { ...b.visited, ...a.visited };
   out.quiz = { ...b.quiz };
   for (const [k, v] of Object.entries(a.quiz || {})) if (!out.quiz[k] || (v.last || 0) >= (out.quiz[k].last || 0)) out.quiz[k] = v;
+  out.missions = { ...b.missions };
+  for (const [k, v] of Object.entries(a.missions || {})) if (!out.missions[k] || (v.at || 0) >= (out.missions[k].at || 0)) out.missions[k] = v;
   const ex = new Map();
   for (const e of [...(b.exams || []), ...(a.exams || [])]) ex.set(e.at, e);
   out.exams = [...ex.values()].sort((x, y) => x.at - y.at).slice(-50);
@@ -861,6 +902,12 @@ function nextLesson() {
   if (P.last && D.lessons[P.last]?.ready && !P.done[P.last]) return P.last;
   return ids.find((id) => !P.done[id]) || null;
 }
+const missionOf = (id) => PR.missions.find((m) => m.id === id);
+const missionRec = (id) => P.missions[id] || { checks: [], note: "", done: 0 };
+function saveMission(id, patch) { P.missions[id] = { ...missionRec(id), ...patch, at: now() }; save(); }
+function missionProgress(m) { const r = missionRec(m.id); return r.done ? 1 : (r.checks.length / m.checks.length) * 0.95; }
+const missionsDone = () => PR.missions.filter((m) => missionRec(m.id).done).length;
+const nextMission = () => PR.missions.find((m) => m.route && !missionRec(m.id).done) || PR.missions.find((m) => !missionRec(m.id).done);
 const BOX_INTERVAL = [0, 0, 1, 3, 7, 16]; // days by box 1..5
 function isDue(qid) { const s = P.quiz[qid]; if (!s) return false; return now() - (s.last || 0) >= BOX_INTERVAL[s.box || 1] * DAY; }
 function recordAnswer(qid, ok) {
@@ -880,7 +927,7 @@ function renderSidebar(activeId) {
   const ready = readyLessons();
   const done = ready.filter((id) => P.done[id]).length;
   $("#sideProgress").innerHTML = `
-    <div class="side-mobile-nav"><a href="#home">稽古場</a><a href="#drill">復習ドリル</a><a href="#cheats">早見表</a><a href="#glossary">用語集</a><a href="#exam">昇段審査</a></div>
+    <div class="side-mobile-nav"><a href="#home">稽古場</a><a href="#practice">実践</a><a href="#drill">復習ドリル</a><a href="#cheats">早見表</a><a href="#glossary">用語集</a><a href="#exam">昇段審査</a></div>
     <div class="sp-row" style="margin-top:8px"><span>現在の段位</span><span>${done} / ${D.order.length} 修了</span></div>
     <div class="sp-rank">${esc(r.label)}</div>
     <div class="bar"><i style="width:${pct(done, D.order.length)}%"></i></div>`;
@@ -984,7 +1031,7 @@ function viewHome() {
     <section class="hero">
       <p class="eyebrow">Claude Code ${esc(D.version)} 対応 ・ 全 ${D.order.length} レッスン</p>
       <h1>Claude Code を、<br><em>やさしく知る。</em></h1>
-      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、確認問題を解いて、復習する。スマホだけで身につきます。</p>
+      <p class="lede">Claude Code はどんな道具で、何ができて、どう頼めばいいのか。先生と生徒の会話で、白帯から黒帯までの 6 本の帯に整理しました。読んで、解いて、手を動かして、復習する。読むのはスマホ、手を動かすのは Mac がおすすめです。</p>
       <div class="hero-cta">
         <a class="btn primary" href="#l-${nx || D.order[0]}">${nx && P.visited[nx] ? "続きから稽古する" : "稽古を始める"}</a>
         <a class="more" href="#glossary">用語集を見る</a>
@@ -992,6 +1039,7 @@ function viewHome() {
       <ol class="how-steps" aria-label="学び方">
         <li><b>読む</b><span>1 レッスン 10〜20 分。生徒の質問に、先生が答えていきます。</span></li>
         <li><b>解く</b><span>確認問題で、分かったつもりをなくします。</span></li>
+        <li><b>手を動かす</b><span>実践ミッションで、本物を 1 つ作って育てます。</span></li>
         <li><b>復習する</b><span>間違えた問題は、日をおいてもう一度出てきます。</span></li>
       </ol>
     </section>
@@ -1003,6 +1051,7 @@ function viewHome() {
     </div>
     ${!ready.length ? "" : nx ? `<div class="next-up"><div><div class="nu-label">${P.visited[nx] ? "続きから" : "次の稽古"}</div><div class="nu-title">${esc(beltOf(nx).name)} ・ ${esc(D.lessons[nx].title)}</div></div><a class="btn primary" href="#l-${nx}">レッスンを開く</a></div>`
       : `<div class="next-up"><div><div class="nu-label">全レッスン修了</div><div class="nu-title">昇段審査で黒帯初段に挑戦しましょう</div></div><a class="btn primary" href="#exam">昇段審査へ</a></div>`}
+    ${nextMission() ? `<div class="next-up"><div><div class="nu-label">手を動かす ・ ${missionsDone()} / ${PR.missions.length} 完了</div><div class="nu-title">${esc(nextMission().title)}</div></div><a class="btn" href="#practice">実践ミッションへ</a></div>` : ""}
     <h2 class="section-title">稽古の道筋</h2>
     <p class="section-sub">帯の中のレッスンをすべて修了すると、その帯を取得します。順番に進めるのがおすすめですが、どこからでも始められます。</p>
     <div class="belt-track">${D.belts.map((b) => {
@@ -1016,6 +1065,7 @@ function viewHome() {
     }).join("")}</div>
     <h2 class="section-title">稽古道具</h2>
     <div class="tools-grid">
+      <a class="tool-card" href="#practice"><h3>実践ミッション</h3><p>空のフォルダから始めて、毎朝ひとりでに記事が増えるノートまで育てます。どこまで覚えればよいかの目安もここにあります。</p></a>
       <a class="tool-card" href="#drill"><h3>復習ドリル</h3><p>間違えた問題ほど早く再出題される間隔反復方式。${due ? `今日は ${due} 問が復習待ちです。` : "全レッスンの問題から出題します。"}</p></a>
       <a class="tool-card" href="#cheats"><h3>早見表</h3><p>ショートカット、スラッシュコマンド、CLI フラグ、設定キー、Hook イベントを一覧で引けます。</p></a>
       <a class="tool-card" href="#glossary"><h3>用語集</h3><p>エージェントループ、コンテキスト、MCP など、Claude Code の頻出用語をまとめています。</p></a>
@@ -1049,6 +1099,7 @@ function viewLesson(id) {
       ${l.goals.length ? `<div class="goals"><p>このレッスンのゴール</p><ul>${l.goals.map((g) => `<li>${g}</li>`).join("")}</ul></div>` : ""}
       <div class="prose" id="prose">${l.html}</div>
       <div class="lesson-end">
+        ${PR.missions.filter((m) => m.lessons.includes(id)).map((m) => `<a class="ms-row" style="background:var(--fill-2);box-shadow:none" href="#m-${m.id}"><span class="dot ${missionRec(m.id).done ? "done" : ""}"></span><span><b>手を動かす: ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span><span class="pill">約 ${m.min} 分</span></a>`).join("")}
         <div class="complete-box">
           <div><b>${P.done[id] ? "修了済みです" : "読み終えたら修了にしましょう"}</b><div style="font-size:13px;color:var(--muted)" id="qsum"></div></div>
           <button type="button" class="btn ${P.done[id] ? "" : "primary"}" id="doneBtn">${P.done[id] ? "修了を取り消す" : "このレッスンを修了する"}</button>
@@ -1082,6 +1133,92 @@ function viewLesson(id) {
     ents.forEach((en) => { if (en.isIntersecting) $$(".toc a").forEach((a) => a.classList.toggle("on", a.dataset.target === en.target.id)); });
   }, { rootMargin: "-80px 0px -70% 0px" });
   $$(".prose h2[id]").forEach((h) => tocObserver.observe(h));
+}
+
+// ---------- practice
+const WHERE = { term: "ターミナルに打つ", claude: "Claude に送る", hand: "自分の手でやる", eye: "目で確かめる" };
+const codeBlock = (c, id = "") => `<div class="code"><button class="copy" type="button" aria-label="コードをコピー">コピー</button><pre><code class="hljs"${id ? ` id="${id}"` : ""}>${esc(c)}</code></pre></div>`;
+const missionRow = (m) => { const p = missionProgress(m); return `<li><a class="ms-row" style="--th:var(--th-${m.belt})" href="#m-${m.id}">
+  <span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span>
+  <span><b>${PR.missions.indexOf(m) + 1}. ${esc(m.title)}</b><span class="ms-get">手に入るもの: ${m.get}</span></span>
+  <span class="ms-meta"><span class="pill">約 ${m.min} 分</span>${m.route ? '<span class="pill accent">最短コース</span>' : ""}</span></a></li>`; };
+const lessonChip = (id) => { const p = lessonProgress(id); return `<a class="lchip" href="#l-${id}"><span class="dot ${p >= 1 ? "done" : p > 0 ? "part" : ""}" style="--p:${Math.round(p * 100)}%"></span><span>${esc(D.lessons[id].title)}</span></a>`; };
+function viewPractice() {
+  setActiveNav("practice");
+  if (!PR.missions.length) { main().innerHTML = `<div class="page"><h1>実践ミッション</h1><p class="panel">ミッションのデータを読み込めませんでした。ページを再読み込みしてください。</p></div>`; return; }
+  const route = PR.missions.filter((m) => m.route), sum = (a) => Math.round(a.reduce((n, m) => n + m.min, 0) / 30) / 2;
+  const done = missionsDone(), nx = nextMission(), lv = PR.level;
+  main().innerHTML = `<div class="page">
+    <p class="eyebrow">読む → 作る</p><h1>実践ミッション</h1>
+    <p class="lede">Mac の中に練習用のフォルダを 1 つ作り、そこで 1 つの「調べ物ノート」を育てます。最初は空のフォルダ、最後は毎朝ひとりでに記事が増えるノートです。道具を足すたびに、足す前との違いを目で見ます。</p>
+    <div class="panel" style="margin:20px 0">
+      <b>${done} / ${PR.missions.length} 完了</b><div class="bar"><i style="width:${pct(done, PR.missions.length)}%"></i></div>
+      <p style="margin:14px 0 0;color:var(--muted);font-size:15px">「最短コース」の ${route.length} 個だけなら合計 約 ${sum(route)} 時間、全部で 約 ${sum(PR.missions)} 時間です。前半のレッスンが身についている人は、最短コースだけで進めてかまいません。1 日 1 個で十分です。</p>
+      ${nx ? `<div class="btn-row" style="margin-top:14px"><a class="btn primary" href="#m-${nx.id}">${done ? "次のミッションへ" : "最初のミッションへ"}</a><a class="btn" href="#practice" data-target="level">どこまで覚えればいい？</a></div>` : ""}
+    </div>
+    <ol class="ms-list">${PR.missions.map(missionRow).join("")}</ol>
+    ${lv ? `<h2 class="section-title" id="level">どこまで覚えればいいか</h2><p class="section-sub">${esc(lv.lead)}</p>
+    <div class="lv">
+      ${lv.tiers.map((t) => `<section class="panel lv-tier"><h3>${esc(t.name)} <span class="pill">${t.lessons.length} レッスン</span></h3><p>${esc(t.desc)}</p><details><summary>レッスンを見る</summary><div class="chip-grid">${t.lessons.map(lessonChip).join("")}</div></details></section>`).join("")}
+      <section class="panel"><h3 style="margin:0 0 4px;font-size:20px">${esc(lv.triggers_title)}</h3><p style="margin:0;color:var(--muted)">${esc(lv.triggers_lead)}</p>
+        <div class="table-wrap"><table class="cheat-table"><thead><tr><th>こうなったら</th><th>これを使う</th></tr></thead><tbody>${lv.triggers.map((r) => `<tr><td style="font-family:var(--font-body);color:var(--fg);white-space:normal">${esc(r.when)}</td><td><a href="#${missionOf(r.to) ? "m" : "l"}-${r.to}">${esc(r.use)}</a></td></tr>`).join("")}</tbody></table></div></section>
+      <details class="lv-basis"><summary>この線引きの根拠</summary><ul>${lv.basis.map((b) => `<li>${esc(b)}</li>`).join("")}${lv.links.map((l) => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></li>`).join("")}<li>確認日: ${esc(lv.checked)}</li></ul></details>
+    </div>` : ""}
+  </div>`;
+}
+function gradingPrompt(m) {
+  const note = missionRec(m.id).note.trim();
+  return `Claude Code 道場の実践ミッション「${m.title}」をやりました。採点係をしてください。ファイルは書き換えないでください。
+
+1. このフォルダの実物を見て、次の合格条件を 1 つずつ確かめてください。見て分からないものは「確認できない」と書いてください。
+${m.checks.map((c) => `- ${strip(c)}`).join("\n")}
+
+2. 私の答えに、まちがいや足りない点があれば、やさしい言葉で教えてください。
+問い: ${strip(m.ask)}
+答え: ${note || "（まだ書いていません。先に私に聞いてください）"}
+
+3. 最後に、理解を確かめる質問を 1 つだけ出してください。私が答えたら、答え合わせをしてください。`;
+}
+function viewMission(id) {
+  const m = missionOf(id);
+  if (!m) return viewPractice();
+  setActiveNav("practice");
+  const i = PR.missions.indexOf(m), prev = PR.missions[i - 1], next = PR.missions[i + 1], rec = missionRec(id);
+  main().innerHTML = `<div class="page"><article class="lesson ms prose" style="--th:var(--th-${m.belt})">
+    <header class="lesson-head">
+      <p class="eyebrow">実践ミッション ${i + 1} / ${PR.missions.length} ・ ${esc(D.belts.find((b) => b.id === m.belt).name)}</p>
+      <h1>${esc(m.title)}</h1>
+      <div class="meta"><span class="pill">約 ${m.min} 分</span>${m.route ? '<span class="pill accent">最短コース</span>' : ""}${rec.done ? '<span class="pill ok">完了</span>' : ""}</div>
+      <p class="summary">手に入るもの: ${m.get}</p>
+    </header>
+    <div class="callout note"><p class="callout-title">たとえると</p><p>${m.image}</p></div>
+    <h2>まず、困りごと</h2><p>${m.pain}</p>
+    <h2>やること</h2>
+    <ol class="ms-steps">${m.steps.map((s) => `<li><span class="ms-where">${WHERE[s.w]}</span><p>${s.t}</p>${s.c ? codeBlock(s.c) : ""}</li>`).join("")}</ol>
+    <div class="callout tip"><p class="callout-title">ここを見る</p><p>${m.see}</p></div>
+    <div class="callout warn"><p class="callout-title">うまくいかないとき</p><p>${m.stuck}</p></div>
+    <section class="lab"><p class="lab-kicker">できたか確かめる</p><h3>合格条件</h3>
+      <ul>${m.checks.map((c, n) => `<li class="check"><input type="checkbox" id="mc${n}" data-n="${n}" ${rec.checks.includes(n) ? "checked" : ""}><label for="mc${n}">${c}</label></li>`).join("")}</ul></section>
+    <section class="lab"><p class="lab-kicker">言葉にする</p><h3><label for="mNote">${m.ask}</label></h3>
+      <textarea id="mNote" placeholder="1〜2 行で十分です。書いた内容は、このブラウザの進捗と一緒に保存されます。">${esc(rec.note)}</textarea>
+      <p style="margin:14px 0 0">次の文を <code>dojo-lab</code> の Claude に送ると、実物を見て採点し、質問を 1 つ出してくれます。上に書いた答えも入ります。</p>
+      ${codeBlock(gradingPrompt(m), "mGrade")}</section>
+    <h2>自分の題材で使うなら</h2>
+    <dl class="ms-apply"><dt>アプリ開発</dt><dd>${m.apply.app}</dd><dt>発信・調査の自動化</dt><dd>${m.apply.auto}</dd><dt>仕事の効率化</dt><dd>${m.apply.work}</dd></dl>
+    <h2>もとになるレッスン</h2><div class="chip-grid">${m.lessons.map(lessonChip).join("")}</div>
+    <div class="lesson-end">
+      <div class="complete-box"><div><b>${rec.done ? "完了済みです" : "合格条件がそろったら完了です"}</b></div><button type="button" class="btn ${rec.done ? "" : "primary"}" id="mDone">${rec.done ? "完了を取り消す" : "このミッションを完了する"}</button></div>
+      <nav class="pager" aria-label="前後のミッション">${prev ? `<a href="#m-${prev.id}"><small>前のミッション</small>${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="next" href="#m-${next.id}"><small>次のミッション</small>${esc(next.title)}</a>` : ""}</nav>
+    </div></article></div>`;
+  $$(".check input", main()).forEach((c) => c.addEventListener("change", () => saveMission(id, { checks: $$(".check input:checked", main()).map((x) => Number(x.dataset.n)) })));
+  $("#mNote").addEventListener("input", (e) => { saveMission(id, { note: e.target.value }); $("#mGrade").textContent = gradingPrompt(m); });
+  $("#mDone").addEventListener("click", () => {
+    const was = missionRec(id);
+    if (!was.done && was.checks.length < m.checks.length) { toast(`合格条件があと ${m.checks.length - was.checks.length} つ残っています`); return; }
+    saveMission(id, { done: was.done ? 0 : now() });
+    if (!was.done) toast(`「${m.title}」を完了しました`);
+    const y = window.scrollY; viewMission(id); window.scrollTo(0, y);
+  });
 }
 
 // ---------- drill
@@ -1263,6 +1400,7 @@ function viewProgress() {
     ${D.belts.map((b) => { const st = beltStats(b); const qs = qAll.filter((k) => D.lessons[D.quizzes[k].lesson]?.belt === b.id); const ok = qs.filter((k) => P.quiz[k]?.lastOk).length;
       return `<tr><td style="font-family:var(--font-body);color:var(--fg)"><span class="belt-swatch" style="display:inline-block;vertical-align:middle;margin-right:8px;background:${BELT_VAR(b.id)}"></span>${esc(b.name)} ${esc(b.theme)}</td><td>${st.done} / ${st.total}</td><td>${ok} / ${qs.length}</td><td>${st.earned ? '<span class="pill ok">取得</span>' : '<span class="pill">稽古中</span>'}</td></tr>`; }).join("")}
     </tbody></table></div>
+    <p style="margin:0">実践ミッション: <a href="#practice">${missionsDone()} / ${PR.missions.length} 完了</a></p>
     <h2 class="section-title">書き出しと読み込み</h2>
     <div class="panel data-actions">
       <div class="btn-row"><button type="button" class="btn" id="pExport">進捗をテキストで書き出す</button><button type="button" class="btn" id="pImport">貼り付けた進捗を読み込む</button></div>
@@ -1270,7 +1408,7 @@ function viewProgress() {
       <textarea id="pText" spellcheck="false" placeholder="書き出すとここに表示されます。読み込むときはここに貼り付けてください。"></textarea>
     </div>
     <h2 class="section-title">リセット</h2>
-    <div class="panel"><p style="margin-top:0">すべての修了記録・問題の回答履歴・審査記録を消去します。元に戻せません。</p>
+    <div class="panel"><p style="margin-top:0">すべての修了記録・問題の回答履歴・審査記録・実践ミッションの記録を消去します。元に戻せません。</p>
       <div class="btn-row" id="resetRow"><button type="button" class="btn" id="pReset">進捗をリセットする</button></div></div>
   </div>`;
   $("#pExport").addEventListener("click", async () => {
@@ -1292,6 +1430,7 @@ function viewProgress() {
 function buildIndex() {
   const idx = [];
   for (const id of D.order) { const l = D.lessons[id]; idx.push({ kind: "レッスン", title: l.title, text: (l.text || "") + " " + (l.summary || ""), href: `#l-${id}` }); }
+  for (const m of PR.missions) idx.push({ kind: "実践ミッション", title: m.title, text: strip([m.get, m.pain, ...m.steps.map((s) => `${s.t} ${s.c || ""}`)].join(" ")), href: `#m-${m.id}` });
   for (const s of D.cheats.sections || []) for (const r of s.rows) idx.push({ kind: `早見表 ・ ${s.title}`, title: strip(r.k), text: strip(r.d), href: "#cheats", cheat: s.id });
   for (const g of D.glossary) idx.push({ kind: "用語集", title: g.term, text: strip(g.def) + " " + g.reading, href: "#glossary" });
   return idx;
@@ -1335,7 +1474,8 @@ function route() {
     closeNav();
     $("#searchResults").hidden = true;
     if (h.startsWith("l-")) viewLesson(h.slice(2));
-    else { currentLesson = null; ({ drill: viewDrill, cheats: viewCheats, glossary: viewGlossary, exam: viewExam, progress: viewProgress }[h] || viewHome)(); }
+    else if (h.startsWith("m-")) { currentLesson = null; viewMission(h.slice(2)); }
+    else { currentLesson = null; ({ practice: viewPractice, drill: viewDrill, cheats: viewCheats, glossary: viewGlossary, exam: viewExam, progress: viewProgress }[h] || viewHome)(); }
     renderSidebar(currentLesson);
   } catch (err) {
     log("routeErr", { to: h, m: msg(err) });
@@ -1360,6 +1500,9 @@ async function boot() {
     $("#loading").textContent = "教材データを読み込めませんでした。ページを再読み込みしてください。";
     return;
   }
+  // The lessons still work without the missions, so a failure here is only logged.
+  try { const r = await fetch("missions.json", { cache: "no-cache" }); if (!r.ok) throw new Error(`missions.json ${r.status}`); PR = await r.json(); }
+  catch (e) { log("missionsErr", { m: msg(e) }); }
   IDX = buildIndex();
   const fromUrl = () => { const n = (location.hash || "#home").slice(1) || "home"; if (n !== curView) { log("nav", { via: "url", to: n }); curView = n; route(); } };
   window.addEventListener("hashchange", fromUrl);
